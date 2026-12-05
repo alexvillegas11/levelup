@@ -293,6 +293,8 @@ button.fh{-webkit-appearance:none;appearance:none;border-top:0;border-bottom:0;b
 .wfold>summary::-webkit-details-marker{display:none}.wfold>summary small{display:block;font:700 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.wfold>summary b{display:block;font-size:16px;font-weight:600;margin-top:3px}
 .wfold>summary em{font-style:normal;color:var(--mute);font-size:22px;transition:transform .2s}.wfold[open]>summary{border-color:rgba(111,216,255,.35);margin-bottom:10px}.wfold[open]>summary em{transform:rotate(90deg)}
 .wfold .wsec{margin:0 0 10px}
+.rsban{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 14px;margin:0 0 14px;border-radius:14px;border:1px solid rgba(255,138,122,.45);background:rgba(255,120,110,.08)}.rsban b{font-size:14.5px}.rsban span{grid-column:1;font-size:13px;color:var(--mute)}.rsban .btn{grid-row:1/3;grid-column:2;margin:0}
+.rsl{margin:6px 0 12px;padding-left:20px}.rsl li{margin:4px 0;color:#ff8a7a}
 .lkdone{text-align:center;padding:16px 0 4px}.lkbig{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:rgba(111,216,255,.15);color:var(--cy)}
 .lkprodrow,.lkalt{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
 .lkalt{grid-template-columns:44px 1fr;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;color:var(--ink);font:inherit;cursor:pointer}
@@ -1017,11 +1019,11 @@ function renderC75(){
   const p=prog(),box=$('#c75');
   if(!p||!p.start){$('#c75Head').textContent='75 days. Starts when you say.';
     box.innerHTML=`<p class="muted" style="margin-top:0">Every day: 10,000+ steps with at least 1 mile of it running, jump rope, and the day's workout. Three phases: Foundation (days 1–28), Build (29–56), Peak (57–75).</p>
-     <div class="row"><div><label for="pStart">Start date</label><input type="date" id="pStart" value="${today()}"></div><div><label for="pMileM">Current mile time</label>${mileIn('pMile','')}</div><div><label for="pVert">Vertical jump (in)</label><input id="pVert" type="number" step="0.5" inputmode="decimal" placeholder="optional"></div><div><label for="pW">Weight today (lb)</label><input id="pW" type="number" step="0.1" inputmode="decimal" value="${BS&&!BS.missing?Math.round(BS.w*10)/10:''}"></div><div><label for="pBf">Body fat %</label><input id="pBf" type="number" step="0.1" inputmode="decimal" placeholder="optional" value="${BS&&!BS.missing&&!BS.est?+BS.bf.toFixed(1):''}"></div></div>
+     <div class="row"><div><label for="pStart">Start date</label><input type="date" id="pStart" value="${today()<'2026-12-07'?'2026-12-07':today()}"></div><div><label for="pMileM">Current mile time</label>${mileIn('pMile','')}</div><div><label for="pVert">Vertical jump (in)</label><input id="pVert" type="number" step="0.5" inputmode="decimal" placeholder="optional"></div><div><label for="pW">Weight today (lb)</label><input id="pW" type="number" step="0.1" inputmode="decimal" value="${BS&&!BS.missing?Math.round(BS.w*10)/10:''}"></div><div><label for="pBf">Body fat %</label><input id="pBf" type="number" step="0.1" inputmode="decimal" placeholder="optional" value="${BS&&!BS.missing&&!BS.est?+BS.bf.toFixed(1):''}"></div></div>
      <p class="muted" style="font-size:13px;margin:10px 0 0">These numbers are your benchmark. Every 7 days the app locks in a checkpoint, and it only moves when you beat it.</p>
      <div class="acts"><button class="btn" id="pGo" type="button">Start 75 days</button><button class="btn ghost" id="pCap" type="button">Set starting numbers</button></div>`;return}
   const n=dayNum(),ph=phaseOf(Math.min(75,Math.max(1,n)));
-  $('#c75Head').textContent=n<1?`Starts ${fmtD(p.start)}.`:n>75?'75 days complete.':`Day ${n} of 75.`;
+  $('#c75Head').textContent=n<1?`Starts ${fmtD(p.start)} · in ${1-n} day${1-n>1?'s':''}.`:n>75?'75 days complete.':`Day ${n} of 75${(p.attempt||1)>1?` · attempt ${p.attempt}`:''}.`;
   let cells='',streak=0,done=0;
   for(let i=1;i<=75;i++){const d=parseD(p.start);d.setDate(d.getDate()+i-1);const ds=ymd(d);let cls='fu';
     if(i<=n){const dd=dayData(ds);cls=dd.n===4?'ok':dd.n>=2?'mid':(i<n?'miss':'mid0');if(dd.n===4)done++}
@@ -1029,7 +1031,8 @@ function renderC75(){
   for(let i=Math.min(n,75)-(dayData(today()).n===4?0:1);i>=1;i--){const d=parseD(p.start);d.setDate(d.getDate()+i-1);if(dayData(ymd(d)).n===4)streak++;else break}
   const td=dayData(today()),dow=dayIdx(),rp=runPlan(Math.max(1,n),dow),mile=mileNow(),vt=of('vert').sort((a,b)=>a.date<b.date?1:-1)[0];
   const chk=(k,ok,label,val,act)=>`<div class="ck${ok?' on':''}"><button type="button" data-ck="${k}" aria-pressed="${ok}">${ok?'✓':''}</button><div><b>${label}</b><span>${val}</span></div>${act||''}</div>`;
-  box.innerHTML=`<div class="chead"><span class="eyebrow">PHASE ${ph} · ${PHASE[ph].toUpperCase()}</span><b class="big2 gr">✓ ${done}<small style="font-size:15px;color:var(--mute)"> days · ${streak} streak</small></b></div>
+  const lastR=(p.resets||[]).filter(r=>!r.overridden).slice(-1)[0],showR=lastR&&lastR.at>Date.now()-3*864e5;
+  box.innerHTML=`${showR?`<div class="rsban"><b>Reset to Day 1 on ${fmtD(lastR.on)}</b><span>Missed on ${fmtD(lastR.day)}: ${esc(lastR.missed.join(', '))}</span><button class="btn ghost sm" type="button" data-rsov="${lastR.day}">Override</button></div>`:''}${n<1?`<p class="muted" style="margin:0 0 12px">Day 1 starts ${fmtD(p.start)}. Miss any task on any day and you go back to Day 1.</p>`:''}<div class="chead"><span class="eyebrow">PHASE ${ph} · ${PHASE[ph].toUpperCase()}</span><b class="big2 gr">✓ ${done}<small style="font-size:15px;color:var(--mute)"> days · ${streak} streak</small></b></div>
    <div class="grid75">${cells}</div>
    ${n>=1&&n<=75?`<p class="eyebrow" style="margin:18px 0 6px">TODAY</p>
    ${chk('steps',td.steps>=10000,'10,000 steps',`${fmt(td.steps)} / 10,000`,`<button class="btn sm ghost" data-edit="steps" type="button">Edit</button>`)}
@@ -1041,18 +1044,20 @@ function renderC75(){
     <div class="hc"><span>This week's target</span><b>${rp.G?mmss(rp.G):'–'}</b></div>
     <div class="hc"><span>Vertical</span><b>${vt?vt.inch+'<small> in</small>':(p.vertBase?p.vertBase+'<small> in</small>':'–')}</b></div>
    </div>
-   <div class="acts"><button class="btn ghost" id="pTT" type="button">Log mile time</button><button class="btn ghost" id="pVT" type="button">Log vertical</button><button class="btn ghost" id="pCap" type="button">Starting numbers</button><button class="btn ghost" id="pReset" type="button">Restart</button></div>`;
+   <div class="acts"><button class="btn ghost" id="pTT" type="button">Log mile time</button><button class="btn ghost" id="pVT" type="button">Log vertical</button><button class="btn ghost" id="pCap" type="button">Starting numbers</button><button class="btn ghost" id="pReset" type="button">Restart</button></div>
+   <label class="ckl" style="margin-top:12px"><input type="checkbox" id="pStrict" ${p.strict!==false?'checked':''}> Strict: miss any task and you go back to Day 1</label>`;
 }
 $('#c75').addEventListener('click',async e=>{
   if(!col&&e.target.closest('button')){toast('Sign in to save.');return}
   if(e.target.closest('#pGo')){const sec=mileVal('pMile');if(mileTyped('pMile')&&!sec){toast('Enter minutes and seconds, like 11 and 30.');return}
     const w=+$('#pW').value,bf=$('#pBf').value===''?null:+$('#pBf').value;if(!(w>60&&w<700)){toast('Add your weight today. It\'s your benchmark.');$('#pW').focus();return}
     const st=$('#pStart').value||today(),p=prog()||{};const{id:_,...b}=p;
-    await col.doc('program').set({...b,kind:'program',start:st,mileBase:sec||b.mileBase||null,vertBase:+$('#pVert').value||b.vertBase||null,cap:b.cap||{},bench:{date:st,weight:w,bf,mile:sec||null,vert:+$('#pVert').value||null},ts:Date.now()});
+    await col.doc('program').set({...b,kind:'program',start:st,origStart:b.origStart||st,strict:true,attempt:b.attempt||1,judged:null,resets:b.resets||[],ok:b.ok||{},mileBase:sec||b.mileBase||null,vertBase:+$('#pVert').value||b.vertBase||null,cap:b.cap||{},bench:{date:st,weight:w,bf,mile:sec||null,vert:+$('#pVert').value||null},ts:Date.now()});
     const P=items.find(i=>i.id==='profile')||{};const{id:_p,...pb}=P;await col.doc('profile').set({...pb,kind:'profile',weight:w,bf:bf??pb.bf??null,ts:Date.now()});
-    await col.doc().set({kind:'health',date:st,ts:Date.now(),weight:w,bf});toast('Benchmark set. Day 1, let\'s go.');return}
+    await col.doc().set({kind:'health',date:st,ts:Date.now(),weight:w,bf});toast(st>today()?`Benchmark set. Day 1 is ${fmtD(st)}.`:'Benchmark set. Day 1, let\'s go.');return}
   if(e.target.closest('#pCap')){openCap();return}
   if(e.target.closest('#pReset')){openRestart();return}
+  const ov=e.target.closest('[data-rsov]');if(ov){openOverride(ov.dataset.rsov);return}
   if(e.target.closest('#pTT')){openSheetHTML('Log mile time',`<label for="ttTM">Mile time (m:ss)</label>${mileIn('ttT','')}<button class="btn" id="ttSave" type="button">Save</button>`);$('#ttSave').onclick=async()=>{const s=mileVal('ttT');if(!s){toast('Enter minutes and seconds, like 9 and 45.');return}await col.doc().set({kind:'mile',date:today(),sec:s,ts:Date.now()});closeSheet();toast(s<=420?'Sub-7. You did it.':`Logged ${mmss(s)}. ${mmss(s-420)} to go.`)};return}
   if(e.target.closest('#pVT')){openSheetHTML('Log vertical jump',`<p class="muted">Stand by a wall, reach high and mark it. Jump and mark the top. The gap is your vertical.</p><label for="vtI">Vertical (inches)</label><input id="vtI" type="number" step="0.5" inputmode="decimal"><button class="btn" id="vtSave" type="button">Save</button>`);$('#vtSave').onclick=async()=>{const v=+$('#vtI').value;if(!v)return;await col.doc().set({kind:'vert',date:today(),inch:v,ts:Date.now()});closeSheet()};return}
   const ck=e.target.closest('[data-ck]');if(ck){const k=ck.dataset.ck,td=dayData(today());
@@ -1616,6 +1621,38 @@ $('#grocCard').addEventListener('click',async e=>{if(!col)return;const L=JSON.pa
   const n0=L.length;add.forEach(a=>{if(!has(a.t))L.push({...a,done:false})});
   try{await putGroc(L);toast(L.length>n0?`Added ${L.length-n0} item${L.length-n0>1?'s':''}.`:'Already on your list.')}catch(_){toast('Could not save.')}});
 
+
+/* ===== 75 Hard strict mode: miss a task → back to Day 1 (with override) ===== */
+const C75LBL={steps:'10,000 steps',run:'1-mile run',workout:"the day's workout",rope:'jump rope'};
+function missedOn(ds){const d=dayData(ds),m=[];if(!(d.steps>=10000))m.push(`${C75LBL.steps} (${fmt(d.steps||0)})`);if(!(d.runMi>=1))m.push(`${C75LBL.run} (${(d.runMi||0).toFixed(2)} mi)`);if(!d.workout)m.push(DAYS[(parseD(ds).getDay()+6)%7].type==='Walk'?'recovery steps + mobility':C75LBL.workout);if(!d.rope)m.push(C75LBL.rope);return m}
+let JUDGING=false;
+async function judge75(){
+  const p=prog();if(!col||JUDGING||!p||!p.start||p.strict===false)return;
+  const now=new Date(),yest=daysAgo(1);if(now.getHours()<9)return; // give last night's Health data time to sync
+  if(p.start>yest)return;
+  let d=p.judged&&p.judged>=p.start?(()=>{const x=parseD(p.judged);x.setDate(x.getDate()+1);return ymd(x)})():p.start;
+  let fail=null;
+  for(;d<=yest;){const n=dayNum(d);if(n>75)break;if(!(p.ok||{})[d]){const m=missedOn(d);if(m.length){fail={day:d,n,missed:m};break}}const x=parseD(d);x.setDate(x.getDate()+1);d=ymd(x)}
+  JUDGING=true;
+  try{const{id:_,...b}=JSON.parse(JSON.stringify(p));
+    if(!fail){if(b.judged!==yest){b.judged=yest;await col.doc('program').set({...b,ts:Date.now()})}return}
+    const r={day:fail.day,dayNum:fail.n,missed:fail.missed,prevStart:b.start,prevAttempt:b.attempt||1,on:today(),at:Date.now()};
+    b.resets=[...(b.resets||[]),r].slice(-30);b.start=today();b.attempt=(b.attempt||1)+1;b.judged=fail.day;
+    await col.doc('program').set({...b,ts:Date.now()});WF.idx=null;
+    openSheetHTML('Back to Day 1',`<p style="margin-top:0">On <b>${fmtD(fail.day)}</b> (Day ${fail.n}) you missed:</p><ul class="rsl">${fail.missed.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="muted">75 Hard resets on any miss, so today is Day 1 again (attempt ${b.attempt}).</p><div class="acts"><button class="btn" type="button" id="rsOk">Start Day 1</button><button class="btn ghost" type="button" data-rsov="${fail.day}">Override</button></div>`);
+    $('#rsOk').onclick=()=>closeSheet();
+    document.querySelector('#sheetBody [data-rsov]').onclick=()=>openOverride(fail.day);
+  }catch(e){}finally{JUDGING=false}}
+function openOverride(day){const p=prog();const r=(p?.resets||[]).filter(x=>x.day===day&&!x.overridden).slice(-1)[0];if(!r){toast('Nothing to override.');return}
+  openSheetHTML('Override the reset',`<p class="muted" style="margin-top:0">Keep your streak as if ${fmtD(day)} counted. Pick why:</p><div class="chips" id="ovWhy">${['I did it, it didn’t sync','Logged it late','Sick','Injured','Travel','Other'].map((x,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-why="${esc(x)}">${esc(x)}</button>`).join('')}</div><label for="ovNote" style="margin-top:12px">Note (optional)</label><input id="ovNote" maxlength="120" placeholder="What happened?"><button class="btn" id="ovGo" type="button">Override and restore Day ${r.dayNum+(Math.round((parseD(r.on)-parseD(r.day))/864e5))}</button>`);
+  $('#ovWhy').onclick=e=>{const b=e.target.closest('[data-why]');if(!b)return;$('#ovWhy').querySelectorAll('[data-why]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('#ovGo').onclick=async()=>{const P=prog();if(!P||!col)return;const{id:_,...b}=JSON.parse(JSON.stringify(P));const why=$('#ovWhy [aria-pressed=true]')?.dataset.why||'Other',note=$('#ovNote').value.trim();
+    const R=(b.resets||[]).filter(x=>x.day===day&&!x.overridden).slice(-1)[0];if(!R)return;R.overridden={why,note,at:Date.now()};
+    b.start=R.prevStart;b.attempt=R.prevAttempt;b.judged=day;b.ok={...(b.ok||{}),[day]:note?`${why}: ${note}`:why};
+    try{await col.doc('program').set({...b,ts:Date.now()});WF.idx=null;closeSheet();toast(`Override saved. You’re on Day ${dayNum()} again.`);setTimeout(judge75,500)}catch(_){toast('Could not save.')}}}
+$('#c75').addEventListener('change',async e=>{if(e.target.id!=='pStrict'||!col)return;const P=prog();if(!P)return;const{id:_,...b}=P;try{await col.doc('program').set({...b,strict:e.target.checked,judged:e.target.checked?daysAgo(1):b.judged,ts:Date.now()});toast(e.target.checked?'Strict mode on. Misses from today on reset you to Day 1.':'Strict mode off. Misses won’t reset you.')}catch(_){}});
+setTimeout(judge75,7000);setInterval(judge75,15*60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(judge75,6000)});
 /* ===== Siri / Shortcuts inbox (GitHub version: platform.js delivers queued entries) ===== */
 const INBOX=[];
 async function runInbox(){
