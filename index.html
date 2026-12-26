@@ -680,6 +680,84 @@ html,body,button,a,input,select,textarea,label,.slide,.card{touch-action:manipul
 .hl div{display:flex;align-items:center;gap:16px;margin:0 0 14px}.hl i{flex:none;width:56px;height:56px;border-radius:16px;background:#f4f4f5;display:grid;place-items:center;font-size:26px;font-style:normal}.hl span{font:500 16.5px/1.45 var(--f)}
 .ob.lt .obmid{padding-bottom:110px}
 .ob.lt .obbot{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff 40%);padding-top:26px}
+
+/* plan extras */
+.sup{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:6px 24px 4px;scrollbar-width:none}
+.sup::-webkit-scrollbar{display:none}
+.sup>div{flex:0 0 78%;scroll-snap-align:center;text-align:center}
+.sup .art{height:230px;border-radius:26px;background:#f4f6fb;display:grid;place-items:center;position:relative;overflow:hidden}
+.sup .art svg{width:150px;height:150px}
+.sup .chip{position:absolute;padding:6px 14px;border-radius:999px;background:#e2f45a;color:#3b4500;font:600 14px var(--f)}
+.sup p{font:500 18px/1.4 var(--f);margin:16px 6px 0;color:#0e1525}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;margin-top:6px}
+.cmp>div{padding:22px 14px 22px 16px}.cmp>div:first-child{background:#f4f4f5}.cmp>div:last-child{background:#0d2660;color:#fff}
+.cmp h6{margin:0 0 18px;text-align:center;font:800 17px var(--f)}
+.cmp p{display:flex;gap:10px;margin:0 0 16px;font:500 15px/1.4 var(--f)}.cmp p:last-child{margin:0}
+.cmp p b{flex:none;font-size:18px;line-height:1.1}
+/* celebration + welcome */
+.ob.cg{background:radial-gradient(ellipse 90% 60% at 50% 35%,#123a8f 0%,#0a1d4d 55%,#050c22 100%);color:#fff}
+.ob.cg::before,.ob.wl::before{display:none}
+.hexbg{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='208' viewBox='0 0 120 208'%3E%3Cpath d='M60 0 120 34.6v69.3L60 138.6 0 103.9V34.6zM60 138.6v69.4M0 34.6 -60 0M120 34.6 180 0' fill='none' stroke='%232f6bf5' stroke-opacity='.35' stroke-width='1.5'/%3E%3C/svg%3E");background-size:120px 208px}
+.ob.wl .hexbg{opacity:.55;-webkit-mask:linear-gradient(#000 0,transparent 22%,transparent 72%,#000 100%)}
+.cgw{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(70px + env(safe-area-inset-top)) 28px 10px;overflow-y:auto}
+.cgw .wm{position:absolute;top:calc(28px + env(safe-area-inset-top));font:800 22px var(--f);letter-spacing:.32em}
+.cgw h2{font:800 40px var(--f);letter-spacing:-.02em;margin:0}
+.cgw .sub{font:500 18px var(--f);margin:12px 0 30px;opacity:.9}
+.medal{width:min(230px,30vh);height:min(230px,30vh);flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e2f45a 0 75%,rgba(255,255,255,.12) 0);position:relative}
+.medal::before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a57c9,#0b1d52)}
+.medal div{position:relative;text-align:center}.medal b{display:block;font:900 72px/1 var(--f);letter-spacing:-.04em}.medal span{font:600 15px var(--f);opacity:.85}
+.cgw .cgbig{font:800 42px var(--f);margin:24px 0 0;color:#fff}.cgw .cglbl{font:600 17px var(--f);color:#e2f45a}
+.cgw p.ft{font:500 17px/1.5 var(--f);margin:34px 0 0;opacity:.92;max-width:30ch}
+.ob.wl{background:#fff;color:#0e1525}
+.wlw{position:relative;flex:1;overflow-y:auto;padding:calc(22px + env(safe-area-inset-top)) 26px 20px;text-align:center}
+.wlw h2{font:800 32px/1.2 var(--f);letter-spacing:-.02em;margin:30px 0 4px}
+.wlw .party{font-size:46px;margin:4px 0}
+.wlw .for{color:#4b5563;font:500 17px var(--f);margin:0 0 26px}
+.msgc{margin:0 auto;max-width:330px;border-radius:30px;background:linear-gradient(170deg,#16285a,#0b1636 60%,#070e24);color:#fff;text-align:left;padding:26px 24px;box-shadow:0 18px 40px rgba(11,22,54,.25)}
+.msgc p{font:500 16.5px/1.6 var(--f);margin:0 0 14px}.msgc p:last-child{margin:0}
+.msgc b{color:#e2f45a}
+/* log progress */
+.lp{position:fixed;inset:0;z-index:72;background:#fff;color:#0e1525;display:flex;flex-direction:column;font-family:var(--f)}
+.lp[hidden]{display:none}
+.lpt{display:flex;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 20px 0}
+.lpt button{width:44px;height:44px;border:0;background:none;color:#0e1525;display:grid;place-items:center;cursor:pointer;margin-left:-8px}
+.lpm{flex:1;overflow-y:auto;padding:18px 22px 20px}
+.lph{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.lph h2{font:800 25px var(--f);letter-spacing:-.01em;margin:0}
+.lpd{position:relative;padding:10px 18px;border-radius:999px;background:#f2f3f5;font:600 15px var(--f)}
+.lpd input{position:absolute;inset:0;opacity:0}
+.lp label.l{display:block;font:500 16.5px var(--f);margin:0 0 10px;color:#0e1525}
+.lpf{display:flex;align-items:center;width:100%;height:62px;border-radius:20px;border:1.5px solid #e2e4e9;background:#fff;padding:0 20px;font:500 18px var(--f);color:#0e1525;margin-bottom:22px;cursor:pointer;text-align:left}
+.lpf span{flex:1}.lpf span.ph{color:#6b7280}
+.lpf input{flex:1;border:0;background:none;font:500 18px var(--f);color:#0e1525;padding:0;min-height:0;height:100%}
+.lpf input:focus{outline:none}
+.lphr{height:1px;background:#e5e7eb;margin:6px -22px 24px}
+.lpu{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.lpu h3{font:800 22px var(--f);margin:0;color:#0e1525}
+.lpu button{width:34px;height:34px;border-radius:50%;border:1.8px solid #0e1525;background:none;font:700 17px var(--f);color:#0e1525}
+.lps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lps label{position:relative;aspect-ratio:9/16;max-height:200px;border-radius:22px;border:2px dashed #e2f45a;background:#f8fbe2 center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:500 15px var(--f);cursor:pointer;overflow:hidden}
+.lps label i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:24px;color:#3b4500}
+.lps label em{position:absolute;right:8px;bottom:8px;padding:4px 12px;border-radius:999px;background:#e2f45a;font:600 14px var(--f);font-style:normal}
+.lps label.has{border-style:solid}.lps label.has i,.lps label.has>span{display:none}
+.lps input{position:absolute;inset:0;opacity:0}
+.lpb{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 22px calc(16px + env(safe-area-inset-bottom))}
+.lpb button{height:58px;border-radius:999px;font:600 18px var(--f);cursor:pointer}
+.lpb .c{background:#fff;border:1.5px solid #d1d5db;color:#0e1525}.lpb .s{background:#2457e6;border:0;color:#fff}.lpb .s:disabled{background:#f2f3f5;color:#a0a7b4}
+.lpm2{position:fixed;inset:0;z-index:74;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:22px}
+.lpm2>div{width:100%;max-width:400px;border-radius:30px;background:#fff;overflow:hidden;text-align:center;padding:0 22px 22px}
+.lpm2 .ill{margin:0 -22px;padding:26px 0 8px;background:radial-gradient(ellipse 70% 80% at 50% 40%,#dbe6ff 0%,#fff 75%);display:flex;justify-content:center;align-items:center;gap:12px}
+.lpm2 .ill div{width:82px;height:122px;border-radius:14px;background:linear-gradient(180deg,#c9d8f5,#9fb6e6);display:grid;place-items:end center;overflow:hidden;position:relative}
+.lpm2 .ill div.m{width:98px;height:146px;background:linear-gradient(180deg,#3a4f86,#22325e)}
+.lpm2 .ill svg{width:80%;height:auto}
+.lpm2 .ill .r{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:4px 12px;border-radius:999px;background:#e2f45a;font:700 15px var(--f);color:#0e1525}
+.lpm2 .tip{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#e2f45a;font:600 16px var(--f);margin-top:10px}
+.lpm2 h3{font:800 24px var(--f);margin:14px 0 8px;color:#0e1525}
+.lpm2 p{font:500 16px/1.5 var(--f);color:#4b5563;margin:0 0 22px}.lpm2 p b{color:#0e1525}
+.lpm2 button{width:100%;height:56px;border-radius:999px;border:0;background:#2457e6;color:#fff;font:600 18px var(--f)}
+.wpk{position:fixed;inset:0;z-index:76;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.wpk>div{width:100%;background:#0a0a0a;border-radius:28px 28px 0 0;padding:18px 22px calc(18px + env(safe-area-inset-bottom));color:#fff;--ob:#0a66ff}
+.wpk h4{margin:0 0 4px;text-align:center;font:700 18px var(--f)}
+.wpk .obnext{margin-top:14px}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -960,6 +1038,7 @@ html,body,button,a,input,select,textarea,label,.slide,.card{touch-action:manipul
 </template>
 
 <div class="ob" id="ob" hidden></div>
+<div class="lp" id="lp" hidden></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
@@ -2906,12 +2985,12 @@ function renderHome(){const el=$('#hWork');if(!el)return;
 document.addEventListener('click',e=>{const t=e.target.closest('#hGo,#hW8,#hpWater,#hPh,#plusBtn');if(!t)return;
   if(t.id==='hGo'){go('plan');setTimeout(()=>{const c=$('#wfCard');if(c)$('#plan').scrollTo({top:c.offsetTop-70,behavior:'smooth'})},350)}
   else if(t.id==='hW8'||t.id==='hpWater')addWaterOz(8);
-  else if(t.id==='hPh')$('#openCheck').click();
+  else if(t.id==='hPh')openLogProg();
   else if(t.id==='plusBtn')openQuick()});
 function openQuick(){const Q=[['food','Log food',IC.type],['scan','Scan barcode',IC.scan],['snap','Snap meal',IC.cam],['saved','Saved meals',IC.star],['water','Water +8 oz',IC.drop,1],['weight','Weigh in',IC.scale,1],['photo','Progress photo',IC.cam,1],['spend','Food spend',IC.cash,1]];
   openSheetHTML('Add',`<div class="qa" id="qaGrid">${Q.map(q=>`<button type="button" data-q="${q[0]}"><i class="${q[3]?'l':''}">${SV(q[2],26)}</i>${q[1]}</button>`).join('')}</div>`);
   $('#qaGrid').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;
-    if(k==='water'){closeSheet();addWaterOz(8)}else if(k==='weight'){closeSheet();quickEdit('w')}else if(k==='photo'){closeSheet();$('#openCheck').click()}else if(k==='spend'){openSpend()}
+    if(k==='water'){closeSheet();addWaterOz(8)}else if(k==='weight'||k==='photo'){closeSheet();openLogProg()}else if(k==='spend'){openSpend()}
     else{closeSheet();go('fuel',false);const m={food:'type',scan:'scan',snap:'photo',saved:'saved'}[k];document.querySelector(`[data-flog="${m}"]`)?.click()}}}
 
 
@@ -2932,13 +3011,13 @@ function renderPSum(){const el=$('#pSum');if(!el)return;
   const RG=[['all','All time'],['w','1 week'],['m','1 month'],['6m','6 months']];
   el.innerHTML=`<div class="sh" style="margin-top:6px">Your progress<button type="button" id="pRedo">Redo setup</button></div><div class="pseg" id="pSeg">${RG.map(r=>`<button type="button" data-pr="${r[0]}" aria-pressed="${PRANGE===r[0]}">${r[1]}</button>`).join('')}</div>
    <div class="pst"><div class="card"><i>${SV(IC.dumb,18)}</i><b>${days.size}</b><small>Workouts</small></div><div class="card"><i>${SV('<circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 9.5V13l2.2 1.6M10 3h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>',18)}</i><b>${mins>=1000?(mins/1000).toFixed(1)+'k':fmt(mins)}</b><small>Minutes</small></div><div class="card"><i>${SV(IC.cam,18)}</i><b>${ph.filter(p=>p.date>=cut).length}</b><small>Photos</small></div></div>
-   <div class="sh">Weight <small class="muted" style="font-weight:600;font-size:13px;margin-right:auto;margin-left:6px">in lb</small><button type="button" id="pLogW">+ Log weight</button></div>
+   <div class="sh">Weight <small class="muted" style="font-weight:600;font-size:13px;margin-right:auto;margin-left:6px">in lb</small><button type="button" id="pLogW">+ Log progress</button></div>
    <div class="card"><div class="pw"><div><small>Current</small><b>${cur!=null?(+cur).toFixed(1):'–'}</b></div><div><small>Highest</small><b>${vals.length?Math.max(...vals).toFixed(1):'–'}</b></div><div><small>Lowest</small><b>${vals.length?Math.min(...vals).toFixed(1):'–'}</b></div></div>${chart}</div>
    <div class="sh">Progress photos<button type="button" id="pAddPh">+ Add photo</button></div>
    <div class="pstrip"><button class="padd" type="button" data-padd="1">+ Add</button>${ph.slice(0,12).map(p=>`<button type="button" data-pph="${esc(p.id)}" style="background-image:url('/_blob/${encodeURIComponent(p.assetId)}')" aria-label="${esc(p.tag||'Photo')} ${esc(fmtD(p.date))}"><span>${esc(fmtD(p.date))}</span></button>`).join('')}</div>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pr],#pLogW,#pAddPh,[data-padd],[data-pph]');if(!b)return;
-  if(b.dataset.pr){PRANGE=b.dataset.pr;renderPSum()}else if(b.id==='pLogW')quickEdit('w');else $('#openCheck').click()});
+  if(b.dataset.pr){PRANGE=b.dataset.pr;renderPSum()}else if(b.dataset.pph){$('#openCheck').click()}else openLogProg()});
 
 
 function openMoveStart(){const p=prog();if(!p)return;openSheetHTML('Change start date',`<p class="muted" style="margin-top:0">Day 1 moves to the date you pick. Attempts and resets start fresh, and days before it aren't judged.</p><label for="mvD">Day 1</label><input type="date" id="mvD" value="${esc(p.start)}"><button class="btn" id="mvGo" type="button" style="width:100%">Save</button>`);
@@ -2975,7 +3054,7 @@ function openOB(auto){const P=items.find(i=>i.id==='profile')||{},bs=BS&&!BS.mis
   $('#ob').hidden=false;obRender()}
 function obCanNext(){const a=OB.a,k=OBS[OB.i];return k==='name'?a.name.trim().length>0:k==='sex'?!!a.sex:k==='exp'?!!a.exp:k==='act'?!!a.act:k==='where'?!!a.where:k==='diet'?!!a.diet:k==='glp'?!!a.glp:true}
 function obDefWeeks(){const d=Math.abs(OB.a.w-OB.a.gw);return Math.max(4,Math.round(d/1.25))}
-function obRender(){const el=$('#ob'),k=OBS[OB.i],a=OB.a;el.classList.toggle('lt',k==='plan');
+function obRender(){const el=$('#ob'),k=OBS[OB.i],a=OB.a;el.classList.remove('cg','wl');el.classList.toggle('lt',k==='plan');
   const top=k==='plan'?`<div class="obtop"><span></span><span class="obwm">LEVEL UP</span><span></span></div>`
    :`<div class="obtop"><button class="obback" type="button" id="obBack" aria-label="Back" ${OB.i===0&&OB.auto?'hidden':''}><svg viewBox="0 0 24 24" width="26" height="26"><path d="${OB.i===0?'M6 6l12 12M18 6 6 18':'M19 12H5m6-6-6 6 6 6'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="obbar"><i style="width:${Math.round((OB.i+1)/(OBS.length-1)*100)}%"></i></div><span></span></div>`;
   const opt=(val,label,ic,sel,sub)=>`<button class="obopt" type="button" data-ov="${val}" aria-pressed="${sel===val}"><span class="oi">${ic}</span><span style="flex:1">${label}${sub?`<small>— ${sub}</small>`:''}</span><span class="ck">${sel===val?CHK:''}</span></button>`;
@@ -3046,7 +3125,17 @@ function obPlanHTML(){const a=OB.a,nm=a.name.trim().split(' ')[0]||'you',lvl={be
     <div><i>📸</i><p style="margin:0"><b>Track your progress</b><span>Take a progress photo every week. You’ll want to see the difference.</span></p></div></div>
    <h4 style="font-size:25px;margin-top:36px">Your potential weight journey</h4><div class="jr" id="obJr"></div><div class="jrl"><span>Today</span><span>${esc(fmt2(end))}</span></div>
    <h4 style="font-size:25px;margin-top:34px">Journey highlights</h4>
-   <div class="hl"><div><i>🚀</i><span>${Math.abs(a.w-a.gw)<2?'Hold your weight while you get stronger':a.gw<a.w?'Lose the weight, then focus on keeping it off':'Build up, then hold your new weight'}</span></div><div><i>🎯</i><span>Reach ${gwTxt} by ${esc(fmt2(end))}</span></div><div><i>💪</i><span>Build habits that last past day 75</span></div><div><i>✅</i><span>Set to your schedule, equipment and food</span></div></div></div>`}
+   <div class="hl"><div><i>🚀</i><span>${Math.abs(a.w-a.gw)<2?'Hold your weight while you get stronger':a.gw<a.w?'Lose the weight, then focus on keeping it off':'Build up, then hold your new weight'}</span></div><div><i>🎯</i><span>Reach ${gwTxt} by ${esc(fmt2(end))}</span></div><div><i>💪</i><span>Build habits that last past day 75</span></div><div><i>✅</i><span>Set to your schedule, equipment and food</span></div></div>
+   <h4 style="font-size:25px;margin-top:34px">Supporting you at every stage</h4>
+   <div class="sup">
+    <div><div class="art"><svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="34" fill="#fff" stroke="#e5e7eb" stroke-width="2"/><circle cx="50" cy="52" r="25" fill="#f1f5ff"/><path d="M36 50c4-8 12-10 18-6M42 60c6 3 13 2 18-4" stroke="#16a34a" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="58" cy="46" r="5" fill="#ea7a0c"/><circle cx="44" cy="56" r="4" fill="#e2a400"/></svg><span class="chip" style="right:22px;top:40px">Protein</span><span class="chip" style="left:18px;top:120px">Carbs</span><span class="chip" style="right:40px;bottom:28px">Fats</span></div><p>Know what to eat, with targets set for your goal</p></div>
+    <div><div class="art" style="background:#0b1636"><svg viewBox="0 0 24 24" style="color:#fff"><path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span class="chip" style="left:16px;top:16px">Day 1</span><span class="chip" style="right:16px;bottom:16px">3 × 10</span></div><p>Know exactly what workout to do, every day</p></div>
+    <div><div class="art"><svg viewBox="0 0 100 100"><path d="M22 30V20h10M68 20h10v10M78 70v10H68M32 80H22V70" stroke="#3b4500" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="30" y="50" width="40" height="22" fill="#e2f45a" opacity=".6"/><path d="M30 50h40" stroke="#3b4500" stroke-width="3"/><path d="M38 34v24M44 34v24M50 34v24M56 34v24M62 34v24" stroke="#0e1525" stroke-width="3"/></svg></div><p>Scan barcodes or snap a meal to count it for you</p></div>
+    <div><div class="art"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#eef0f4" stroke-width="10"/><circle cx="50" cy="50" r="36" fill="none" stroke="#e2f45a" stroke-width="10" stroke-dasharray="170 227" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="20" font-weight="800" fill="#0e1525">75%</text></svg></div><p>Track weight, photos and strength as you change</p></div>
+   </div>
+   <h4 style="font-size:25px;margin-top:34px">Why it works</h4>
+   <div class="cmp"><div><h6>Without a plan</h6>${['Guessing what to do','Slow or no progress','Skipping days','Guessing what to eat','Nobody keeping you honest'].map(t=>`<p><b style="color:#dc2626">✕</b>${t}</p>`).join('')}</div><div><h6>With Level Up</h6>${['A plan built around you','Weights go up when you’re ready','A checklist for every day','Calorie and macro targets','Day 1 reset keeps you honest'].map(t=>`<p><b style="color:#4ade80">✓</b>${t}</p>`).join('')}</div></div>
+   </div>`}
 function obJourney(){const a=OB.a,W=340,H=220,diff=a.w-a.gw,y0=diff>=0?50:170,y1=diff>=0?140:60,x0=24,x1=232;
   const d=`M${x0} ${y0} C ${x0+50} ${y0+(y1-y0)*.1}, ${x0+60} ${y0+(y1-y0)*.55}, ${x0+105} ${y0+(y1-y0)*.55} S ${x1-50} ${y1}, ${x1} ${y1}`;
   $('#obJr').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="jg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f6bf5" stop-opacity=".38"/><stop offset="1" stop-color="#2f6bf5" stop-opacity="0"/></linearGradient><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2f45a" stop-opacity=".45"/><stop offset="1" stop-color="#e2f45a" stop-opacity="0"/></linearGradient></defs>${[30,80,130,180].map(y=>`<line x1="10" x2="${W-6}" y1="${y}" y2="${y}" stroke="#dfe3ea" stroke-dasharray="10 8"/>`).join('')}
@@ -3060,7 +3149,7 @@ async function obSave(){if(!col){toast('Sign in to save.');return}const a=OB.a,b
     if(Math.abs((BS&&!BS.missing?BS.w:0)-a.w)>.05)await col.doc().set({kind:'health',date:today(),ts:Date.now(),weight:a.w});
     const eq=items.find(i=>i.id==='equip')||{};const{id:_e,...eb}=eq;if((eq.mode||'gym')!==a.where)await col.doc('equip').set({...eb,kind:'cfg',mode:a.where,ts:Date.now()});
     const p=prog();if(!p||!p.start){const st=obStart();const{id:_p,...ob2}=p||{};await col.doc('program').set({...ob2,kind:'program',start:st,origStart:st,strict:true,attempt:1,judged:null,resets:[],ok:{},movedJan1:true,cap:ob2.cap||{},bench:{date:st,weight:a.w,bf:null,mile:null,vert:null},ts:Date.now()})}
-    $('#ob').hidden=true;OB.open=false;go('today');toast(`You’re all set${a.name?', '+a.name.trim().split(' ')[0]:''}.`)}
+    go('today');obCelebrate()}
   catch(err){toast('Could not save. Try again.');b.disabled=false;b.textContent='Get started'}}
 $('#ob').addEventListener('click',e=>{const t=e.target.closest('#obBack,#obNext,[data-ov],[data-unit]');if(!t)return;
   if(t.id==='obBack')obGo(-1);else if(t.id==='obNext'){if(obCanNext())obGo(1)}
@@ -3068,6 +3157,56 @@ $('#ob').addEventListener('click',e=>{const t=e.target.closest('#obBack,#obNext,
   else{const k=OBS[OB.i],key={sex:'sex',exp:'exp',where:'where',diet:'diet',glp:'glp'}[k];if(key){OB.a[key]=t.dataset.ov;obRender()}}});
 function maybeOB(){if(OB.open||maybeOB.done||!col||!window.__snapOK)return;const P=items.find(i=>i.id==='profile');if(P&&P.onboarded){maybeOB.done=true;return}maybeOB.done=true;openOB(true)}
 document.addEventListener('click',e=>{if(e.target.closest('#pRedo'))openOB(false)});
+
+
+function obCelebrate(){const el=$('#ob'),a=OB.a,st=obStart(),n=dayNum();el.classList.remove('lt');el.classList.add('cg');
+  const days=n>=1?`Day ${n}`:`${Math.round((parseD(st)-parseD(today()))/864e5)}`;
+  el.innerHTML=`<div class="hexbg"></div><div class="cgw"><div class="wm">LEVEL UP</div><h2>You’re all set!</h2><div class="sub">Your plan is ready</div>
+   <div class="medal"><div><b>75</b><span>day challenge</span></div></div>
+   <div class="cgbig">${n>=1?esc(days):esc(fmtD(st))}</div><div class="cglbl">${n>=1?'Keep it going':`Day 1 · in ${esc(days)} day${days==='1'?'':'s'}`}</div>
+   <p class="ft">Calories, macros and workouts are set from your answers. Check the Today tab each morning.</p></div>
+   <div class="obbot"><button class="obnext" type="button" id="cgGo">Continue</button></div>`;
+  $('#cgGo').onclick=obWelcome}
+function obWelcome(){const el=$('#ob'),a=OB.a,nm=a.name.trim().split(' ')[0]||'',st=obStart(),T=targets();el.classList.remove('cg');el.classList.add('wl');
+  el.innerHTML=`<div class="hexbg"></div><div class="wlw"><h2>Welcome to your<br>75 Day Challenge</h2><div class="party">🎉</div><p class="for">A message just for you${nm?', '+esc(nm):''}!</p>
+   <div class="msgc"><p>${nm?esc(nm)+', ':''}this is the start. Day 1 is <b>${esc(fmtD(st))}</b>.</p>
+    <p>Every day: <b>the workout, 10,000 steps, a 1-mile run and jump rope.</b> Miss one and you go back to Day 1, so plan your day around them.</p>
+    <p>${T?`Eat about <b>${fmt(T.kcal)} calories</b> with <b>${fmt(T.p)} g of protein</b>. `:''}Log your food, drink your water, and take a progress photo every week.</p>
+    <p>Show up for 75 days and you won’t recognize where you started. Let’s go.</p></div></div>
+   <div class="obbot"><button class="obnext" type="button" id="wlGo">Let’s go!!!</button></div>`;
+  $('#wlGo').onclick=()=>{el.hidden=true;el.classList.remove('wl');OB.open=false;go('today')}}
+
+/* ===== Log progress (weight, body fat, front/side/back photos) ===== */
+let LP={date:null,w:null,bf:'',files:{}};
+function openLogProg(){LP={date:today(),w:null,bf:'',files:{}};const el=$('#lp');el.hidden=false;lpRender();
+  try{if(!localStorage.getItem('lu_protip')){localStorage.setItem('lu_protip','1');lpTip()}}catch(_){}}
+function lpRender(){const el=$('#lp'),ok=LP.w||LP.bf!==''||Object.keys(LP.files).length;
+  el.innerHTML=`<div class="lpt"><button type="button" id="lpX" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+   <div class="lpm"><div class="lph"><h2>Log progress</h2><span class="lpd">${esc(parseD(LP.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}<input type="date" id="lpDate" value="${LP.date}" max="${today()}" aria-label="Date"></span></div>
+    <label class="l">Current weight</label><button class="lpf" type="button" id="lpW"><span class="${LP.w?'':'ph'}">${LP.w?LP.w+' lbs':'Select weight'}</span><svg viewBox="0 0 24 24" width="24" height="24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <label class="l" for="lpBf">Body fat percentage</label><div class="lpf"><input id="lpBf" type="number" step="0.1" inputmode="decimal" placeholder="Enter percentage" value="${esc(LP.bf)}"><b style="font-size:22px">%</b></div>
+    <div class="lphr"></div>
+    <div class="lpu"><h3>Upload your photo</h3><button type="button" id="lpQ" aria-label="Photo tips">?</button></div>
+    <div class="lps">${['Front','Side','Back'].map(t=>`<label class="${LP.files[t]?'has':''}" style="${LP.files[t]?`background-image:url('${LP.files[t].url}')`:''}"><i>+</i><span>Add photo</span><em>${t}</em><input type="file" accept="image/*" data-lps="${t}" aria-label="${t} photo"></label>`).join('')}</div></div>
+   <div class="lpb"><button class="c" type="button" id="lpC">Cancel</button><button class="s" type="button" id="lpS" ${ok?'':'disabled'}>Save</button></div>`;
+  $('#lpBf').oninput=e=>{LP.bf=e.target.value;$('#lpS').disabled=!(LP.w||LP.bf!==''||Object.keys(LP.files).length)};
+  $('#lpDate').onchange=e=>{LP.date=e.target.value||today();lpRender()};
+  el.querySelectorAll('[data-lps]').forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(!f)return;LP.files[inp.dataset.lps]={f,url:URL.createObjectURL(f)};lpRender()})}
+function lpTip(){const m=document.createElement('div');m.className='lpm2';
+  const fig='<svg viewBox="0 0 40 60"><circle cx="20" cy="14" r="7" fill="#fff" opacity=".85"/><path d="M6 60c0-16 6-28 14-28s14 12 14 28z" fill="#fff" opacity=".85"/></svg>';
+  m.innerHTML=`<div><div class="ill"><div>${fig}</div><div class="m">${fig}<span class="r">9:16</span></div><div>${fig}</div></div><span class="tip">★ Pro tip</span><h3>Capture your best shot</h3><p>Take photos in <b>9:16 (“story” size)</b> with <b>good lighting</b>. Same spot, same time of day, upper body clearly in frame.</p><button type="button">Continue</button></div>`;
+  m.querySelector('button').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};document.body.append(m)}
+function lpWeight(){const cur=LP.w||(BS&&!BS.missing?Math.round(BS.w*10)/10:200),ints=[];for(let v=80;v<=450;v++)ints.push(v);
+  const m=document.createElement('div');m.className='wpk';m.innerHTML=`<div><h4>Current weight</h4><div class="whl" id="wpW"><div class="whlband"></div></div><button class="obnext" type="button">Done</button></div>`;document.body.append(m);
+  const cols=[{labels:ints.map(v=>v),sel:Math.max(0,Math.floor(cur)-80),flex:1.3},{labels:Array.from({length:10},(_,q)=>'.'+q),sel:Math.round((cur%1)*10)%10,flex:.7},{labels:['lbs'],sel:0,flex:.8}];
+  obWheel('wpW',cols,()=>{});m.querySelector('button').onclick=()=>{LP.w=Math.round((ints[cols[0].sel]+cols[1].sel/10)*10)/10;m.remove();lpRender()};m.onclick=e=>{if(e.target===m)m.remove()}}
+async function lpSave(){if(!col){toast('Sign in to save.');return}const b=$('#lpS');b.disabled=true;b.textContent='Saving…';const d=LP.date||today();
+  try{const bf=LP.bf===''?null:+LP.bf;if(LP.w||bf!=null)await col.doc().set({kind:'health',date:d,ts:d===today()?Date.now():parseD(d).getTime()+12*36e5,weight:LP.w||null,bf});
+    for(const[tag,v]of Object.entries(LP.files)){if(!assets)throw new Error('Photos need to be signed in');const blob=await shrink(v.f,1400),up=await assets.upload(blob);await col.doc().set({kind:'photo',date:d,tag,note:'',assetId:up.id,ts:Date.now(),analysis:null})}
+    $('#lp').hidden=true;toast('Progress saved.')}
+  catch(e){toast('Could not save: '+(e.message||e.code));b.disabled=false;b.textContent='Save'}}
+$('#lp').addEventListener('click',e=>{const t=e.target.closest('#lpX,#lpC,#lpS,#lpQ,#lpW');if(!t)return;
+  if(t.id==='lpX'||t.id==='lpC')$('#lp').hidden=true;else if(t.id==='lpS')lpSave();else if(t.id==='lpQ')lpTip();else if(t.id==='lpW')lpWeight()});
 
 /* ===== move data to the standalone app ===== */
 document.addEventListener('click',async e=>{if(!e.target.closest('.logo,.gear')||window.openAppSettings)return;
