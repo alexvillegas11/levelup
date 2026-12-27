@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Level Up">
 <meta name="theme-color" content="#061a3f">
 <link rel="manifest" href="manifest.json">
@@ -1466,9 +1466,23 @@ body.on-today .kick:not([hidden]){display:block}
 #wpVL{position:fixed;inset:0;z-index:79;background:#0e0e0e}#wpVL[hidden]{display:none}
 #wpVL .vb{position:absolute;border-radius:24px;overflow:hidden;background:#121212}#wpVL video{width:100%;height:100%;object-fit:cover;display:block}
 #wp.hasvid{background:transparent!important}#wp.hasvid .wpcard{background:transparent!important}
-html.blk,html.blk body{background:#0a0a0a!important}
+html.blk body{background:#0a0a0a!important}
 #sbBar{position:fixed;left:0;right:0;top:0;height:max(1px,env(safe-area-inset-top));background:#0a0a0a;z-index:95;pointer-events:none;display:none}
 html.blk #sbBar{display:block}html.blk .top{display:none!important}
+
+/* iOS see-through status bar: the space iOS leaves below the app shows the page canvas, so match it to the bottom of the screen */
+html:root{background:#fff!important}html.wpon:root{background:#0e0e0e!important}
+/* keep the header out of the blur iOS draws under the clock (Home Screen app only) */
+:root{--blz:0px}@media (display-mode: standalone){:root{--blz:20px}}
+.top{padding-top:calc(env(safe-area-inset-top) + var(--blz))!important;height:calc(60px + env(safe-area-inset-top) + var(--blz))!important}
+.slide{padding-top:calc(76px + env(safe-area-inset-top) + var(--blz))!important}
+.slide.holo{padding-top:calc(58px + env(safe-area-inset-top) + var(--blz))!important}
+#today{background:linear-gradient(var(--navy) 0 calc(180px + env(safe-area-inset-top) + var(--blz)),#fff 0)!important}
+.wob2{top:calc(env(safe-area-inset-top) + var(--blz))!important}
+.wp{padding-top:calc(env(safe-area-inset-top) + 10px + var(--blz))!important}
+.wpcard{height:calc(100vh - env(safe-area-inset-top) - var(--blz) - 214px)!important}@supports(height:100dvh){.wpcard{height:calc(100dvh - env(safe-area-inset-top) - var(--blz) - 214px)!important}}
+.pghd{padding-top:calc(10px + env(safe-area-inset-top) + var(--blz))!important}
+.kksb{height:calc(env(safe-area-inset-top) + 58px + var(--blz))!important}.kksi{top:calc(env(safe-area-inset-top) + 55px + var(--blz))!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4507,7 +4521,7 @@ function muscleOf(s){if(s.x&&s.x.lab)return s.x.lab;if(!s.x)return s.id==='rope'
 function icOf(s){return s.id==='rope'?ICS.rope:(s.id==='mile'||s.id==='run'||s.id==='walk')?ICS.run:(EX[s.id]?.g==='core'||EX[s.id]?.k==='time')?ICS.core:ICS.lift}
 let WODS=null;
 /* black status-bar area while the workout screens are open */
-(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);const old=document.querySelector('meta[name=theme-color]');if(old){const o=old.dataset.o||old.content,want=on?'#0a0a0a':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=on?'#0a0a0a':''};
+(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));const old=document.querySelector('meta[name=theme-color]');if(old){const o=old.dataset.o||old.content,want=on?'#0a0a0a':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=on?'#0a0a0a':''};
   const mo=new MutationObserver(sync);['#wo','#wp'].forEach(q=>{const e=$(q);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});sync()})();
 /* the demo video lives in its own layer behind the player, so re-rendering the player never restarts it */
 function wpVidLayer(){let L=$('#wpVL');if(!L){L=document.createElement('div');L.id='wpVL';L.hidden=true;L.innerHTML='<div class="vb"><video muted loop playsinline webkit-playsinline preload="auto"></video></div>';document.body.appendChild(L);addEventListener('resize',wpVidPos)}return L}
