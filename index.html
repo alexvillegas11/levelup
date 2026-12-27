@@ -1381,6 +1381,62 @@ body.on-today .kick:not([hidden]){display:block}
 .kp{font-size:13.5px!important}
 #kks ol{padding-top:2px!important}.kksh{padding-right:10px!important}.kksh p{letter-spacing:0!important}
 .kt b{letter-spacing:.008em!important}.kt{gap:7px!important}#kks li button{padding-right:16px!important}
+
+/* workout overview (Xeela) */
+.wo{background:#0a0a0a!important;display:block!important}.wo[hidden]{display:none!important}
+.wosc{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:120px;background:linear-gradient(#0a0a0a 0 300px,#fff 300px)}
+.wob2{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 0px);width:47px;height:47px;border-radius:50%;border:1.3px solid #333;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.wob2.l{left:16px}.wob2.r{right:16px}.wo.scr .wob2{background:#0a0a0a;border-color:#0a0a0a}
+.wohd2{background:#0a0a0a;color:#fff;text-align:center;padding:calc(env(safe-area-inset-top) + 82px) 12px 40px}
+.wohd2 h2{font:700 37px/1.1 var(--f);margin:0 0 16px;letter-spacing:-.01em}
+.wohd2 p{margin:0;font:500 16.5px var(--f);letter-spacing:.02em;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.wohd2 p i{font-style:normal;color:#5a5a5a;font-size:13px}.wohd2 p b{color:#e4f72a;font-weight:500}
+.wobd2{position:relative;background:#fff;border-radius:24px 24px 0 0;margin-top:-8px;padding:56px 0 30px;color:#0e0e0e}
+.wotr{position:absolute;left:50%;top:-16px;transform:translateX(-50%);display:flex;align-items:center;height:31px;padding:0 15px 0 0;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap}
+.wota{width:32px;height:32px;border-radius:50%;overflow:hidden;background:#2b64f1;color:#fff;display:grid;place-items:center;font:700 14px var(--f);margin-right:16px;flex:none}.wota img{width:100%;height:100%;object-fit:cover}
+.wotr b{font:500 15.5px var(--f);letter-spacing:.02em;padding-right:8px;border-right:1px solid #ddd}.wotr em{font-style:normal;color:#555;font:500 15.5px var(--f);letter-spacing:.02em;padding-left:8px}
+.wost2{display:grid;grid-template-columns:repeat(3,109px);gap:8px;justify-content:center}
+.wost2 div{height:127px;border-radius:20px;background:#f4f4f4;padding:15px 16px 0}.wost2 svg{width:24px;height:25px;color:#0d63f3;display:block}
+.wost2 b{display:block;font:500 31px/1 var(--f);margin:16px 0 10px;letter-spacing:-.01em}.wost2 span{color:#6b6b6b;font:500 15.5px var(--f);letter-spacing:.03em}
+.wohr2{height:1px;background:#e3e3e3;margin:40px 0 34px}
+.wobd2 h3{font:700 18.5px var(--f);margin:0 24px 28px;letter-spacing:.01em}
+.wotl2{position:relative;padding:0 42px 0 41px}
+.wotl2 .ex{position:relative}
+.wotl2 .ex::before{content:'';position:absolute;left:-17.5px;top:12px;height:calc(100% - 151px);border-left:1px solid #d9d9d9}
+.wotl2 .ex::after{content:'';position:absolute;left:-17.5px;bottom:-12px;height:151px;border-left:1px dashed #d9d9d9}
+.wotl2 .exl{position:relative;font:500 16px var(--f);letter-spacing:.02em;margin-bottom:17px}
+.wotl2 .exl::before{content:'';position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:#0d63f3}
+.wotl2 .ex.d .exl::before{background:#16a34a}
+.wotl2 .row{display:flex;align-items:center;gap:16px;cursor:pointer}
+.wotl2 .th{width:70px;height:108px;flex:none;border-radius:10px;background:linear-gradient(160deg,#2a2a2a,#0d0d0d);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.wotl2 .th svg{width:34px;height:34px;opacity:.85}.wotl2 .th em{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:600 9.5px var(--f);font-style:normal;opacity:.6}
+.wotl2 .ex.d .th::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:rgba(22,163,74,.75);font:800 26px var(--f)}
+.wotl2 .tx small{display:block;color:#0d63f3;font:500 16px var(--f);letter-spacing:.02em}
+.wotl2 .tx b{display:block;font:700 20px/1.2 var(--f);margin:6px 0 7px;letter-spacing:.005em}
+.wotl2 .tx span{color:#555;font:500 15.5px var(--f);letter-spacing:.03em;display:flex;gap:10px;align-items:center}.wotl2 .tx span i{font-style:normal;font-size:12px;color:#222}
+.wotl2 .rest{display:flex;align-items:center;gap:16px;margin:34px 0 0;padding:0 0 26px;border-bottom:1.5px solid #e6e6e6;margin-bottom:24px}
+.wotl2 .rest.none{margin-top:20px;padding:0}
+.wotl2 .rest i{width:70px;height:70px;flex:none;border-radius:50%;border:4px solid #e4f72a;display:grid;place-items:center;font:500 15.5px var(--f);font-style:normal;color:#444;letter-spacing:.02em}
+.wotl2 .rest b{display:block;font:700 20px var(--f);margin-bottom:8px}.wotl2 .rest span{color:#555;font:500 16px var(--f);letter-spacing:.03em}
+.wo .wobot{z-index:2}
+.wohd2{padding-top:calc(env(safe-area-inset-top) + 75px)!important;padding-bottom:30px!important}
+.wohd2 h2{font-size:35px!important}.wohd2 p{font-size:14.8px!important;letter-spacing:.01em!important}
+.wotr b,.wotr em{font-size:13.5px!important;letter-spacing:.01em!important}
+.wost2 span{font-size:14.3px!important;letter-spacing:.02em!important}
+.wohr2{margin-bottom:31px!important}.wobd2 h3{font-size:17px!important;margin-bottom:23px!important}
+.wotl2 .exl{font-size:13.5px!important;letter-spacing:.01em!important;margin-bottom:14px!important}
+.wotl2 .tx small{font-size:13.5px!important;letter-spacing:.01em!important;margin-top:-6px}
+.wotl2 .tx b{font-size:17px!important;letter-spacing:0!important;margin:6px 0 6px!important}
+.wotl2 .tx span{font-size:13.5px!important;letter-spacing:.02em!important}
+.wotl2 .rest i{font-size:13.5px!important;letter-spacing:0!important}
+.wotl2 .rest b{font-size:17.5px!important}.wotl2 .rest span{font-size:14.5px!important;letter-spacing:.02em!important}
+.wohd2 h2{font-size:33.5px!important}.wohd2 p{font-size:13.4px!important}
+.wotr b,.wotr em{font-size:12px!important}.wotr b{padding-right:9px!important}.wotr em{padding-left:9px!important}.wota{margin-right:16px!important}
+.wost2 span{font-size:13.4px!important}.wobd2 h3{font-size:15.5px!important}
+.wotl2 .exl{font-size:11.6px!important;padding:0!important;text-indent:0!important}
+.wotl2 .tx small{font-size:11.6px!important}.wotl2 .tx b{font-size:15.5px!important}.wotl2 .tx span{font-size:11.6px!important}
+.wotl2 .rest i{font-size:12px!important}.wotl2 .rest b{font-size:15.5px!important;margin-bottom:6px!important}.wotl2 .rest span{font-size:13.4px!important}
+.wotl2 .rest{padding-bottom:16px!important;margin-bottom:19px!important}
+.wohd2{padding-bottom:38px!important}.wohr2{margin-bottom:33px!important}.wobd2 h3{margin-bottom:28px!important}.wotl2 .exl{margin-bottom:16px!important}.wotl2 .tx{transform:translateY(4px)}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -1816,15 +1872,15 @@ const EX={
   pike:{n:'Pike push-ups → handstand push-ups',k:'bw'},
   latr:{n:'Lateral raises',k:'db'},
   trix:{n:'Overhead triceps extension',k:'db'},
-  hlr:{n:'Hanging leg raises',k:'bw'},
+  hlr:{n:'Hanging Leg Raises',k:'bw'},
   box:{n:'Box jumps',k:'plyo'},
-  squat:{n:'Back squat',k:'bar',comp:1,lower:1},
+  squat:{n:'Back Squat',k:'bar',comp:1,lower:1},
   rdl:{n:'Romanian deadlift',k:'bar',comp:1,lower:1},
   bss:{n:'Bulgarian split squat (DB each hand)',k:'db',lower:1},
   calf:{n:'Single-leg calf raise (DB)',k:'db',lower:1},
   plank:{n:'Plank',k:'time'},
   splank:{n:'Side plank (each side)',k:'time'},
-  deadbug:{n:'Dead bugs',k:'bw'},
+  deadbug:{n:'Deadbugs',k:'bw'},
   pullup:{n:'Pull-ups',k:'bw'},
   row:{n:'One-arm dumbbell row',k:'db',comp:1},
   pulldown:{n:'Lat pulldown',k:'cable',comp:1},
@@ -1834,7 +1890,7 @@ const EX={
   broad:{n:'Broad jumps',k:'plyo'},
   pogo:{n:'Pogo hops → depth jumps',k:'plyo'},
   trapdl:{n:'Trap-bar deadlift',k:'bar',comp:1,lower:1},
-  stepup:{n:'Dumbbell step-ups',k:'db',lower:1},
+  stepup:{n:'Dumbbell Stepups',k:'db',lower:1},
   nordic:{n:'Nordic curl negatives',k:'bw'},
   seatcalf:{n:'Seated calf raise',k:'cable',lower:1},
   hs:{n:'Wall handstand hold',k:'time'},
@@ -1852,8 +1908,12 @@ Object.entries({
  stepup:['db box','single','quads,glute max'],nordic:['','ham','hamstrings'],seatcalf:['cable','calf','soleus'],hs:['','vpush','front delts,triceps'],lsit:['','core','lower abs,hip flexors,triceps'],pushup:['','hpush','middle chest,triceps,front delts']
 }).forEach(([id,[eq,g,m]])=>Object.assign(EX[id],{eq:eq?eq.split(' '):[],g,m:m.split(',')}));
 Object.assign(EX,{
+ toetouch:{n:'Toe Touches',k:'bw',eq:[],g:'core',m:['upper abs','lower abs'],an:'deadbug'},
+ hipthrust:{n:'Hip Thrust Machine',k:'cable',comp:1,lower:1,eq:['cable'],g:'hinge',m:['glute max','hamstrings'],an:'rdl'},
+ hamcurl:{n:'Hamstring Curls',k:'cable',lower:1,eq:['cable'],g:'ham',m:['hamstrings'],an:'rdl'},
+ legext:{n:'Quad Extensions',k:'cable',lower:1,eq:['cable'],g:'squat',m:['quads'],an:'bwsquat'},
  airsq:{n:'Air squats',k:'bw',eq:[],g:'squat',m:['quads','glute max'],an:'bwsquat'},
- mclimb:{n:'Mountain climbers',k:'time',eq:[],g:'core',m:['abs','hip flexors'],an:'plank'},
+ mclimb:{n:'Mountain Climbers',k:'time',eq:[],g:'core',m:['abs','hip flexors'],an:'plank'},
  bbbench:{n:'Barbell bench press',k:'bar',comp:1,eq:['bar','bench','rack'],g:'hpush',m:['middle chest','upper chest','front delts','triceps'],an:'bbbench'},
  mpress:{n:'Machine chest press',k:'cable',comp:1,eq:['cable'],g:'hpush',m:['middle chest','front delts','triceps'],an:'dbbench'},
  dbfloor:{n:'Dumbbell floor press',k:'db',comp:1,eq:['db'],g:'hpush',m:['middle chest','triceps'],an:'dbbench'},
@@ -1897,7 +1957,7 @@ const swapsDoc=()=>items.find(i=>i.id==='swaps')||{always:{},day:{}};
 function resolveEx(id,ds=today()){const S=swapsDoc(),d=(S.day||{})[ds]||{};let t=d[id]||(S.always||{})[id]||id;if(!EX[t])t=id;
   if(!canDo(t)){const a=altsFor(id).find(x=>!x.hurt)||altsFor(id)[0];if(a)return{id:a.id,auto:true}}return{id:t,swapped:t!==id}}
 const DAYS=[
-  {d:'Legs',name:'Legs and Abs',type:'Strength',min:60,ex:['box','squat','rdl','bss','calf','hlr','deadbug'],P:['quads','glute max','hamstrings','calves'],S:['adductors','lower abs','upper abs','lower back']},
+  {d:'Legs',name:'Legs and Abs',type:'Strength',min:60,ex:['mclimb','toetouch','deadbug','hlr','squat','hipthrust','hamcurl','stepup','legext'],fx:{mclimb:[1,30,'Abs',30],toetouch:[1,15,'Abs',30],deadbug:[1,20,'Abs',30],hlr:[1,10,'Abs',30],squat:[3,12,'Glutes',90],hipthrust:[3,12,'Glutes',90],hamcurl:[4,12,'Hamstrings',90],stepup:[3,12,'Quads',90],legext:[3,12,'Quads',90]},P:['quads','glute max','hamstrings','calves'],S:['adductors','lower abs','upper abs','lower back']},
   {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:55,ex:['dbbench','ohp','dips','pike','latr','pushup','rdelt'],P:['middle chest','upper chest','front delts','side delts'],S:['triceps','rear delts','serratus']},
   {d:'Back',name:'Back',type:'Strength',min:55,ex:['pullup','row','pulldown','trapdl','facepull','ytw'],P:['upper lats','lower lats','rhomboids','middle traps'],S:['rear delts','biceps','lower back','glute max']},
   {d:'Abs',name:'Abs and Cardio',type:'Cardio',min:50,ex:['plank','splank','hlr','mclimb','deadbug','lsit'],run:'cardio',P:['upper abs','lower abs','obliques','quads'],S:['hip flexors','calves','serratus','hamstrings']},
@@ -2066,7 +2126,8 @@ function openCap(){
 }
 
 /* today's session + logger */
-function sessionList(dow,n,ds){return DAYS[dow].ex.map(o=>{const r=resolveEx(o,ds);return{id:r.id,orig:o,auto:!!r.auto,swapped:!!r.swapped,...presc(r.id,n)}})}
+function sessionList(dow,n,ds){const FX=DAYS[dow].fx||{};return DAYS[dow].ex.map(o=>{const r=resolveEx(o,ds),p=presc(r.id,n),f=FX[o];let x={id:r.id,orig:o,auto:!!r.auto,swapped:!!r.swapped,...p};
+  if(f){const[sets,reps,lab,rest]=f,kind=p.kind==='load'?'load':'bw';x={...x,kind,sets,lo:reps,hi:reps,target:reps,lab,rest,txt:`${sets} × ${reps}${kind==='load'&&p.w?' · '+p.w+' lb':''}`}}return x})}
 function renderSession(){
   const dow=dayIdx(),D=DAYS[dow],n=Math.max(1,dayNum()||1),started=!!prog()?.start,rp=runPlan(n,dow),lg=items.find(i=>i.id==='lift_'+today());
   const inj=injuries().map(i=>i.region),hit=[...D.P,...D.S].filter(r=>inj.includes(r));
@@ -3164,10 +3225,8 @@ const WF={idx:null,date:null,left:0,total:0,iv:null,run:false};
 const wfDoc=()=>items.find(i=>i.id==='wf_'+today())||{kind:'wf',date:today(),done:[],sets:{}};
 function wfSteps(){
   const dow=dayIdx(),n=Math.max(1,dayNum()||1),D0=DAYS[dow],rp=runPlan(n,dow),QK=!!wfDoc().quick,D=QK?{...D0,name:'Home quick workout',min:20,type:'Strength'}:D0,L=QK?quickList():sessionList(dow,n),st=[];
-  st.push({id:'mile',t:'Daily mile',rx:rp.daily,demo:'run',note:rp.fitNote});
   if(rp.main)st.push({id:'run',t:'Run',rx:rp.main,demo:'run'});
   L.forEach(x=>st.push({id:x.id,t:EX[x.id].n,rx:x.txt,x,demo:x.id}));
-  st.push({id:'rope',t:'Jump rope',rx:ropePlan(n,dow).replace('Jump rope · ',''),demo:'rope'});
   if(D.type==='Walk')st.push({id:'mob',t:'Mobility',rx:'15 min: hips, hamstrings, shoulders'});
   const ORD=wfDoc().order;if(Array.isArray(ORD)&&ORD.length){const ix=id=>{const k=ORD.indexOf(id);return k<0?999:k};st.sort((a,b)=>ix(a.id)-ix(b.id))}
   return{st,D,dow,n,L};
@@ -4405,23 +4464,27 @@ function quickList(){const mk=(id,kind,target,sets=3)=>({id,orig:id,auto:false,s
 /* ===== workout overview + full-screen player ===== */
 const ICS={lift:'<path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',run:'<circle cx="15" cy="4" r="2" fill="currentColor"/><path d="M13.5 7.2 9 8.8 7 12.5l1.8.9 1.5-2.8 2-.6-1.9 5L6.5 18l1.2 1.7 4.6-3.2 1.4-2.6 2.3 2.6V22h2v-6.2l-2.6-3 1.1-2.8 1.7 2.2H22v-2h-2.8z" fill="currentColor"/>',
  rope:'<path d="M7 4v6M17 4v6M7 10c0 6 2 10 5 10s5-4 5-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',core:'<path d="M4 15h16M6 15l3-4h6l3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="18.5" cy="9" r="2" fill="currentColor"/>'};
-const restFor=s=>s.x?(s.x.kind==='load'&&EX[s.id]?.comp?120:s.x.kind==='load'?90:s.x.kind==='time'?45:60):0;
+const restFor=s=>s.x?(s.x.rest!=null?s.x.rest:s.x.kind==='load'&&EX[s.id]?.comp?120:s.x.kind==='load'?90:s.x.kind==='time'?45:60):0;
 const mmss2=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
 function stepMeta(s){const x=s.x;if(!x){const r=String(s.rx||'');let big='Go',unit='';
     if(s.id==='mile'){big='1';unit='Mile'}else if(s.id==='run'){const m=r.match(/([\d.]+)\s*mi/);big=m?m[1]:'Run';unit=m?'Miles':''}else if(s.id==='rope'){const m=r.match(/(\d+)\s*rounds?/);big=m?m[1]:'Rope';unit=m?'Rounds':''}else if(s.id==='mob'){big='15';unit='Minutes'}
     return{sets:1,big,unit,kind:'step'}}
   const tgt=x.target??x.hi??+((String(x.txt).match(/×\s*(\d+)/)||[])[1]||10);return{sets:x.sets||3,target:tgt,unit:x.kind==='time'?'Seconds':'Reps',w:x.kind==='load'?x.w:null,kind:x.kind}}
-function muscleOf(s){if(!s.x)return s.id==='rope'?'Conditioning':s.id==='mob'?'Mobility':'Cardio';const m=EX[s.id]?.m;return m&&m[0]?NICE(m[0]):'Strength'}
+function muscleOf(s){if(s.x&&s.x.lab)return s.x.lab;if(!s.x)return s.id==='rope'?'Conditioning':s.id==='mob'?'Mobility':'Cardio';const m=EX[s.id]?.m;return m&&m[0]?NICE(m[0]):'Strength'}
 function icOf(s){return s.id==='rope'?ICS.rope:(s.id==='mile'||s.id==='run'||s.id==='walk')?ICS.run:(EX[s.id]?.g==='core'||EX[s.id]?.k==='time')?ICS.core:ICS.lift}
 let WODS=null;
-function openWO(ds){ds=ds&&ds!==today()?ds:null;WODS=ds;const{st,D}=ds?stepsFor(ds):wfSteps(),W=ds?{}:wfDoc(),done=new Set(ds?(dayData(ds).workout?st.map(x=>x.id):[]):(W.done||[])),p=prog(),dn=dayNum(ds||today()),el=$('#wo');
-  const sets=st.reduce((a,x)=>a+stepMeta(x).sets,0),tip=(()=>{try{return!localStorage.getItem('lu_wotip')}catch(_){return false}})();
-  el.innerHTML=`<div class="wohd"><div class="r"><button class="wob" type="button" id="woX" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="wob" type="button" id="woM" aria-label="Training location"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></svg></button></div>
-   <h2>${esc(D.name)}</h2><p>${p&&p.start&&dn>=1&&dn<=75?`Week ${Math.ceil(dn/7)} • Day ${dn} • `:''}<b>75 Day Challenge</b></p></div>
-   <div class="wobody"><div class="wost"><div><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><b>${st.length}</b><span>Exercises</span></div><div><svg viewBox="0 0 24 24">${ICS.lift}</svg><b>${sets}</b><span>Sets</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><b>${D.min}</b><span>Mins</span></div></div>
-   <div class="wohr"></div><h3>Workout circuit</h3><div class="wotl">${st.map((x,q)=>{const M=stepMeta(x),r=restFor(x);return`<div class="ex${done.has(x.id)?' d':''}"><small>Exercise ${q+1}</small><div class="row" data-wo="${q}"><div class="th"><svg viewBox="0 0 24 24">${icOf(x)}</svg><em>3D demo</em></div><div><small>${esc(muscleOf(x))}</small><b>${esc(x.t)}</b><span>${M.kind==='step'?esc(x.rx):`${M.sets} Sets • ${M.kind==='time'?mmss2(M.target)+' seconds':M.target+' Reps'}${M.w?' • '+M.w+' lb':''}`}</span></div></div></div>${r?`<div class="rest"><i>${mmss2(r)}</i><div><b>Rest</b><span>${mmss2(r)} ${r>=60?'minutes':'seconds'}</span></div></div>`:'<div class="rest" style="border-bottom:1.5px solid #eceef1;padding:0 0 4px;margin:10px 0 18px"></div>'}`}).join('')}</div></div>
-   <div class="wobot">${ds?`<button class="obnext prev" type="button" disabled>${ds>today()?'Preview · this one is on '+esc(fmtD(ds)):'Past workout · '+esc(fmtD(ds))}</button>`:`${tip?'<div class="wotip">Tap here to start your workout!</div>':''}<button class="obnext" type="button" id="woGo">${done.size>=st.length?'Go through it again':done.size?'Continue workout':'Start workout'}</button>`}</div>`;
-  el.hidden=false}
+function openWO(ds){const p0=prog();if(!ds&&p0&&p0.start&&p0.start>today())ds=p0.start;ds=ds&&ds!==today()?ds:null;WODS=ds;const{st,D}=ds?stepsFor(ds):wfSteps(),W=ds?{}:wfDoc(),done=new Set(ds?(dayData(ds).workout?st.map(x=>x.id):[]):(W.done||[])),p=prog(),dn=dayNum(ds||today()),el=$('#wo');
+  const sets=st.reduce((a,x)=>a+stepMeta(x).sets,0),tip=(()=>{try{return!localStorage.getItem('lu_wotip')}catch(_){return false}})(),inR=p&&p.start&&dn>=1&&dn<=75,pre=ds&&ds>today();
+  const P=items.find(i=>i.id==='profile')||{},av=P.avatar?`<img src="${P.avatar}" alt="">`:`<span>${esc((P.name||'D')[0].toUpperCase())}</span>`;
+  const meta=(x,M)=>M.kind==='step'?esc(x.rx):`${M.sets} Set${M.sets===1?'':'s'}<i>•</i>${M.kind==='time'?M.target+' Seconds':M.target+' Reps'}${M.w?`<i>•</i>${M.w} lb`:''}`;
+  el.innerHTML=`<button class="wob2 l" type="button" id="woX" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="wob2 r" type="button" id="woM" aria-label="Training location"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></button>
+  <div class="wosc" id="woSc"><div class="wohd2"><h2>${inR?`Day ${dn}: `:''}${esc(D.name)}</h2><p>${inR?`<span>Week ${Math.ceil(dn/7)}</span><i>•</i><span>Day ${dn}</span><i>•</i>`:''}<b>David's 75 Day Challenge</b></p></div>
+   <div class="wobd2"><div class="wotr"><span class="wota">${av}</span><b>David</b><em>Level Up Trainer</em></div>
+   <div class="wost2"><div><svg viewBox="0 0 24 24"><path d="M14 1.5 4.5 13.5h6.5L9.5 22.5l10-12.5h-6.6z" fill="currentColor"/></svg><b>${st.length}</b><span>Exercises</span></div><div><svg viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="1" y="8" width="4.2" height="8" rx="1.3" fill="currentColor"/><rect x="18.8" y="8" width="4.2" height="8" rx="1.3" fill="currentColor"/><rect x="4" y="5.5" width="3.6" height="13" rx="1.3" fill="currentColor"/><rect x="16.4" y="5.5" width="3.6" height="13" rx="1.3" fill="currentColor"/><rect x="7" y="10.5" width="10" height="3" fill="currentColor"/></g></svg><b>${sets}</b><span>Sets</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 13.5V9.5A4 4 0 1 0 16 13.5z" fill="currentColor"/><path d="M9.5 2.5h5M12 2.5v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b>${D.min}</b><span>Mins</span></div></div>
+   <div class="wohr2"></div><h3>Workout Circuit</h3>
+   <div class="wotl2">${st.map((x,q)=>{const M=stepMeta(x),r=restFor(x)||(x.id==='run'||x.id==='mob'?0:0);return`<div class="ex${done.has(x.id)?' d':''}"><div class="exl">Exercise ${q+1}</div><div class="row" data-wo="${q}"><div class="th"><svg viewBox="0 0 24 24">${icOf(x)}</svg><em>3D demo</em></div><div class="tx"><small>${esc(muscleOf(x))}</small><b>${esc(x.t)}</b><span>${meta(x,M)}</span></div></div>${r?`<div class="rest"><i>${mmss2(r)}</i><div><b>Rest</b><span>${mmss2(r)} ${r>=60?'minutes':'seconds'}</span></div></div>`:'<div class="rest none"></div>'}</div>`}).join('')}</div></div></div>
+   <div class="wobot">${pre?`<button class="obnext prev" type="button" disabled>Starts ${esc(fmtD(ds))}</button>`:ds?`<button class="obnext prev" type="button" disabled>Past workout · ${esc(fmtD(ds))}</button>`:`${tip?'<div class="wotip">Tap here to start your workout!</div>':''}<button class="obnext" type="button" id="woGo">${done.size>=st.length?'Go through it again':done.size?'Continue workout':'Start workout'}</button>`}</div>`;
+  el.hidden=false;const sc=$('#woSc');sc.scrollTop=0;sc.onscroll=()=>el.classList.toggle('scr',sc.scrollTop>150)}
 $('#wo').addEventListener('click',e=>{const t=e.target.closest('#woX,#woM,#woGo,[data-wo]');if(!t)return;
   if(t.id==='woX')$('#wo').hidden=true;else if(t.id==='woM')openTool('eqRow','Training at');else if(t.id==='woGo'){try{localStorage.setItem('lu_wotip','1')}catch(_){}openWP()}else{const{st}=WODS?stepsFor(WODS):wfSteps(),x=st[+t.dataset.wo];if(x)openExInfo(x,WODS?null:+t.dataset.wo)}});
 document.addEventListener('click',e=>{if(e.target.closest('#wfFS'))openWO()});
@@ -4509,8 +4572,8 @@ function openCI(){const el=$('#ci'),D=DAYS[dayIdx()],P=items.find(i=>i.id==='pro
 
 /* ===== steps for any day (schedule previews) ===== */
 function stepsFor(ds){const dow=dayIdx(ds),n=Math.max(1,dayNum(ds)||1),D=DAYS[dow],rp=runPlan(n,dow),L=sessionList(dow,n,ds),st=[];
-  st.push({id:'mile',t:'Daily mile',rx:rp.daily,demo:'run'});if(rp.main)st.push({id:'run',t:'Run',rx:rp.main,demo:'run'});
-  L.forEach(x=>st.push({id:x.id,t:EX[x.id].n,rx:x.txt,x,demo:x.id}));st.push({id:'rope',t:'Jump rope',rx:ropePlan(n,dow).replace('Jump rope · ',''),demo:'rope'});
+  if(rp.main)st.push({id:'run',t:'Run',rx:rp.main,demo:'run'});
+  L.forEach(x=>st.push({id:x.id,t:EX[x.id].n,rx:x.txt,x,demo:x.id}));
   if(D.type==='Walk')st.push({id:'mob',t:'Mobility',rx:'15 min: hips, hamstrings, shoulders'});return{st,D,dow,n,L}}
 
 /* ===== queue sheet: active exercise sets + reorderable coming up ===== */
