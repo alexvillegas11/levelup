@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="color-scheme" content="light only">
 <script>try{localStorage.removeItem("lu_theme")}catch(_){}document.documentElement.classList.remove("dk");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -22,7 +21,7 @@
    PICTURE: the realistic dot-and-wire hologram, pinned at the top while the story scrolls.
    COLOUR and TYPE: near-black, ice-cyan light, white-hot / deep blue for worked muscles, red only for injuries. Inter, heavy headlines, tracked eyebrows.
    LAYOUT: three side-swiped screens; Body is a sticky-stage scroll story, stage left on wide screens. */
-:root{color-scheme:light only;--bg:#f2f3f7;--ink:#0e1525;--mute:#6b7280;--line:rgba(16,24,40,.08);--card:#ffffff;--card2:#ffffff;
+:root{color-scheme:light;--bg:#f2f3f7;--ink:#0e1525;--mute:#6b7280;--line:rgba(16,24,40,.08);--card:#ffffff;--card2:#ffffff;
 --cy:#2457e6;--red:#e11d48;--amb:#ea7a0c;--yel:#ca8a04;--grn:#16a34a;--vio:#6d5ce8;--navy:#061a3f;--lime:#ecfa4f;--f:"Plus Jakarta Sans",-apple-system,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -4875,7 +4874,7 @@ const markStarted=()=>{try{localStorage.setItem('lu_wpst',today())}catch(_){}};
 const startedToday=()=>{try{return localStorage.getItem('lu_wpst')===today()}catch(_){return false}};
 (()=>{const f=()=>{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const b=sa&&screen.height?screen.height:innerHeight;document.documentElement.style.setProperty('--wpbase',b+'px')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))})();
 /* black status-bar area while the workout screens are open */
-(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));const old=document.querySelector('meta[name=theme-color]');if(old){const o=old.dataset.o||old.content,want=on?'#0a0a0a':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=''};
+(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));const old=null;if(old){const o=old.dataset.o||old.content,want=on?'#0a0a0a':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=''};
   const mo=new MutationObserver(sync);['#wo','#wp'].forEach(q=>{const e=$(q);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});sync()})();
 /* the demo video lives in its own layer behind the player, so re-rendering the player never restarts it */
 function wpVidLayer(){let L=$('#wpVL');if(!L){L=document.createElement('div');L.id='wpVL';L.hidden=true;L.innerHTML='<div class="vb"><video muted loop playsinline webkit-playsinline preload="auto"></video></div>';document.body.appendChild(L);addEventListener('resize',wpVidPos)}return L}
@@ -5220,12 +5219,13 @@ render();
 (()=>{const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';document.body.appendChild(pr);
   const rgbOf=str=>{const m=str&&str.match(/rgba?\([^)]*\)/);if(!m)return null;const n=m[0].match(/[\d.]+/g).map(Number);return{c:m[0],a:n.length>3?n[3]:1}};
   const colAt=y=>{const bar=document.getElementById('sbBar');const els=document.elementsFromPoint(innerWidth/2,y).filter(e=>e!==bar&&e.id!=='sbBar');
-    for(const el of els){if(/^(IMG|VIDEO|CANVAS|svg)$/i.test(el.tagName))return null;const cs=getComputedStyle(el);
+    const seen=el=>{try{if(el.checkVisibility&&!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false}catch(_){}let op=1;for(let p=el;p&&p.nodeType===1;p=p.parentElement){const c=getComputedStyle(p);if(c.visibility==='hidden'||c.display==='none')return false;op*=+c.opacity;if(op<.5)return false}return true};
+    for(const el of els){if(!seen(el))continue;if(/^(IMG|VIDEO|CANVAS|svg)$/i.test(el.tagName))return null;const cs=getComputedStyle(el);
       if(cs.backgroundImage&&cs.backgroundImage.includes('gradient')){const bi=cs.backgroundImage,all=bi.match(/rgba?\([^)]*\)/g)||[],g=rgbOf(/^radial/.test(bi)?all[all.length-1]:all[0]);if(g&&g.a>.5)return g.c}
       const b=rgbOf(cs.backgroundColor);if(b&&b.a>.5)return b.c}
     return'rgb(255,255,255)'};
   let last='',busy=0;const run=()=>{busy=0;const h=pr.offsetHeight,bar=document.getElementById('sbBar');if(!bar)return;if(!h){if(bar.style.getPropertyValue('display'))bar.style.removeProperty('display');return}
-    const c=colAt(h+3);if(c==null)return;if(bar.style.getPropertyValue('display')!=='block')bar.style.setProperty('display','block','important');if(c!==last){last=c;bar.style.setProperty('background',c,'important')}};
+    const c=colAt(h+3);if(c==null)return;if(bar.style.getPropertyValue('display')!=='block')bar.style.setProperty('display','block','important');if(c!==last){last=c;bar.style.setProperty('background',c,'important');try{const n=c.match(/[\d.]+/g).slice(0,3).map(x=>(+x|0).toString(16).padStart(2,'0')).join(''),hex='#'+n,old=document.querySelector('meta[name=theme-color]');if(!old||old.content!==hex){const m=document.createElement('meta');m.name='theme-color';m.content=hex;if(old)old.replaceWith(m);else document.head.appendChild(m)}}catch(_){}}};
   const q=()=>{if(!busy){busy=1;requestAnimationFrame(run)}};
   addEventListener('scroll',q,{capture:true,passive:true});addEventListener('click',()=>setTimeout(q,60),true);addEventListener('touchend',()=>setTimeout(q,350),true);addEventListener('resize',q);setInterval(q,150);try{new MutationObserver(q).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class','style','aria-current'],childList:true})}catch(_){}addEventListener('transitionend',q,true);addEventListener('animationend',q,true);q()})();
 </script>
