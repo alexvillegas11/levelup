@@ -1489,7 +1489,7 @@ html:root{background:#fff!important}html.wpon:root{background:#0e0e0e!important}
 html.blk body{background:var(--navy)!important}#sbBar{background:var(--navy)!important}
 /* player sizing: measure from the real screen (iOS Home Screen apps report a viewport 1 status-bar shorter) */
 .wp{padding-top:calc(env(safe-area-inset-top) + 10px)!important}
-.wpcard{height:calc(var(--wpbase,100dvh) - env(safe-area-inset-top) - 155px)!important}
+.wpcard{height:calc(100vh - env(safe-area-inset-top) - 155px)!important}@supports(height:100dvh){.wpcard{height:calc(100dvh - env(safe-area-inset-top) - 155px)!important}}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
