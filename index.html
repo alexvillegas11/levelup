@@ -979,6 +979,7 @@ html,body,button,a,input,select,textarea,label,.slide,.card{touch-action:manipul
 .kb b{display:block;font:800 19px var(--f)}.kb span{display:block;color:#6b7280;font:500 15px/1.45 var(--f);margin-top:4px}
 .hsch{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
 .wo .prev{background:#e5e7eb;color:#6b7280}
+.sdsw{margin-left:auto;width:44px;height:44px;border:0;background:none;color:#4b5563;display:grid;place-items:center;cursor:pointer}.sdbar{width:1.5px;height:34px;background:#d1d5db;margin:0 4px}.sdsw+.sdbar+.go{margin-left:0}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -1692,7 +1693,7 @@ function renderLifts(){
 }
 
 const PLAN=DAYS.map(d=>({...d,ex:d.ex.map(id=>[EX[id].n,''])}));
-const dayIdx=()=>(new Date().getDay()+6)%7;
+const dayIdx=(ds)=>{ds=ds||today();const o=((typeof items!=='undefined'&&items.find(i=>i.id==='dayswap'))||{})[ds];return o!=null&&DAYS[o]?+o:(parseD(ds).getDay()+6)%7};
 const injuries=()=>{const m=new Map();for(const i of of('injury').filter(i=>i.active).map(i=>({...i,region:regName(i.region)})).sort((a,b)=>(b.ts||0)-(a.ts||0))){const c=m.get(i.region);if(c)c.ids.push(i.id);else m.set(i.region,{...i,ids:[i.id]})}return[...m.values()]};
 // pain 1 = pale pink-red, 10 = deep saturated red
 const injMix=l=>{const t=cl(((l||5)-1)/9,0,1);return{rgb:[1-.12*t,.5-.48*t,.56-.46*t],a:.75+.6*t}};
@@ -3599,7 +3600,7 @@ function openCI(){const el=$('#ci'),D=DAYS[dayIdx()],P=items.find(i=>i.id==='pro
 
 
 /* ===== steps for any day (schedule previews) ===== */
-function stepsFor(ds){const dow=(parseD(ds).getDay()+6)%7,n=Math.max(1,dayNum(ds)||1),D=DAYS[dow],rp=runPlan(n,dow),L=sessionList(dow,n,ds),st=[];
+function stepsFor(ds){const dow=dayIdx(ds),n=Math.max(1,dayNum(ds)||1),D=DAYS[dow],rp=runPlan(n,dow),L=sessionList(dow,n,ds),st=[];
   st.push({id:'mile',t:'Daily mile',rx:rp.daily,demo:'run'});if(rp.main)st.push({id:'run',t:'Run',rx:rp.main,demo:'run'});
   L.forEach(x=>st.push({id:x.id,t:EX[x.id].n,rx:x.txt,x,demo:x.id}));st.push({id:'rope',t:'Jump rope',rx:ropePlan(n,dow).replace('Jump rope · ',''),demo:'rope'});
   if(D.type==='Walk')st.push({id:'mob',t:'Mobility',rx:'15 min: hips, hamstrings, shoulders'});return{st,D,dow,n,L}}
@@ -3670,7 +3671,7 @@ function schRender(){const el=$('#sch'),st=schStart(),BSw=BS&&!BS.missing?BS.w:2
   if(SCH.tab==='w'){const days=[];for(let k=0;k<7;k++){const i=(SCH.wk-1)*7+k+1;if(i>75)break;const d=parseD(st);d.setDate(d.getDate()+i-1);days.push({i,ds:ymd(d)})}
     body=`<div class="wkch" id="schW">${Array.from({length:11},(_,q)=>`<button type="button" data-sw="${q+1}" aria-pressed="${SCH.wk===q+1}">Week ${q+1}</button>`).join('')}</div>`+days.map(o=>{const{st:S,D}=stepsFor(o.ds),sets=S.reduce((a,x)=>a+stepMeta(x).sets,0),dd=o.ds<=today()?dayData(o.ds):null;
       const tag=o.ds===today()?'<em>Today</em>':dd&&o.ds<today()?(dd.workout?'<em class="ok">Done</em>':'<em class="miss">Missed</em>'):'';
-      return`<div class="sdr" data-sd="${o.ds}"><div class="th ${D.type==='Cardio'?'c':D.type==='Walk'?'w':''}"><svg viewBox="0 0 24 24">${D.type==='Cardio'?ICS.run:D.type==='Walk'?ICS.run:ICS.lift}</svg></div><div><small>DAY ${o.i}<i></i>${esc(parseD(o.ds).toLocaleDateString(undefined,{month:'short',day:'numeric',weekday:'long'}))}</small><b>${esc(D.name)}</b><span>${S.length} Exercises • ${sets} Sets</span><br>${tag}</div><svg class="go" viewBox="0 0 24 24" width="24" height="24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>`}).join('')}
+      return`<div class="sdr" data-sd="${o.ds}"><div class="th ${D.type==='Cardio'?'c':D.type==='Walk'?'w':''}"><svg viewBox="0 0 24 24">${D.type==='Cardio'?ICS.run:D.type==='Walk'?ICS.run:ICS.lift}</svg></div><div><small>DAY ${o.i}<i></i>${esc(parseD(o.ds).toLocaleDateString(undefined,{month:'short',day:'numeric',weekday:'long'}))}</small><b>Day ${o.i}: ${esc(D.name)}</b><span>${S.length} Exercises • ${sets} Sets</span><br>${tag}</div>${o.ds===today()?`<button class="sdsw" type="button" data-dsw="${o.ds}" aria-label="Swap today’s workout"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="sdbar"></i>`:''}<svg class="go" viewBox="0 0 24 24" width="24" height="24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>`}).join('')}
   else body=`<div class="ost"><div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><b>11</b><span>Weeks</span></div><div><svg viewBox="0 0 24 24">${IC.fire}</svg><b>~${kcal}</b><span>Calories burned per day</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><b>~${avgMin}</b><span>Mins per day</span></div><div><svg viewBox="0 0 24 24">${ICS.lift}</svg><b>${groups.size}</b><span>Muscle groups</span></div></div>
    <h4>About your program</h4><p class="ab">Seventy-five days in three phases. Foundation (days 1–28) builds your base and technique. Build (29–56) adds load and volume. Peak (57–75) pushes speed, power and your best numbers. Every week has push, pull, legs and power days, two runs, and a recovery walk. Your weights rise when you hit the top of your reps, and every day includes your mile, 10,000 steps and jump rope.</p>
    <h4 style="color:#6b7280;font-weight:600;font-size:18px">Key benefits</h4>
@@ -3678,11 +3679,19 @@ function schRender(){const el=$('#sch'),st=schStart(),BSw=BS&&!BS.missing?BS.w:2
   el.innerHTML=`<div class="scht"><button type="button" id="schX" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>75 Day Challenge schedule</b><button type="button" id="schT" aria-label="Jump to this week"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
    <div class="schm"><div class="schh"><div class="n">75</div><small>Full program schedule</small><h2>Your 75 Day Challenge</h2></div><div class="seg2"><button type="button" data-st="w" aria-pressed="${SCH.tab==='w'}">Workouts</button><button type="button" data-st="o" aria-pressed="${SCH.tab==='o'}">Overview</button></div>${body}</div>`;
   const w=el.querySelector('[data-sw][aria-pressed=true]');if(w)w.scrollIntoView({inline:'center',block:'nearest'})}
-$('#sch').addEventListener('click',e=>{const t=e.target.closest('#schX,#schT,[data-st],[data-sw],[data-sd]');if(!t)return;
+$('#sch').addEventListener('click',e=>{const t=e.target.closest('#schX,#schT,[data-st],[data-sw],[data-dsw],[data-sd]');if(!t)return;if(t.dataset.dsw){openDaySwap(t.dataset.dsw);return}
   if(t.id==='schX'){$('#sch').hidden=true;return}if(t.id==='schT'){SCH.wk=null;openSch();return}
   if(t.dataset.st){SCH.tab=t.dataset.st;schRender();return}if(t.dataset.sw){SCH.wk=+t.dataset.sw;schRender();return}
   if(t.dataset.sd){openWO(t.dataset.sd)}});
 document.addEventListener('click',e=>{if(e.target.closest('#hSch'))openSch()});
+
+
+/* ===== swap today's workout for another from the week ===== */
+function openDaySwap(ds){const cur=dayIdx(ds),nat=(parseD(ds).getDay()+6)%7,done=(wfDoc().done||[]).length;
+  openSheetHTML('Swap today’s workout',`<p class="muted" style="margin-top:0">Pick any workout from your week. Your 75 Hard workout still counts.${done?' Exercises you already finished today stay logged.':''}</p>
+   ${DAYS.map((D,k)=>`<button class="swrow${k===cur?' on':''}" type="button" data-dsk="${k}"><b>${esc(D.name)}${k===nat?' · planned':''}</b><small>${esc(D.type)} · ${D.min} min</small></button>`).join('')}`);
+  $('#sheetBody').onclick=async e=>{const b=e.target.closest('[data-dsk]');if(!b||!col)return;const k=+b.dataset.dsk,S=(({id,...r})=>r)(items.find(i=>i.id==='dayswap')||{});
+    if(k===nat)delete S[ds];else S[ds]=k;try{await col.doc('dayswap').set({...S,kind:'cfg'});const W=wfDoc();if(W.order)await wfSave({order:null});closeSheet();toast(`Today is now ${DAYS[k].name}.`);setTimeout(()=>{if(!$('#sch').hidden)schRender()},120)}catch(_){toast('Could not save.')}}}
 
 /* ===== move data to the standalone app ===== */
 document.addEventListener('click',async e=>{if(!e.target.closest('.logo,.gear')||window.openAppSettings)return;
