@@ -4506,24 +4506,44 @@ let WODS=null;
 /* the demo video lives in its own layer behind the player, so re-rendering the player never restarts it */
 function wpVidLayer(){let L=$('#wpVL');if(!L){L=document.createElement('div');L.id='wpVL';L.hidden=true;L.innerHTML='<div class="vb"><video muted loop playsinline webkit-playsinline preload="auto"></video></div>';document.body.appendChild(L);addEventListener('resize',wpVidPos)}return L}
 function wpVidPos(){const L=$('#wpVL'),c=document.querySelector('#wp .wpcard');if(!L||L.hidden||!c)return;const r=c.getBoundingClientRect(),b=L.firstChild;Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
-function wpVidShow(V){const L=wpVidLayer(),v=L.querySelector('video');if(v.dataset.u!==V.url){v.dataset.u=V.url;v.src=V.url}L.hidden=false;$('#wp').classList.add('hasvid');wpVidPos();if(v.paused)v.play().catch(()=>{})}
+function wpVidShow(V){const L=wpVidLayer(),v=L.querySelector('video');if(v.dataset.u!==V.url){v.dataset.u=V.url;v.src=V.url;if(V.loop)v.currentTime=V.loop.a}vLoopAttach(v,V.loop);L.hidden=false;$('#wp').classList.add('hasvid');wpVidPos();if(v.paused)v.play().catch(()=>{})}
 function wpVidHide(){const L=$('#wpVL');if(!L)return;L.hidden=true;const w=$('#wp');if(w)w.classList.remove('hasvid');const v=L.querySelector('video');if(v&&!v.paused)v.pause()}
 
 /* ===== private demo videos (stored only on this device) ===== */
 const VMAP={},VEL={};let VDBP=null;
 function vdb(){return VDBP||(VDBP=new Promise((res,rej)=>{try{const r=indexedDB.open('lu_demo',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
 async function vTx(mode,fn){const db=await vdb();return new Promise((res,rej)=>{const t=db.transaction('v',mode),q=fn(t.objectStore('v'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
-async function vLoad(){try{const db=await vdb();await new Promise(res=>{const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res();return}const v=k.value;if(v&&v.blob&&!VMAP[k.key])VMAP[k.key]={url:URL.createObjectURL(v.blob),thumb:v.thumb||''};k.continue()};c.onerror=()=>res()});
-  if(Object.keys(VMAP).length){if(!$('#wo').hidden)openWO(WODS);if(!$('#wp').hidden)wpRender()}}catch(_){}}
+async function vLoad(){try{const db=await vdb();await new Promise(res=>{const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res();return}const v=k.value;if(v&&v.blob&&!VMAP[k.key])VMAP[k.key]={url:URL.createObjectURL(v.blob),thumb:v.thumb||'',loop:v.loop||null};k.continue()};c.onerror=()=>res()});
+  if(Object.keys(VMAP).length){(async()=>{for(const id of Object.keys(VMAP))await vEnsureLoop(id)})();if(!$('#wo').hidden)openWO(WODS);if(!$('#wp').hidden)wpRender()}}catch(_){}}
 const exVid=x=>x&&(VMAP[x.id]||VMAP[x.demo]);
 function vThumb(url){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;let done=false;const fin=d=>{if(done)return;done=true;res(d)};
   v.onloadeddata=()=>{try{v.currentTime=Math.min(.5,(v.duration||1)/3)}catch(_){fin('')}};
   v.onseeked=()=>{try{const W=210,H=324,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),r=Math.max(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*r,h=v.videoHeight*r;g.drawImage(v,(W-w)/2,(H-h)/2,w,h);fin(c.toDataURL('image/jpeg',.8))}catch(_){fin('')}};
   v.onerror=()=>fin('');setTimeout(()=>fin(''),8000)})}
+/* auto-trim: find the start/end pair whose frames match best, then loop only between them */
+async function vLoopFind(url){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;
+  try{await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=rej;setTimeout(res,8000)})}catch(_){return null}
+  const D=v.duration;if(!isFinite(D)||D<1.2||!v.videoWidth)return null;
+  const W=24,H=Math.max(12,Math.round(24*v.videoHeight/v.videoWidth)),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+  const seek=t=>new Promise(r=>{let ok=false;const h=()=>{if(ok)return;ok=true;v.removeEventListener('seeked',h);r()};v.addEventListener('seeked',h);v.currentTime=t;setTimeout(h,1500)});
+  const grab=()=>{g.drawImage(v,0,0,W,H);const d=g.getImageData(0,0,W,H).data,o=new Float32Array(W*H);for(let i=0;i<o.length;i++)o[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;return o};
+  const step=Math.max(1/30,D/160),aMax=Math.min(.6,D*.15),bMin=Math.max(D*.5,Math.min(1,D*.8)),A=[],B=[];
+  try{for(let t=0;t<=aMax+1e-6;t+=step){await seek(t);A.push([t,grab()])}for(let t=bMin;t<D-.04;t+=step){await seek(t);B.push([t,grab()])}}catch(_){return null}
+  if(!A.length||!B.length)return null;let best=null;
+  for(const[ta,fa]of A)for(const[tb,fb]of B){let e=0;for(let i=0;i<fa.length;i++)e+=Math.abs(fa[i]-fb[i]);e=e/fa.length+4*(1-(tb-ta)/D);if(!best||e<best.e)best={a:ta,b:tb,e}}
+  return best?{a:+best.a.toFixed(3),b:+best.b.toFixed(3),d:+D.toFixed(3)}:null}
+function vLoopAttach(v,L){v._loop=L||null;v.loop=true;if(v._lh)return;v._lh=1;
+  const chk=()=>{const L=v._loop;if(L&&L.b<(v.duration||1e9)-.03&&v.currentTime>=L.b-.008)v.currentTime=L.a};
+  if('requestVideoFrameCallback' in HTMLVideoElement.prototype){const cb=()=>{chk();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}
+  else{const tick=()=>{if(!v.isConnected){v._lh=0;return}if(!v.paused)chk();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  v.addEventListener('ended',()=>{if(v._loop){v.currentTime=v._loop.a;v.play().catch(()=>{})}})}
+async function vEnsureLoop(id){const m=VMAP[id];if(!m||m.loop||m._busy)return;m._busy=1;const L=await vLoopFind(m.url);m._busy=0;if(!L)return;m.loop=L;
+  try{const rec=await vTx('readonly',st=>st.get(id));if(rec)await vTx('readwrite',st=>st.put({...rec,loop:L},id))}catch(_){}
+  const v=$('#wpVL video');if(v&&v.dataset.u===m.url)vLoopAttach(v,L)}
 function pickDemoVideo(s){const inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.style.display='none';document.body.appendChild(inp);
   inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;if(f.size>400*1024*1024){toast('That video is too big. Trim it to a short clip and try again.');return}
-    toast('Saving demo video…');const url=URL.createObjectURL(f),thumb=await vThumb(url);
-    try{await vTx('readwrite',st=>st.put({blob:f,thumb,name:f.name,ts:Date.now()},s.id));VMAP[s.id]={url,thumb};delete VEL[s.id];toast('Demo video added.');if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
+    toast('Saving demo video and trimming the loop…');const url=URL.createObjectURL(f),thumb=await vThumb(url),loop=await vLoopFind(url);
+    try{await vTx('readwrite',st=>st.put({blob:f,thumb,loop,name:f.name,ts:Date.now()},s.id));VMAP[s.id]={url,thumb,loop};delete VEL[s.id];toast('Demo video added.');if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
     catch(_){URL.revokeObjectURL(url);toast('Could not save the video on this device.')}};
   inp.click()}
 async function removeDemoVideo(s){try{await vTx('readwrite',st=>st.delete(s.id))}catch(_){}const m=VMAP[s.id];if(m)URL.revokeObjectURL(m.url);delete VMAP[s.id];delete VEL[s.id];closeSheet();toast('Demo video removed.');if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
@@ -4680,7 +4700,7 @@ function openExInfo(x,startIdx){const id=x.demo||x.id,e=EX[x.id]||{},ms=e.m||(x.
    <h5>Exercise details</h5><p class="d">${esc(desc)} ${esc(x.rx?'Today: '+x.rx+'.':'')}</p>${cues.map((c,k)=>`<div class="cue">${k+1}. ${esc(c)}</div>`).join('')}
    <h5>Muscles worked</h5><div class="body"><div>${bodySVG(z,false)}<small>Front</small></div><div>${bodySVG(z,true)}<small>Back</small></div></div><div class="ml">${ms.map(m=>`<span>${esc(NICE(m))}</span>`).join('')}</div>
    ${startIdx!=null?`<button class="btn" type="button" id="exStart" style="width:100%;margin-top:22px">Start from here</button>`:''}</div>`);
-  const st=$('#exStage');const XV=exVid(x);if(XV){st.classList.add('vd');st.innerHTML=`<video src="${XV.url}" muted loop autoplay playsinline></video>`;const vv=st.querySelector('video');vv.play().catch(()=>{});st.insertAdjacentHTML('afterend','<button type="button" class="exrmv" id="exRmV">Remove demo video</button>');$('#exRmV').onclick=()=>removeDemoVideo(x)}else if(exImg(x)){st.classList.add('im');st.innerHTML=`<img src="${exImg(x)}" alt="${esc(x.t)}">`}else(async()=>{try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}st.innerHTML='';st.append(DEMO.el);if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}if(!st.isConnected)return;DEMO.api.set(holoShape());DEMO.api.play(EX[id]?.an||id)}catch(_){}})();
+  const st=$('#exStage');const XV=exVid(x);if(XV){st.classList.add('vd');st.innerHTML=`<video src="${XV.url}" muted loop autoplay playsinline></video>`;const vv=st.querySelector('video');vLoopAttach(vv,XV.loop);if(XV.loop)vv.currentTime=XV.loop.a;vv.play().catch(()=>{});st.insertAdjacentHTML('afterend','<button type="button" class="exrmv" id="exRmV">Remove demo video</button>');$('#exRmV').onclick=()=>removeDemoVideo(x)}else if(exImg(x)){st.classList.add('im');st.innerHTML=`<img src="${exImg(x)}" alt="${esc(x.t)}">`}else(async()=>{try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}st.innerHTML='';st.append(DEMO.el);if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}if(!st.isConnected)return;DEMO.api.set(holoShape());DEMO.api.play(EX[id]?.an||id)}catch(_){}})();
   const b=$('#exStart');if(b)b.onclick=()=>{closeSheet();openWP(startIdx)}}
 
 /* ===== no alternatives ===== */
