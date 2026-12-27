@@ -1484,9 +1484,9 @@ html:root{background:#fff!important}html.wpon:root{background:#0e0e0e!important}
 .pghd{padding-top:calc(10px + env(safe-area-inset-top) + var(--blz))!important}
 .kksb{height:calc(env(safe-area-inset-top) + 58px + var(--blz))!important}.kksi{top:calc(env(safe-area-inset-top) + 55px + var(--blz))!important}
 /* workout page header: navy to match the status bar strip */
-.wo{background:var(--navy)!important}.wosc{background:linear-gradient(var(--navy) 0 300px,#fff 300px)!important}.wohd2{background:var(--navy)!important}
-.wob2{border-color:rgba(255,255,255,.18)!important}.wo.scr .wob2{background:var(--navy)!important;border-color:var(--navy)!important}
-html.blk body{background:var(--navy)!important}#sbBar{background:var(--navy)!important}
+.wo{background:#0a0a0a!important}.wosc{background:linear-gradient(#0a0a0a 0 300px,#fff 300px)!important}.wohd2{background:#0a0a0a!important}
+.wob2{border-color:rgba(255,255,255,.18)!important}.wo.scr .wob2{background:#0a0a0a!important;border-color:#0a0a0a!important}
+html.blk body{background:#0a0a0a!important}#sbBar{background:#0a0a0a!important}
 /* player sizing: measure from the real screen (iOS Home Screen apps report a viewport 1 status-bar shorter) */
 .wp{padding-top:calc(env(safe-area-inset-top) + 10px)!important}
 .wpcard{height:calc(100vh - env(safe-area-inset-top) - 155px)!important}@supports(height:100dvh){.wpcard{height:calc(100dvh - env(safe-area-inset-top) - 155px)!important}}
@@ -4873,7 +4873,7 @@ const markStarted=()=>{try{localStorage.setItem('lu_wpst',today())}catch(_){}};
 const startedToday=()=>{try{return localStorage.getItem('lu_wpst')===today()}catch(_){return false}};
 (()=>{const f=()=>{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const b=sa&&screen.height?screen.height:innerHeight;document.documentElement.style.setProperty('--wpbase',b+'px')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))})();
 /* black status-bar area while the workout screens are open */
-(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));const old=document.querySelector('meta[name=theme-color]');if(old){const o=old.dataset.o||old.content,want=on?'#061a3f':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=''};
+(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));const old=document.querySelector('meta[name=theme-color]');if(old){const o=old.dataset.o||old.content,want=on?'#0a0a0a':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=''};
   const mo=new MutationObserver(sync);['#wo','#wp'].forEach(q=>{const e=$(q);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});sync()})();
 /* the demo video lives in its own layer behind the player, so re-rendering the player never restarts it */
 function wpVidLayer(){let L=$('#wpVL');if(!L){L=document.createElement('div');L.id='wpVL';L.hidden=true;L.innerHTML='<div class="vb"><video muted loop playsinline webkit-playsinline preload="auto"></video></div>';document.body.appendChild(L);addEventListener('resize',wpVidPos)}return L}
@@ -5212,6 +5212,20 @@ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&selRegion){se
 })();
 render();
 }
+</script>
+<script>
+/* status strip: match the colour of whatever page content sits just below it */
+(()=>{const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';document.body.appendChild(pr);
+  const rgbOf=str=>{const m=str&&str.match(/rgba?\([^)]*\)/);if(!m)return null;const n=m[0].match(/[\d.]+/g).map(Number);return{c:m[0],a:n.length>3?n[3]:1}};
+  const colAt=y=>{const bar=document.getElementById('sbBar');const els=document.elementsFromPoint(innerWidth/2,y).filter(e=>e!==bar&&e.id!=='sbBar');
+    for(const el of els){if(/^(IMG|VIDEO|CANVAS|svg)$/i.test(el.tagName))return null;const cs=getComputedStyle(el);
+      if(cs.backgroundImage&&cs.backgroundImage.includes('gradient')){const bi=cs.backgroundImage,all=bi.match(/rgba?\([^)]*\)/g)||[],g=rgbOf(/^radial/.test(bi)?all[all.length-1]:all[0]);if(g&&g.a>.5)return g.c}
+      const b=rgbOf(cs.backgroundColor);if(b&&b.a>.5)return b.c}
+    return'rgb(255,255,255)'};
+  let last='',busy=0;const run=()=>{busy=0;const h=pr.offsetHeight,bar=document.getElementById('sbBar');if(!bar)return;if(!h){bar.style.removeProperty('display');return}
+    const c=colAt(h+3);if(c==null)return;bar.style.setProperty('display','block','important');if(c!==last){last=c;bar.style.setProperty('background',c,'important')}};
+  const q=()=>{if(!busy){busy=1;requestAnimationFrame(run)}};
+  addEventListener('scroll',q,{capture:true,passive:true});addEventListener('click',()=>setTimeout(q,60),true);addEventListener('touchend',()=>setTimeout(q,350),true);addEventListener('resize',q);setInterval(q,400);q()})();
 </script>
 </body>
 </html>
