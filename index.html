@@ -1524,6 +1524,25 @@ html.blk body{background:var(--navy)!important}#sbBar{background:var(--navy)!imp
 .wpexl{background:#fff;border:1.5px solid #d93a3a;color:#d93a3a;margin-bottom:12px}.wpexs{background:#2b64f1;border:0;color:#fff}
 .wpexc{padding-top:31px!important}.wpexh{margin-bottom:13px!important}.wpexc p{font-size:15px!important;margin-bottom:22px!important;letter-spacing:.035em!important}
 .wpext small{font-size:11.6px!important}.wpexl,.wpexs{font-size:15.2px!important}
+
+/* exercise details sheet */
+#xd{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.45);opacity:0;transition:opacity .25s}#xd.on{opacity:1}
+.xdp{position:absolute;left:0;right:0;bottom:0;top:env(safe-area-inset-top);background:#fff;border-radius:24px 24px 0 0;overflow:hidden;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);font-family:var(--f);color:#0e0e0e}
+#xd.on .xdp{transform:none}
+.xdh{position:relative;flex:none;background:#f4f4f4;display:flex;align-items:center;gap:16px;padding:44px 16px 16px;min-height:156px;box-sizing:border-box}
+.xdg{position:absolute;left:50%;top:12px;width:56px;height:4px;margin-left:-28px;border-radius:4px;background:#6e6e6e;cursor:pointer}.xdg::after{content:'';position:absolute;inset:-14px -24px}
+.xdt{width:62px;height:96px;flex:none;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#2a2a2a,#0d0d0d);display:grid;place-items:center;color:#fff}
+.xdt img{width:100%;height:100%;object-fit:cover}.xdt.im{background:#e9e9e9}.xdt img.xdci{object-fit:cover;object-position:56% 50%}.xdt svg{width:30px;height:30px}
+.xdh b{display:block;font:700 17.5px/1.25 var(--f);letter-spacing:.01em;margin-bottom:6px}
+.xdc{display:inline-flex;align-items:center;height:20px;padding:0 12px;border-radius:999px;background:#e4f72a;font:500 12.5px var(--f);letter-spacing:.02em}
+.xdb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 24px calc(40px + env(safe-area-inset-bottom))}
+.xdb h3{font:700 15.5px var(--f);letter-spacing:.02em;margin:0 0 24px}
+.xdm{margin:0 0 20px;font:400 15px/22px var(--f);letter-spacing:.03em}
+.xds{background:#f4f4f4;border-radius:20px;padding:15px 16px;margin-bottom:8px;font:500 14.3px/20px var(--f);letter-spacing:.04em}
+.xdb .xdmw{margin:44px 0 12px;font-size:15.5px}
+.xdbody{display:block;width:104px;height:276px;margin:0 auto}
+.xdb h3{margin-bottom:18px!important}.xdm{font-size:14.5px!important}.xds{font-size:13.3px!important}.xdh b{font-size:16.9px!important}
+.xdb .xdmw{margin-top:38px!important;margin-bottom:2px!important}.xdbody{width:124px!important;height:330px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4653,6 +4672,58 @@ function wpRender(){const{st}=wfSteps(),s=st[WP.i],el=$('#wp');if(!s){wpDone();r
    ${WP.rest>0?wpRestHTML(st):''}${WP.paused?`<div class="wpps" id="wpPs"><button class="wpi wpx wpx2" type="button" id="wpX2" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="wppc2"><h2>Paused</h2><button type="button" id="wpPlay" aria-label="Play"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M6.5 3v18l15-9z" fill="#0d63f3"/></svg></button><span>Play</span></div><button class="wpdet" type="button" id="wpDet"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7.4" r="1.3" fill="currentColor"/><path d="M12 10.8v6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Exercise Details</button></div>`:''}`;
   wpDemo(s);wpPauseMedia()}
 function wpPauseMedia(){const v=document.querySelector('#wpVL video');if(!v||$('#wpVL').hidden)return;if(WP.paused){if(!v.paused)v.pause()}else if(v.paused)v.play().catch(()=>{})}
+
+/* ===== Exercise Details sheet (Xeela) ===== */
+const EXDET={
+ mclimb:{p:'Abs',s:'Obliques',r:['abs'],r2:['obl'],st:['Start in a plank position','Alternately bring your knees toward your chest','Keep body stable by bracing your core']},
+ toetouch:{p:'Abs',s:'Obliques',r:['abs'],r2:['obl'],st:['Lie on your back with your legs raised straight up','Reach your hands toward your toes, lifting your shoulders','Lower back down slowly with control']},
+ deadbug:{p:'Abs',s:'Obliques',r:['abs'],r2:['obl'],st:['Lie on your back with arms up and knees bent at 90°','Extend your opposite arm and leg toward the floor','Return to the start and switch sides, keeping your back flat']},
+ hlr:{p:'Abs',s:'Hip Flexors',r:['abs'],r2:['obl','forearm'],st:['Hang from a bar with your arms straight','Raise your legs up toward your chest','Lower slowly without swinging']},
+ squat:{p:'Glutes',s:'Quads',r:['glute'],r2:['ham','lowback'],st:['Set the bar on your upper back, feet shoulder-width apart','Sit your hips back and down until your thighs are parallel','Drive through your heels to stand back up']},
+ hipthrust:{p:'Glutes',s:'Hamstrings',r:['glute'],r2:['ham'],st:['Sit with your upper back against the pad and the belt across your hips','Drive your hips up until your body is straight from knees to shoulders','Squeeze your glutes at the top, then lower with control']},
+ hamcurl:{p:'Hamstrings',s:'Calves',r:['ham'],r2:['calf'],st:['Lie face down with the pad just above your heels','Curl your heels toward your glutes','Lower slowly back to the start']},
+ stepup:{p:'Quads',s:'Glutes',r:['quad'],r2:['calfF'],st:['Hold a dumbbell in each hand and face a bench','Step up, driving through your front heel','Step down with control and switch legs']},
+ legext:{p:'Quads',s:'',r:['quad'],r2:[],st:['Sit with the pad on your lower shins','Straighten your legs until your knees are locked out','Lower slowly back to the start']}};
+const MREG=[['abs',/abs|core/],['obl',/obliq/],['chest',/chest|pec/],['delt',/delt|shoulder/],['bicep',/bicep/],['forearm',/forearm|grip/],['quad',/quad|hip flex/],['calfF',/tibial|shin/],['trap',/trap/],['lat',/lat|back/],['tricep',/tricep/],['glute',/glute/],['ham',/hamstring/],['calf',/calf|calves/],['lowback',/lower back|erector/]];
+const XDBACK=new Set(['trap','lat','tricep','glute','ham','calf','lowback']);
+function exDet(x){const id=x.x?x.x.id||x.id:x.id,D=EXDET[id]||EXDET[x.demo];if(D)return D;const E=EX[id]||{},m=E.m||[],rg=t=>{const f=MREG.find(([,re])=>re.test(t));return f?f[0]:null};
+  const r=[...new Set(m.slice(0,1).map(rg).filter(Boolean))],r2=[...new Set(m.slice(1).map(rg).filter(Boolean))];
+  return{p:muscleOf(x)||(m[0]?NICE(m[0]):''),s:m[1]?NICE(m[1]):'',r,r2,st:(typeof CUES!=='undefined'&&CUES[id])||[]}}
+function xdBodySVG(r,r2,back){const c=k=>r.includes(k)?'#0d63f3':'#e2e2e2';const S='stroke="#fff" stroke-width="1.6" stroke-linejoin="round"';
+  const sil=`<path d="M50 0c8 0 13 7 13 16 0 7-3 13-6 16v6c8 2 15 3 20 7 5 4 6 10 7 18l3 32 4 26c1 4-1 6-3 5l-3-4c0 4-2 7-4 4l-2-22-5-26-2 22 2 14-2 40-3 40 1 24c0 3-3 4-7 4-4 0-6-1-6-4l1-24-3-40-3-38h-2l-3 38-3 40 1 24c0 3-2 4-6 4-4 0-7-1-7-4l1-24-3-40-2-40 2-14-2-22-5 26-2 22c-2 3-4 0-4-4l-3 4c-2 1-4-1-3-5l4-26 3-32c1-8 2-14 7-18 5-4 12-5 20-7v-6c-3-3-6-9-6-16 0-9 5-16 13-16z" fill="#e2e2e2"/>`;
+  const F=`<path d="M38 50c4-4 20-4 24 0l-2 5H40z" fill="${c('trap')}" ${S}/><ellipse cx="26.5" cy="58" rx="8.5" ry="9" fill="${c('delt')}" ${S}/><ellipse cx="73.5" cy="58" rx="8.5" ry="9" fill="${c('delt')}" ${S}/>
+   <path d="M35 55h14v19c-6 3-12 2-15-3-2-6-1-12 1-16z" fill="${c('chest')}" ${S}/><path d="M65 55H51v19c6 3 12 2 15-3 2-6 1-12-1-16z" fill="${c('chest')}" ${S}/>
+   ${[0,1,2].map(i=>`<rect x="40.6" y="${76+i*11}" width="8.8" height="10.4" rx="3.6" fill="${c('abs')}" ${S}/><rect x="50.6" y="${76+i*11}" width="8.8" height="10.4" rx="3.6" fill="${c('abs')}" ${S}/>`).join('')}
+   <path d="M34 76c3-1 6 0 7 2v28c-3 1-6 0-7-3z" fill="${c('obl')}" ${S}/><path d="M66 76c-3-1-6 0-7 2v28c3 1 6 0 7-3z" fill="${c('obl')}" ${S}/>
+   <ellipse cx="22" cy="80" rx="5.5" ry="12" fill="${c('bicep')}" ${S}/><ellipse cx="78" cy="80" rx="5.5" ry="12" fill="${c('bicep')}" ${S}/>
+   <ellipse cx="17.5" cy="106" rx="4.8" ry="13" transform="rotate(8 17.5 106)" fill="${c('forearm')}" ${S}/><ellipse cx="82.5" cy="106" rx="4.8" ry="13" transform="rotate(-8 82.5 106)" fill="${c('forearm')}" ${S}/>
+   <path d="M33 128c3-6 13-5 16 0l-1 44c-1 6-10 7-13 1-3-14-4-30-2-45z" fill="${c('quad')}" ${S}/><path d="M67 128c-3-6-13-5-16 0l1 44c1 6 10 7 13 1 3-14 4-30 2-45z" fill="${c('quad')}" ${S}/>
+   <ellipse cx="39" cy="208" rx="5.5" ry="22" fill="${c('calfF')}" ${S}/><ellipse cx="61" cy="208" rx="5.5" ry="22" fill="${c('calfF')}" ${S}/>`;
+  const B=`<path d="M36 46c6-3 22-3 28 0l3 12-17 14-17-14z" fill="${c('trap')}" ${S}/><ellipse cx="26.5" cy="58" rx="8.5" ry="9" fill="${c('delt')}" ${S}/><ellipse cx="73.5" cy="58" rx="8.5" ry="9" fill="${c('delt')}" ${S}/>
+   <path d="M33 62l16 12v22c-6 2-12 0-15-5-3-9-3-20-1-29z" fill="${c('lat')}" ${S}/><path d="M67 62 51 74v22c6 2 12 0 15-5 3-9 3-20 1-29z" fill="${c('lat')}" ${S}/>
+   <path d="M42 98h16l1 13H41z" fill="${c('lowback')}" ${S}/>
+   <ellipse cx="22" cy="80" rx="5.5" ry="12" fill="${c('tricep')}" ${S}/><ellipse cx="78" cy="80" rx="5.5" ry="12" fill="${c('tricep')}" ${S}/>
+   <ellipse cx="17.5" cy="106" rx="4.8" ry="13" transform="rotate(8 17.5 106)" fill="${c('forearm')}" ${S}/><ellipse cx="82.5" cy="106" rx="4.8" ry="13" transform="rotate(-8 82.5 106)" fill="${c('forearm')}" ${S}/>
+   <path d="M33 114c5-3 12-3 16 1v18c-5 3-12 3-16-1-1-6-1-12 0-18z" fill="${c('glute')}" ${S}/><path d="M67 114c-5-3-12-3-16 1v18c5 3 12 3 16-1 1-6 1-12 0-18z" fill="${c('glute')}" ${S}/>
+   <path d="M34 138c3-3 12-3 15 0l-1 36c-1 5-10 6-12 1-2-12-3-25-2-37z" fill="${c('ham')}" ${S}/><path d="M66 138c-3-3-12-3-15 0l1 36c1 5 10 6 12 1 2-12 3-25 2-37z" fill="${c('ham')}" ${S}/>
+   <ellipse cx="39" cy="204" rx="6.5" ry="18" fill="${c('calf')}" ${S}/><ellipse cx="61" cy="204" rx="6.5" ry="18" fill="${c('calf')}" ${S}/>`;
+  return`<svg viewBox="0 0 100 266" class="xdbody" aria-hidden="true">${sil}${back?B:F}</svg>`}
+function openExDet(x){const D=exDet(x),V=exVid(x),I=exImg(x),back=D.r.some(k=>XDBACK.has(k))&&!D.r.some(k=>!XDBACK.has(k));
+  const th=V&&V.thumb?`<img src="${V.thumb}" alt="">`:I?`<img src="${I}" alt="" class="xdci">`:`<svg viewBox="0 0 24 24">${icOf(x)}</svg>`;
+  let m=$('#xd');if(m)m.remove();m=document.createElement('div');m.id='xd';
+  m.innerHTML=`<div class="xdp" role="dialog" aria-label="${esc(x.t)} details"><div class="xdh"><i class="xdg"></i><div class="xdt${I&&!(V&&V.thumb)?' im':''}">${th}</div><div><b>${esc(x.t)}</b><span class="xdc">${esc(D.p||muscleOf(x))}</span></div></div>
+   <div class="xdb"><h3>Exercise Details</h3><p class="xdm">Primary Muscle: ${esc(D.p)}${D.s?`<br>Secondary Muscle: ${esc(D.s)}`:''}</p>
+   ${D.st.map((t,i)=>`<div class="xds">${i+1}. ${esc(t)}</div>`).join('')}
+   <h3 class="xdmw">Muscles worked:</h3>${xdBodySVG(D.r,D.r2,back)}
+   ${V?'<button type="button" class="exrmv" id="xdRm">Remove demo video</button>':''}</div></div>`;
+  document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));
+  const p=m.querySelector('.xdp'),close=()=>{m.classList.remove('on');setTimeout(()=>m.remove(),260)};
+  m.onclick=e=>{if(e.target===m||e.target.closest('.xdg'))close();if(e.target.closest('#xdRm')){close();removeDemoVideo(x)}};
+  let y0=null,dy=0;const hd=m.querySelector('.xdh'),bd=m.querySelector('.xdb');
+  p.addEventListener('touchstart',e=>{if(!e.target.closest('.xdh')&&bd.scrollTop>0)return;y0=e.touches[0].clientY;dy=0},{passive:true});
+  p.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0&&(e.target.closest('.xdh')||bd.scrollTop<=0)){p.style.transition='none';p.style.transform=`translateY(${dy}px)`}},{passive:true});
+  p.addEventListener('touchend',()=>{if(y0==null)return;y0=null;p.style.transition='';p.style.transform='';if(dy>100)close()})}
+
 function wpSetPause(on){WP.paused=!!on;wpRender()}
 function wpExitAsk(){const{st}=wfSteps(),done=new Set(WP.W.done||[]);if(st.length&&st.every(x=>done.has(x.id))){wpClose();return}
   WP.paused=true;wpRender();const tot=st.reduce((a,x)=>a+stepMeta(x).sets,0),cur=st[WP.i],sd=st.filter(x=>done.has(x.id)).reduce((a,x)=>a+stepMeta(x).sets,0)+(cur&&!done.has(cur.id)?Math.min(WP.k||0,stepMeta(cur).sets):0),pct=Math.round(done.size/st.length*100),C=2*Math.PI*11;
@@ -4694,9 +4765,9 @@ function wpAdjust(){const{st}=wfSteps(),s=st[WP.i],M=stepMeta(s);const m=documen
     if(a==='r-')WP.r=Math.max(0,WP.r-stp);if(a==='r+')WP.r+=stp;if(a==='w-')WP.w=Math.max(0,(WP.w||0)-5);if(a==='w+')WP.w=(WP.w||0)+5;draw()};document.body.append(m)}
 function wpQueue(){openQueue()}
 $('#wp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(WP.paused&&e.target.closest('#wpPs')){wpSetPause(false);return}if(!WP.paused&&e.target.closest('.wpcard')&&!e.target.closest('.wprest')){wpSetPause(true)}return}const id=t.id,{st}=wfSteps(),s=st[WP.i];
-  if(id==='wpPlay'){wpSetPause(false);return}if(id==='wpX2'){wpExitAsk();return}if(id==='wpDet'&&s){openExInfo(s);return}
+  if(id==='wpPlay'){wpSetPause(false);return}if(id==='wpX2'){wpExitAsk();return}if(id==='wpDet'&&s){openExDet(s);return}
   if(id==='wpX'){wpExitAsk();return}if(id==='wpFin'){wpClose();go('today');return}if(id==='wpNext'){wpNext();return}if(id==='wpPrev'){wpPrev();return}
-  if(id==='wpAddV'&&s){pickDemoVideo(s);return}if(id==='wpQ'){wpQueue();return}if(id==='wpQ2'||id==='wpNm'){if(s)openExInfo(s);return}if(id==='wpSw'&&s&&s.x){if(WP.W.quick||(s.x.orig===s.x.id&&!altsFor(s.x.orig).some(q=>q.id!==s.x.id)))noAlt(s);else openSwap(s.x.orig,s.x.id);return}
+  if(id==='wpAddV'&&s){pickDemoVideo(s);return}if(id==='wpQ'){wpQueue();return}if(id==='wpQ2'){if(s)openExInfo(s);return}if(id==='wpNm'){if(s)openExDet(s);return}if(id==='wpSw'&&s&&s.x){if(WP.W.quick||(s.x.orig===s.x.id&&!altsFor(s.x.orig).some(q=>q.id!==s.x.id)))noAlt(s);else openSwap(s.x.orig,s.x.id);return}
   if(id==='wpRs'){clearInterval(WP.iv);WP.rest=0;wpRender();return}if(id==='wpR15'){WP.rest+=15;WP.rtot+=15;return}
   if(id==='wpNum'&&s){const M=stepMeta(s);if(M.kind==='time'){if(WP.tiv){wpStopT();wpRender();return}WP.tl=WP.r||M.target;WP.tiv=setInterval(()=>{if(WP.paused)return;WP.tl--;const b=$('#wpNum b');if(b)b.textContent=WP.tl;if(WP.tl<=0){wpStopT();lkBeep();wpNext()}},1000);wpRender()}else if(M.kind!=='step')wpAdjust()}});
 /* closing a sheet over the player resumes its demo */
