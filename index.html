@@ -1463,6 +1463,9 @@ body.on-today .kick:not([hidden]){display:block}
 .wotl2 .th.vd img,.wotl2 .th.vd video{width:100%;height:100%;object-fit:cover}
 #exStage.vd{background:#000}#exStage.vd video{width:100%;height:100%;object-fit:cover}
 .exrmv{display:block;margin:8px auto 0;border:0;background:none;color:#e5484d;font:500 14px var(--f);cursor:pointer}
+#wpVL{position:fixed;inset:0;z-index:79;background:#0e0e0e}#wpVL[hidden]{display:none}
+#wpVL .vb{position:absolute;border-radius:24px;overflow:hidden;background:#121212}#wpVL video{width:100%;height:100%;object-fit:cover;display:block}
+#wp.hasvid{background:transparent!important}#wp.hasvid .wpcard{background:transparent!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4500,6 +4503,11 @@ function stepMeta(s){const x=s.x;if(!x){const r=String(s.rx||'');let big='Go',un
 function muscleOf(s){if(s.x&&s.x.lab)return s.x.lab;if(!s.x)return s.id==='rope'?'Conditioning':s.id==='mob'?'Mobility':'Cardio';const m=EX[s.id]?.m;return m&&m[0]?NICE(m[0]):'Strength'}
 function icOf(s){return s.id==='rope'?ICS.rope:(s.id==='mile'||s.id==='run'||s.id==='walk')?ICS.run:(EX[s.id]?.g==='core'||EX[s.id]?.k==='time')?ICS.core:ICS.lift}
 let WODS=null;
+/* the demo video lives in its own layer behind the player, so re-rendering the player never restarts it */
+function wpVidLayer(){let L=$('#wpVL');if(!L){L=document.createElement('div');L.id='wpVL';L.hidden=true;L.innerHTML='<div class="vb"><video muted loop playsinline webkit-playsinline preload="auto"></video></div>';document.body.appendChild(L);addEventListener('resize',wpVidPos)}return L}
+function wpVidPos(){const L=$('#wpVL'),c=document.querySelector('#wp .wpcard');if(!L||L.hidden||!c)return;const r=c.getBoundingClientRect(),b=L.firstChild;Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
+function wpVidShow(V){const L=wpVidLayer(),v=L.querySelector('video');if(v.dataset.u!==V.url){v.dataset.u=V.url;v.src=V.url}L.hidden=false;$('#wp').classList.add('hasvid');wpVidPos();if(v.paused)v.play().catch(()=>{})}
+function wpVidHide(){const L=$('#wpVL');if(!L)return;L.hidden=true;const w=$('#wp');if(w)w.classList.remove('hasvid');const v=L.querySelector('video');if(v&&!v.paused)v.pause()}
 
 /* ===== private demo videos (stored only on this device) ===== */
 const VMAP={},VEL={};let VDBP=null;
@@ -4558,7 +4566,7 @@ function wpRender(){const{st}=wfSteps(),s=st[WP.i],el=$('#wp');if(!s){wpDone();r
 function wpRestHTML(st){const s=st[WP.i],M=stepMeta(s),C=2*Math.PI*96,nextTxt=WP.rnext;
   return`<div class="wprest"><div class="rg"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="wpRg" cx="110" cy="110" r="96" fill="none" stroke="#e2f45a" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-WP.rest/(WP.rtot||1))).toFixed(1)}"/></svg><b id="wpRt">${mmss2(WP.rest)}</b></div><h3>Rest</h3><p>Next: ${esc(nextTxt||'')}</p><div class="rb"><button class="a" type="button" id="wpR15">+15 s</button><button class="b" type="button" id="wpRs">Skip rest</button></div></div>`}
 function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{WP.rest--;const C=2*Math.PI*96,t=$('#wpRt'),g=$('#wpRg');if(t)t.textContent=mmss2(Math.max(0,WP.rest));if(g)g.setAttribute('stroke-dashoffset',(C*(1-WP.rest/(WP.rtot||1))).toFixed(1));if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();wpRender()}},1000);wpRender()}
-async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo||s.id;const V=exVid(s);host.classList.toggle('vd',!!V);if(V){let v=VEL[s.id];if(!v||v.dataset.u!==V.url){v=document.createElement('video');v.src=V.url;v.dataset.u=V.url;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;VEL[s.id]=v}host.innerHTML='';host.append(v);v.play().catch(()=>{});return}host.classList.toggle('im',!!exImg(s));if(exImg(s)){host.innerHTML=`<img src="${exImg(s)}" alt="">`;return}
+async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo||s.id;const V=exVid(s);if(V){host.innerHTML='';wpVidShow(V);return}wpVidHide();host.classList.toggle('im',!!exImg(s));if(exImg(s)){host.innerHTML=`<img src="${exImg(s)}" alt="">`;return}
   try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}host.innerHTML='';host.append(DEMO.el);
     if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}
     if(!host.isConnected)return;DEMO.api.set(holoShape());if(!DEMO.api.play(EX[id]?.an||id))host.insertAdjacentHTML('beforeend','<p class="wpnod">No demo for this one yet</p>')}catch(_){host.innerHTML='<p class="wpnod">Demo unavailable</p>'}}
@@ -4572,9 +4580,9 @@ async function wpNext(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=step
     if(n<0){wpDone();return}WP.i=n;wpSetK();const r=restFor(s);if(r)wpStartRest(r,st[n].t);else wpRender()}
   catch(err){toast('Could not save: '+(err.message||err.code))}}
 function wpPrev(){clearInterval(WP.iv);if(WP.rest){WP.rest=0;if(WP.k>0)WP.k--;wpRender();return}wpStopT();if(WP.k>0){WP.k--;const{st}=wfSteps(),v=((WP.W.sets||{})[st[WP.i].id]||[])[WP.k]||{};if(v.r!=null)WP.r=v.r;wpRender();return}if(WP.i>0){WP.i--;wpSetK();wpRender()}}
-function wpDone(){clearInterval(WP.iv);wpStopT();const{st,D}=wfSteps(),el=$('#wp'),sets=Object.values(WP.W.sets||{}).reduce((a,v)=>a+v.filter(x=>x&&x.r!=null).length,0);
+function wpDone(){wpVidHide();clearInterval(WP.iv);wpStopT();const{st,D}=wfSteps(),el=$('#wp'),sets=Object.values(WP.W.sets||{}).reduce((a,v)=>a+v.filter(x=>x&&x.r!=null).length,0);
   el.innerHTML=`<div class="wpdone"><div class="big">🔥</div><h2>Workout complete!</h2><p>${esc(D.name)} · ${st.length} exercises · ${sets} sets logged.<br>Next session’s weights are updated.</p><button class="obnext" type="button" id="wpFin" style="max-width:340px">Done</button></div>`}
-function wpClose(){WPDS=null;clearInterval(WP.iv);wpStopT();WP.rest=0;if(DEMO.api)DEMO.api.stop();if(DEMO.el)DEMO.el.remove();$('#wp').hidden=true}
+function wpClose(){wpVidHide();WPDS=null;clearInterval(WP.iv);wpStopT();WP.rest=0;if(DEMO.api)DEMO.api.stop();if(DEMO.el)DEMO.el.remove();$('#wp').hidden=true}
 function wpSync(){if($('#wp').hidden||WP.rest)return;const{st}=wfSteps(),s=st[WP.i];if(s&&s.id!==WP.sid){wpSetK();wpRender()}}
 function wpAdjust(){const{st}=wfSteps(),s=st[WP.i],M=stepMeta(s);const m=document.createElement('div');m.className='wpadj';
   const draw=()=>{m.innerHTML=`<div><h4>Set ${WP.k+1} of ${M.sets}</h4><div class="ln"><span>${M.unit}</span><div><button type="button" data-a="r-">−</button><b>${WP.r}</b><button type="button" data-a="r+">+</button></div></div>${M.w!=null?`<div class="ln"><span>Weight (lb)</span><div><button type="button" data-a="w-">−</button><b>${WP.w??0}</b><button type="button" data-a="w+">+</button></div></div>`:''}<button class="obnext" type="button" data-a="ok" style="margin-top:12px">Done</button></div>`};draw();
