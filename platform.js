@@ -245,7 +245,7 @@
   }
 
   window.openAppSettings = () => { const el = sheet(); el._fill(); el.classList.add('on'); };
-  document.addEventListener('click', e => { if (e.target.closest('.logo, .gear')) window.openAppSettings(); });
+  document.addEventListener('click', e => { if (e.target.closest('.logo, [data-appsettings]')) window.openAppSettings(); });
   // first launch: open settings once so AI and backups get set up
   ready.then(() => setTimeout(() => { const c = cfg(); if (!c.url && !c.seen) { c.seen = 1; setCfg(c); window.openAppSettings(); } }, 1500));
 
