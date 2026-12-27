@@ -80,6 +80,8 @@
     return { text: j.text || '', truncated: !!j.truncated };
   }
 
+  /* product link preview (photos, name, price) through your worker */
+  window.luPreview = async u => { const c = cfg(); if (!c.url || !c.key) return null; const r = await fetch(server() + '/preview?u=' + encodeURIComponent(u), { headers: { 'X-App-Key': c.key } }); if (!r.ok) return null; return r.json(); };
   window.claude = {
     use: async name => {
       await ready;
