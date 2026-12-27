@@ -1723,6 +1723,24 @@ body.on-prog .top{display:none!important}
 .pbi small{white-space:nowrap}
 .pst .card i{background:none!important;padding:0!important;border-radius:0!important}.pst .card i svg{width:26px!important;height:26px!important}.pst .card .q svg{width:20px!important;height:20px!important}
 .pst .card small{font-size:11.6px!important;letter-spacing:.02em!important}
+
+/* progress: Xeela thin sizing pass */
+#body.slide{padding-top:0!important}
+.wph{top:0!important;padding:env(safe-area-inset-top) 24px 12px 17px!important}
+.wph h2{font:700 26px var(--f)!important;letter-spacing:0!important}
+.pseg button{height:39px!important;padding:0 19px!important;font:400 14px var(--f)!important;letter-spacing:.01em!important}
+.pst .card b{font:400 31px/1 var(--f)!important;margin:14px 0 4px!important}
+.pst .card small{font:400 11px var(--f)!important;letter-spacing:.01em!important}
+.pst .card .q{color:#777!important}
+.lgw{margin-top:38px!important}.lgw b,.pbh b,#body .sh{font-size:14.6px!important;font-weight:700!important;letter-spacing:.01em!important}
+.lgw button,.pbh button{font:400 13.5px var(--f)!important;letter-spacing:.01em!important}
+.lgemp{font:400 20px/1.53 var(--f)!important;color:#5b5b5b!important;letter-spacing:0!important}
+.pw2{padding:13px 0}.pw2 small{font:400 11.6px var(--f);letter-spacing:.01em}.pw2 b{font:400 16px var(--f);letter-spacing:0;margin-top:7px}.pw2>div:first-child b{font-weight:700}
+.pbi small{font:400 11.6px var(--f)!important;letter-spacing:.01em!important}.pbi b{font:400 17px var(--f)!important}
+.vg{font:400 13.6px var(--f)!important;letter-spacing:.01em!important;height:42px!important}
+.shp{font-weight:400!important}
+#pFab{height:55px!important;padding:0 20px 0 9px!important;font:500 14.2px var(--f)!important;letter-spacing:.04em;gap:14px!important;right:16px!important;bottom:calc(68px + env(safe-area-inset-bottom))!important}
+#pFab i{width:33px!important;height:33px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4276,7 +4294,7 @@ function renderPSum(){const el=$('#pSum');if(!el)return;
   const logged=wks.filter(w=>w.source!=='plan').sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,6);
   const bf=ph[0],af=ph.length>1?ph.at(-1):null,slot=(p,l)=>`<button type="button" class="${p?'has':''}" data-ba="${p?esc(p.id):''}" ${p?`style="background-image:url('/_blob/${encodeURIComponent(p.assetId)}')"`:''} aria-label="${l} photo"><em>+</em><span class="t">Add Photo</span><span class="lb">${l}</span></button>`;
   el.innerHTML=`<div class="wph"><h2>Workout Progress</h2><button type="button" id="pShare" aria-label="Share your progress">${SHR}</button></div><div class="pseg" id="pSeg">${RG.map(r=>`<button type="button" data-pr="${r[0]}" aria-pressed="${PRANGE===r[0]}">${r[1]}</button>`).join('')}</div>
-   <div class="pst"><div class="card"><i><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 19.2c0-1.7 1.3-3 3-3h5c.9-2.6 3.4-4.2 6-3.6 2.6.6 4.3 3.1 3.7 5.8-.4 1.6-1.9 2.8-3.6 2.8H5c-1.1 0-2-.9-2-2Z" fill="currentColor"/><path d="M5.6 16.4 4.8 8.6c-.1-1 .5-1.9 1.4-2.1l2.1-.6V4.3c0-.9 1-1.4 1.7-.9l1.6 1.1c.5.4.6 1 .3 1.6l-1.1 2.3.6 8Z" fill="currentColor"/></svg></i><b>${days.size}</b><small>Workouts</small></div><div class="card"><i><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="13.5" r="7.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.6v4.2l2.6 1.7M9.6 2.8h4.8M12 3v3M18.2 6.6l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></i><b>${mins>=1000?(mins/1000).toFixed(1)+'k':fmt(mins)}</b><small>Minutes</small></div><div class="card"><button class="q" type="button" id="pCalQ" aria-label="How this is estimated"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg></button><i><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.5c1.2 4 6.2 6.2 6.2 11.6a6.2 6.2 0 0 1-12.4 0c0-2.9 1.4-4.6 2.9-6 .2 1.9 1.1 3.1 2.4 3.6-.8-3.6.2-6.9.9-9.2Z" fill="currentColor"/></svg></i><b>${kcal>=1000?(kcal/1000).toFixed(1)+'k':fmt(kcal)}</b><small>Est. Cal Burned</small></div></div>
+   <div class="pst"><div class="card"><i><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 19.2c0-1.7 1.3-3 3-3h5c.9-2.6 3.4-4.2 6-3.6 2.6.6 4.3 3.1 3.7 5.8-.4 1.6-1.9 2.8-3.6 2.8H5c-1.1 0-2-.9-2-2Z" fill="currentColor"/><path d="M5.6 16.4 4.8 8.6c-.1-1 .5-1.9 1.4-2.1l2.1-.6V4.3c0-.9 1-1.4 1.7-.9l1.6 1.1c.5.4.6 1 .3 1.6l-1.1 2.3.6 8Z" fill="currentColor"/></svg></i><b>${days.size}</b><small>Workouts</small></div><div class="card"><i><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="13.5" r="7.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.6v4.2l2.6 1.7M9.6 2.8h4.8M12 3v3M18.2 6.6l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></i><b>${mins>=1000?(mins/1000).toFixed(1)+'k':fmt(mins)}</b><small>Minutes</small></div><div class="card"><button class="q" type="button" id="pCalQ" aria-label="How this is estimated"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16.6" r=".95" fill="currentColor"/></svg></button><i><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.5c1.2 4 6.2 6.2 6.2 11.6a6.2 6.2 0 0 1-12.4 0c0-2.9 1.4-4.6 2.9-6 .2 1.9 1.1 3.1 2.4 3.6-.8-3.6.2-6.9.9-9.2Z" fill="currentColor"/></svg></i><b>${kcal>=1000?(kcal/1000).toFixed(1)+'k':fmt(kcal)}</b><small>Est. Cal Burned</small></div></div>
    <div class="lgw"><b>Logged workouts</b><button type="button" id="pLogWk"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Log workout</button></div>
    ${logged.length?`<div class="card" style="padding:6px 16px">${logged.map(w=>`<div class="item"><div><b>${esc(w.name||w.type||'Workout')}</b><div class="meta">${esc(fmtD(w.date))} · ${fmt(w.min||0)} min${w.kcal?' · '+fmt(w.kcal)+' kcal':''}${w.source==='strava'?' · Strava':''}</div></div>${w.source==='manual'?del(w.id):''}</div>`).join('')}</div>`:'<p class="lgemp">Did a workout outside your plan? Log it and it will count toward your totals.</p>'}
    <div class="sh">Weight</div>
