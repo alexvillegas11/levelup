@@ -1300,6 +1300,7 @@ body.on-today .kick:not([hidden]){display:block}
 .cpo i svg{width:16px;height:16px}
 .cpo[aria-pressed=true] i,.cpo.lock i{background:#c4c4c4!important;border-color:#c4c4c4!important;color:#3a3d45!important}
 .cpsw{margin-top:16px!important;border:0!important;background:#f4f4f4;color:#555c6b}
+.cpo{font-size:15.7px!important}.cpo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4078,10 +4079,7 @@ function openCP(){let el=$('#cpk');if(!el){el=document.createElement('div');el.c
   const draw=()=>{const ch=JSON.stringify([...sel].sort())!==JSON.stringify([...cfg.extras].sort())||strict!==cfg.strict;
    el.innerHTML=`<div class="t"><button class="bk" type="button" id="cpX" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sv" type="button" id="cpS" ${ch?'':'disabled'}>${CHK} Save Changes</button></div>
    <div class="m"><h2>Your Daily challenges</h2>
-   ${ORD.filter(c=>cfg.extras.includes(c[0])).map(c=>`<button class="cpo" type="button" data-cp="${c[0]}" aria-pressed="${sel.has(c[0])}"><span>${esc(c[1])}</span><i>${sel.has(c[0])?CHK:''}</i></button>`).join('')}
-   ${[['Complete daily workout'],['Walk 10,000 Steps'],['Run 1 mile'],['Jump rope']].map(r=>`<button class="cpo lock" type="button" data-cplock="1"><span>${r[0]}</span><i>${CHK}</i></button>`).join('')}
-   ${ORD.filter(c=>!cfg.extras.includes(c[0])).map(c=>`<button class="cpo" type="button" data-cp="${c[0]}" aria-pressed="${sel.has(c[0])}"><span>${esc(c[1])}</span><i>${sel.has(c[0])?CHK:''}</i></button>`).join('')}
-   <label class="cpsw"><input type="checkbox" id="cpStrict" ${strict?'checked':''}> <span>Missing any of my added challenges also resets me to Day 1</span></label></div>`};
+   ${[['cardio'],['soda'],['gallon'],['habit'],['nutr'],['med'],['cycle'],['L','Walk 10,000 Steps'],['L','Complete daily workout']].map(([k,l])=>k==='L'?`<button class="cpo lock" type="button" data-cplock="1"><span>${l}</span><i>${CHK}</i></button>`:`<button class="cpo" type="button" data-cp="${k}" aria-pressed="${sel.has(k)}"><span>${esc(CHX.find(c=>c[0]===k)[1])}</span><i>${sel.has(k)?CHK:''}</i></button>`).join('')}</div>`};
   draw();el.hidden=false;
   el.onclick=async e=>{if(e.target.closest('[data-cplock]')){toast('Part of 75 Hard, so it’s always on.');return}const b=e.target.closest('[data-cp],#cpX,#cpS,#cpStrict');if(!b)return;
    if(b.id==='cpX'){el.hidden=true;return}if(b.id==='cpStrict'){strict=b.checked;draw();return}
