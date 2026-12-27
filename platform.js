@@ -249,5 +249,12 @@
   // first launch: open settings once so AI and backups get set up
   ready.then(() => setTimeout(() => { const c = cfg(); if (!c.url && !c.seen) { c.seen = 1; setCfg(c); window.openAppSettings(); } }, 1500));
 
-  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  if ('serviceWorker' in navigator) {
+    // apply new versions on the first launch: reload once when a fresh service worker takes over
+    const hadCtl = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadCtl || reloaded) return; reloaded = true; location.reload(); });
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg => {
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {}));
+  }
 })();
