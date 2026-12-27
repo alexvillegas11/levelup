@@ -1226,6 +1226,15 @@ html,body{background:#061a3f!important}
 body.on-today .kick:not([hidden]){display:block}
 .kick.open{max-height:70vh;overflow-y:auto}
 #today>.wrap{padding-bottom:110px!important}
+
+.hmo{position:fixed;inset:0;z-index:86;background:rgba(0,0,0,0);display:flex;align-items:flex-end;justify-content:center;padding:0 16px 50px;pointer-events:none;transition:background .2s}
+.hmo.open{background:rgba(0,0,0,.55);pointer-events:auto}
+.hmoc{width:100%;background:#fff;border-radius:28px;padding:22px 26px 26px;transform:translateY(30px);opacity:0;transition:transform .22s,opacity .22s}
+.hmo.open .hmoc{transform:none;opacity:1}
+.hmoh{position:relative;display:flex;justify-content:center;align-items:center;margin:6px 0 12px}.hmoh b{font:700 18.5px var(--f);color:#0e1525;margin-right:20px}
+.hmoh button{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:#2f3137;display:grid;place-items:center;cursor:pointer;padding:0}
+.hmor{display:flex;align-items:center;gap:16px;width:100%;border:0;background:none;padding:14px 2px;font:500 16.5px var(--f);letter-spacing:.01em;color:#0e1525;cursor:pointer;text-align:left}.hmor svg{flex:none}
+.hmor+.hmor{margin-top:9px}.hmor svg{width:26px;height:26px}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4018,10 +4027,13 @@ function renderCd(){const el=$('#hCd');if(!el)return;const p=prog();$('#hTop')?.
   el.innerHTML=`<div class="cdw"><div class="cdi"><div><small>${p.start.slice(5)==='01-01'?'New Year’s Challenge':'75 Day Challenge'}</small><span>Starts In</span></div><b id="cdT"></b></div><p>Complete First Workout &amp; Earn <span class="cdf">${SECOIN}</span><b>${fmt(SE_FIRST)} Sweat Equity</b></p></div>`;tick();if(!CDIV)CDIV=setInterval(tick,1000)}
 
 
-document.addEventListener('click',e=>{if(!e.target.closest('#hMore'))return;const q=!!wfDoc().quick;
-  openSheetHTML('Today’s workout',`<div class="mpmenu"><button type="button" data-hm="sch">See full schedule</button><button type="button" data-hm="train">Training details</button><button type="button" data-hm="swap">Swap today’s workout</button><button type="button" data-hm="quick">${q?'Switch back to the gym workout':'Switch to 20-min home workout'}</button><button type="button" data-hm="log">Log a workout outside the plan</button></div>`);
-  $('#sheetBody').onclick=async ev=>{const b=ev.target.closest('[data-hm]');if(!b)return;const k=b.dataset.hm;
-    if(k==='sch'){closeSheet();openSch()}else if(k==='train'){closeSheet();go('plan')}else if(k==='swap')openDaySwap(today());else if(k==='quick'){closeSheet();try{await wfSave({quick:!q,order:null})}catch(_){toast('Could not save.')}}else if(k==='log')openLogWk()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#hMore'))return;let m=$('#hmo');
+  if(!m){m=document.createElement('div');m.id='hmo';m.className='hmo';document.body.appendChild(m);
+    m.addEventListener('click',ev=>{const b=ev.target.closest('[data-hm]');if(ev.target===m||ev.target.closest('#hmoX')){m.classList.remove('open');return}if(!b)return;m.classList.remove('open');if(b.dataset.hm==='swap')openDaySwap(today());else openSch()})}
+  m.innerHTML=`<div class="hmoc" role="dialog" aria-modal="true" aria-label="More Options"><div class="hmoh"><b>More Options</b><button type="button" id="hmoX" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+   <button class="hmor" type="button" data-hm="swap"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M20 8H4.5M4.5 8l4-4M4 16h15.5m0 0-4 4" fill="none" stroke="#2b64f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swap Today's Workout</button>
+   <button class="hmor" type="button" data-hm="sch"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M3.2 17.6c.2-3.6 1.6-6.3 4-7.6l1.4-4.6c.4-1.3 1.8-1.9 3-1.3l2.3 1.2c.9.5 1.1 1.6.5 2.4l-1.8 2.3c2.6-.4 5.2 1 6.2 3.5.9 2.3-.4 4.8-2.8 5.4-3.9 1-8.2 1-12.1.1-.5-.1-.8-.5-.7-1z" fill="#2b64f1"/></svg>View Workout Schedule</button></div>`;
+  requestAnimationFrame(()=>m.classList.add('open'))});
 
 /* ===== SWEAT EQUITY + REWARD STORE ===== */
 const SE_FIRST=900;
