@@ -1348,6 +1348,39 @@ body.on-today .kick:not([hidden]){display:block}
 .sthero::before{content:''!important;position:absolute!important;left:0;right:0;top:0;height:560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='90' viewBox='0 0 104 90'%3E%3Cpath d='M26 0l26 15v30L26 60 0 45V15zM78 45l26 15v30L78 105 52 90V60z' fill='none' stroke='%23efa23a' stroke-opacity='.7' stroke-width='1.4'/%3E%3C/svg%3E") center 10px/62px 54px!important;-webkit-mask-image:radial-gradient(ellipse 48% 44% at 50% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 48% 44% at 50% 40%,#000 25%,transparent 75%);pointer-events:none;z-index:0}
 .sthero::after{content:'';position:absolute;left:0;right:0;top:0;height:560px;background:radial-gradient(ellipse 40% 34% at 50% 38%,rgba(255,196,120,.45),rgba(255,255,255,0) 70%);pointer-events:none;z-index:0}
 .sthero>*{z-index:1}
+
+/* kickoff checklist sheet (Xeela) */
+#kks{position:fixed;inset:0;z-index:74;pointer-events:none}#kks[hidden]{display:none}
+#kks.on{pointer-events:auto}
+.kksb{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 58px)}
+.kksi{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 55px);background:#fff;border-radius:24px 24px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -6px 24px rgba(0,0,0,.18);font-family:var(--f);padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#kks.on .kksi{transform:none}
+.kksh{background:#f4f4f4;position:relative;display:flex;gap:14px;align-items:flex-start;padding:40px 18px 18px 13px}
+.kkg{position:absolute;left:50%;top:12px;width:56px;height:4px;margin-left:-28px;border-radius:4px;background:#d8d8d8;cursor:pointer}
+.kkg::after{content:'';position:absolute;inset:-12px -20px}
+.kksr{width:54px;height:54px;flex:none;position:relative;margin-top:-1px}.kksr svg{width:100%;height:100%;transform:rotate(-90deg)}.kksr b{position:absolute;inset:0;display:grid;place-items:center;font:500 14px var(--f);color:#0e0e0e;letter-spacing:-.01em}
+.kksh h2{font:800 18.5px/1.2 var(--f);margin:0 0 6px;color:#0e0e0e;letter-spacing:-.01em}
+.kksh p{margin:0;color:#6b6b6b;font:500 14.3px/20px var(--f)}
+#kks ol{list-style:none;margin:0;padding:6px 0 0}
+#kks li button{display:flex;align-items:center;width:100%;min-height:68px;border:0;background:none;padding:0 18px 0 22px;text-align:left;cursor:pointer;font-family:var(--f);color:#0e0e0e}
+#kks li button:disabled{cursor:default;opacity:1}
+#kks li em{font-style:normal;width:35px;flex:none;color:#8a8a8a;font:500 14.5px var(--f)}
+#kks li button>span{flex:1;min-width:0}
+.kt{display:flex;align-items:center;gap:8px}.kt b{font:600 16.8px/1.25 var(--f);letter-spacing:.005em;white-space:nowrap}
+.kp{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px 0 4px;border-radius:999px;background:#f2f2f2;font:500 14px var(--f);color:#0e0e0e;flex:none}
+.kp svg{width:14px;height:14px}
+#kks li small{display:block;margin-top:5px;color:#6b6b6b;font:500 14.3px/1.3 var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kch{flex:none;margin-left:8px}
+.kok{flex:none;width:24px;height:24px;border-radius:50%;background:#4cc764;display:grid;place-items:center;margin-left:8px}
+#kks li.ok b,#kks li.ok small{color:#9a9a9a;text-decoration:line-through}
+#kks li.ok .kp{background:#e6effc;color:#2b64f1}
+.kkst{display:flex;gap:10px;justify-content:center}.kkst button{border:0;background:none;font-size:40px;color:#d6d6d6;cursor:pointer;padding:0}.kkst button.on{color:#f5b301}
+.kt b{font:500 16px/1.25 var(--f);letter-spacing:.02em!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#kks li small{font-size:13.8px!important;letter-spacing:.02em}
+.kksh h2{font-size:18px!important;font-weight:700!important;letter-spacing:.01em!important}.kksh p{font-size:13.8px!important;letter-spacing:.015em}
+.kp{font-size:13.5px!important}
+#kks ol{padding-top:2px!important}.kksh{padding-right:10px!important}.kksh p{letter-spacing:0!important}
+.kt b{letter-spacing:.008em!important}.kt{gap:7px!important}#kks li button{padding-right:16px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4151,7 +4184,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#hMore'))return;let 
 /* ===== SWEAT EQUITY + REWARD STORE ===== */
 const SE_FIRST=900;
 const SECOIN='<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dfe4ec"/><circle cx="12" cy="12" r="11" fill="none" stroke="#a9b3c3" stroke-width="1.2"/><circle cx="12" cy="12" r="8.2" fill="#eef1f6" stroke="#b9c2d0" stroke-width=".8"/><path d="M12 6.2c1.9 2.6 3.4 4.5 3.4 6.4a3.4 3.4 0 0 1-6.8 0c0-1.9 1.5-3.8 3.4-6.4z" fill="#2f6bf2"/><path d="M10.6 13.2a1.5 1.5 0 0 0 1.4 1.6" stroke="#cfe0ff" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>';
-const SE_RULES=[['First workout bonus',SE_FIRST],['Finish a day’s workout',100],['Hit all 4 daily 75 Hard tasks',150],['Every 7-day perfect streak',500],['Log food that day',25],['Hit your water goal',20],['Log progress photos',50],['Each kickoff checklist step',20]];
+const SE_RULES=[['First workout bonus',SE_FIRST],['Finish a day’s workout',100],['Hit all 4 daily 75 Hard tasks',150],['Every 7-day perfect streak',500],['Log food that day',25],['Hit your water goal',20],['Log progress photos',50],['Kickoff checklist tasks','10–1200']];
 function seLedger(){const L=[],p=prog(),st=p&&p.start?p.start:'0000',add=(date,amt,why)=>{if(!date||date>=st)L.push({date,amt,why})};
   const wdays=new Set([...of('lift').map(x=>x.date),...of('workout').filter(w=>w.source==='plan').map(w=>w.date),...items.filter(i=>/^wf_/.test(i.id)&&i.done&&i.done.length>=3).map(i=>i.date||i.id.slice(3))]);
   const wd=[...wdays].sort();if(wd.length)add(wd[0],SE_FIRST,'First workout bonus');wd.forEach(d=>add(d,100,'Workout complete'));
@@ -4159,7 +4192,7 @@ function seLedger(){const L=[],p=prog(),st=p&&p.start?p.start:'0000',add=(date,a
   [...new Set(of('food').map(f=>f.date))].forEach(d=>add(d,25,'Food logged'));
   items.filter(i=>/^water_/.test(i.id)&&(i.oz||0)>=waterGoal()).forEach(i=>add(i.id.slice(6),20,'Water goal'));
   [...new Set(of('photo').map(x=>x.date))].forEach(d=>add(d,50,'Progress photos'));
-  try{kickItems().filter(k=>k[2]).forEach(k=>add('',20,'Kickoff: '+k[1]))}catch(_){}
+  try{kickItems().filter(k=>k[3]&&k[0]!=='workout').forEach(k=>add('',kkPts(k),'Kickoff: '+k[1]))}catch(_){}
   return L.sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
 const seRedeemed=()=>(items.find(i=>i.id==='se_redeem')||{}).list||[];
 const seEarned=()=>seLedger().reduce((a,x)=>a+x.amt,0);
@@ -4326,16 +4359,44 @@ document.addEventListener('click',e=>{if(e.target.closest('#hpStreak'))openStk()
   $('#hInv').onclick=async()=>{const t='I’m doing David’s 75 Day Challenge starting January 1. Want to do it with me?',u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);toast('Invite copied. Paste it in a text.')}}catch(_){}}})();
 
 (()=>{const tb=document.querySelector('.tabbar');if(!tb)return;const f=()=>document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');f();new ResizeObserver(f).observe(tb)})();
-let KICKOPEN=false;
-function kickItems(){const P=items.find(i=>i.id==='profile')||{};return[
- ['setup','Finish setup',!!P.onboarded,()=>openOB(false)],['weight','Log your weight',of('health').some(h=>h.weight!=null),openLogProg],['photo','Take your first progress photos',of('photo').length>0,openLogProg],
- ['meal','Log your first meal',of('food').length>0,()=>{go('fuel');document.querySelector('[data-flog="type"]')?.click()}],['budget','Set your food budget',!!items.find(i=>i.id==='food_budget'),openBudgetEdit],
- ['health','Connect Apple Health',of('hk').length>0,()=>{go('fuel');setTimeout(()=>$('#hkStatus')?.scrollIntoView({block:'center'}),200)}],['workout','Complete your 1st workout',of('lift').length>0||of('workout').some(w=>w.source==='plan'),openWO]]}
-function renderKick(){const el=$('#hKick');if(!el)return;const L=kickItems(),dn=L.filter(x=>x[2]).length;if(dn===L.length){el.hidden=true;return}el.hidden=false;
-  const pct=Math.round(dn/L.length*100),next=L.find(x=>!x[2]),C=2*Math.PI*24;el.classList.toggle('open',KICKOPEN);
-  el.innerHTML=`<button type="button" id="kkT"><span class="kr"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="#eef0f4" stroke-width="5"/><circle cx="28" cy="28" r="24" fill="none" stroke="#2457e6" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${pct}%</b></span><span><small>Kickoff Checklist</small><strong>${esc(next[1])}</strong></span><svg class="chev" viewBox="0 0 24 24" width="24" height="24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-   <ul>${L.map(x=>`<li class="${x[2]?'ok':''}"><i>${x[2]?'✓':''}</i><span>${esc(x[1])}</span>${x[2]?'':`<button type="button" data-kk="${x[0]}">Go</button>`}</li>`).join('')}</ul>`}
-document.addEventListener('click',e=>{const t=e.target.closest('#kkT,[data-kk]');if(!t)return;if(t.id==='kkT'){KICKOPEN=!KICKOPEN;renderKick();return}const it=kickItems().find(x=>x[0]===t.dataset.kk);if(it)it[3]()});
+const kdoc=()=>items.find(i=>i.id==='kickoff')||{};
+function kickItems(){const K=kdoc(),granted=typeof Notification!=='undefined'&&Notification.permission==='granted';let st=0;try{st=stkInfo().longest}catch(_){}
+ return[
+ ['join','Join Level Up','Start your fitness journey',true,()=>{},'100'],
+ ['workout','Complete your 1st Workout','Crush your first session & build momentum',of('lift').length>0||of('workout').some(w=>w.source==='plan'),()=>{closeKks();openWO()},'900'],
+ ['track','Track Progress','Log your stats and results',of('health').some(h=>h.weight!=null)||of('photo').length>0,()=>{closeKks();openLogProg()},'Upto 40'],
+ ['nutr','Complete 1st Nutrition Goal','Hit your daily nutrition targets',of('food').length>0,()=>{closeKks();go('fuel')},'10'],
+ ['push','Enable Push Notifications','Get reminders and stay on track',granted||!!K.push,kkPush,'10'],
+ ['share','Share Level Up with 1 person','Invite a friend and earn rewards together',!!K.shared,kkShare,'1200'],
+ ['streak','Earn a 3 Day Streak','Complete 3 days in a row',st>=3,()=>{closeKks();openStk()},'10'],
+ ['rate','Rate & Review Level Up','Help others discover their transformation',!!K.rated,kkRate,'10']]}
+const kkPts=k=>k[5]==='Upto 40'?40:+k[5];
+async function kkSet(o){const {id,...cur}=kdoc();await saveDoc('kickoff',Object.assign(cur,o));renderKick();kksRender()}
+async function kkPush(){if(window.openAppSettings){closeKks();window.openAppSettings();return}
+  if(typeof Notification==='undefined'){toast('Reminders work in the Level Up app from your Home Screen.');return}
+  try{const p=await Notification.requestPermission();if(p==='granted'){await kkSet({push:true});seNotify&&seNotify(10)}else toast('Notifications are off. Turn them on in Settings.')}catch(_){}}
+async function kkShare(){const t='I’m doing David’s 75 Day Challenge on Level Up starting January 1. Want to do it with me?',u=location.origin+location.pathname;let ok=false;
+  try{if(navigator.share){await navigator.share({text:t,url:u});ok=true}else{await navigator.clipboard.writeText(t+' '+u);toast('Invite copied. Paste it in a text.');ok=true}}catch(_){}
+  if(ok)await kkSet({shared:true})}
+function kkRate(){let r=kdoc().rated||0;openSheetHTML('Rate Level Up',`<p style="color:var(--mute);margin:0 0 16px">How is Level Up working for you?</p><div class="kkst">${[1,2,3,4,5].map(i=>`<button type="button" data-kst="${i}" class="${i<=r?'on':''}">★</button>`).join('')}</div><textarea id="kkRv" rows="4" placeholder="What do you like? What should change?" style="width:100%;margin-top:16px">${esc(kdoc().review||'')}</textarea><button class="btn" type="button" id="kkRs" style="width:100%;margin-top:14px">Submit</button>`);
+  const sh=document.querySelector('.kkst').closest('.sheet,[role=dialog]')||document;sh.querySelectorAll('[data-kst]').forEach(b=>b.onclick=()=>{r=+b.dataset.kst;sh.querySelectorAll('[data-kst]').forEach(x=>x.classList.toggle('on',+x.dataset.kst<=r))});
+  $('#kkRs').onclick=async()=>{if(!r){toast('Tap a star rating first.');return}await kkSet({rated:r,review:$('#kkRv').value.trim()});closeSheet();toast('Thanks for the review!')}}
+function renderKick(){const el=$('#hKick');if(!el)return;const L=kickItems(),dn=L.filter(x=>x[3]).length;if(dn===L.length){el.hidden=true;return}el.hidden=false;
+  const pct=Math.round(dn/L.length*100),next=L.find(x=>!x[3]),C=2*Math.PI*24;
+  el.innerHTML=`<button type="button" id="kkT"><span class="kr"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="#eef0f4" stroke-width="5"/><circle cx="28" cy="28" r="24" fill="none" stroke="#2457e6" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${pct}%</b></span><span><small>Kickoff Checklist</small><strong>${esc(next[1])}</strong></span><svg class="chev" viewBox="0 0 24 24" width="24" height="24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`}
+function kksRender(){const el=$('#kks');if(!el)return;const L=kickItems(),dn=L.filter(x=>x[3]).length,pct=Math.round(dn/L.length*100),C=2*Math.PI*23;
+  el.querySelector('.kksi').innerHTML=`<div class="kksh"><i class="kkg"></i><div class="kksr"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="#e3e3e3" stroke-width="5"/><circle cx="27" cy="27" r="23" fill="none" stroke="#2b64f1" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${pct}%</b></div><div><h2>Kickoff Checklist</h2><p>Earn Sweat Equity for each task. Redeem it in the Store or on Level Up Rewards.</p></div></div>
+  <ol>${L.map((x,i)=>`<li${x[3]?' class="ok"':''}><button type="button" data-kk="${x[0]}"${x[3]?' disabled':''}><em>${i+1}.</em><span><span class="kt"><b>${esc(x[1])}</b><span class="kp">${SECOIN}${x[5]}</span></span><small>${esc(x[2])}</small></span>${x[3]?'<i class="kok"><svg viewBox="0 0 24 24" width="14" height="14"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>':'<svg class="kch" viewBox="0 0 24 24" width="22" height="22"><path d="m9 5 7 7-7 7" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button></li>`).join('')}</ol>`;requestAnimationFrame(kkFit)}
+function kkFit(){document.querySelectorAll('#kks .kt b').forEach(b=>{b.style.fontSize='';let f=16;while(b.scrollWidth>b.clientWidth+1&&f>14){f-=.25;b.style.fontSize=f+'px'}})}
+function openKks(){let el=$('#kks');if(!el){el=document.createElement('div');el.id='kks';el.innerHTML='<div class="kksb"></div><div class="kksi"></div>';document.body.appendChild(el);
+  el.querySelector('.kksb').onclick=closeKks;let y0=null,dy=0;const pn=el.querySelector('.kksi');
+  pn.addEventListener('touchstart',e=>{if(pn.scrollTop>0&&!e.target.closest('.kksh'))return;y0=e.touches[0].clientY;dy=0},{passive:true});
+  pn.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);pn.style.transition='none';pn.style.transform=`translateY(${dy}px)`},{passive:true});
+  pn.addEventListener('touchend',()=>{if(y0==null)return;y0=null;pn.style.transition='';pn.style.transform='';if(dy>90)closeKks()});
+  el.addEventListener('click',e=>{if(e.target.closest('.kkg'))closeKks()})}
+  kksRender();el.hidden=false;requestAnimationFrame(()=>{el.classList.add('on');kkFit()})}
+function closeKks(){const el=$('#kks');if(!el||!el.classList.contains('on'))return;el.classList.remove('on');setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},300)}
+document.addEventListener('click',e=>{const t=e.target.closest('#kkT,[data-kk]');if(!t)return;if(t.id==='kkT'){openKks();return}const it=kickItems().find(x=>x[0]===t.dataset.kk);if(it&&!it[3])it[4]()});
 
 /* ===== home quick workout ===== */
 function quickList(){const mk=(id,kind,target,sets=3)=>({id,orig:id,auto:false,swapped:false,sets,kind,target,hi:target,txt:`${sets} × ${target}${kind==='time'?' s':''}`,w:null});
