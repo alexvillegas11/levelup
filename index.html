@@ -1209,6 +1209,23 @@ html,body{background:#061a3f!important}
 .hero .hgo svg{width:19px!important;height:19px!important}
 .tabbar .plus{background:#2b64f1!important}
 .tabbar button[aria-current=true]{color:#2b64f1!important}
+
+/* pass 3: positions matched to Xeela app-switcher comparison */
+#today>.wrap{margin-top:-12px!important;padding-top:41px!important}
+.htop .cdi{min-height:47px!important;padding:5px 14px!important}
+.htop .cdw p{margin:10px 2px 11px!important}
+.htop .hero{min-height:413px!important;padding:0 12px!important}
+.hero .hcap{padding-bottom:47px!important}
+.hero .hcap small{margin-bottom:14px!important}
+.hero .hcap h2{font-size:34px!important;margin-bottom:15px!important;letter-spacing:-.025em!important}
+.hero .hm2{margin-bottom:17px!important}
+.hero .hprog{margin:0 8px!important}
+.tabbar{padding-top:13px!important;padding-bottom:max(6px,calc(env(safe-area-inset-bottom) - 16px))!important}
+
+.kick{position:fixed!important;left:0!important;right:0!important;bottom:calc(var(--tbh,80px) - 1px)!important;margin:0!important;z-index:29!important;display:none}
+body.on-today .kick:not([hidden]){display:block}
+.kick.open{max-height:70vh;overflow-y:auto}
+#today>.wrap{padding-bottom:110px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -3689,6 +3706,7 @@ function renderHome(){const el=$('#hWork');if(!el)return;
    <div class="hm2"><span>${D.min} mins</span><i></i><b>David's 75 Day Challenge</b></div>
    <div class="hprog">Progress<i><b style="width:${cl(nn/75*100,0,100)}%"></b></i><em>Day ${nn}/75</em></div></div>
    <button class="hgo${all?' done':''}" type="button" id="hGo">${all?'Done for today ✓':nd?'Keep going':'Let\u2019s Start'}${all?'':'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button>`;
+  {const h=el.querySelector('.hcap h2');if(h){h.style.fontSize='';requestAnimationFrame(()=>{let f=34;while(h.scrollWidth>h.clientWidth+1&&f>24){f--;h.style.setProperty('font-size',f+'px','important')}})}}
   // calories
   const tk=T?.kcal,left=tk!=null?tk-eat:null,C=2*Math.PI*44,frac=tk?cl(eat/tk,0,1):0;
   $('#hCal').innerHTML=`<div class="kc"><div class="kl"><small>Calories</small><b>${fmt(eat)}</b><span>${tk?`of ${fmt(tk)} kcal`:'kcal eaten'}</span><br>${tk?`<em class="${left<0?'over':''}">${left<0?fmt(-left)+' over':Math.round(left/tk*100)+'% remaining'}</em>`:'<em>Add your stats on Progress</em>'}</div>
@@ -4049,6 +4067,7 @@ document.addEventListener('click',async e=>{const t=e.target;
 let SE_LAST=null;
 function seNotify(){const b=seBal();try{const k='lu_se',prev=+localStorage.getItem(k);if(window.__snapOK&&SE_LAST!=null&&b>SE_LAST)toast(`+${fmt(b-SE_LAST)} Sweat Equity`);if(window.__snapOK)localStorage.setItem(k,b)}catch(_){}if(window.__snapOK)SE_LAST=b}
 /* ===== kickoff checklist ===== */
+(()=>{const tb=document.querySelector('.tabbar');if(!tb)return;const f=()=>document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');f();new ResizeObserver(f).observe(tb)})();
 let KICKOPEN=false;
 function kickItems(){const P=items.find(i=>i.id==='profile')||{};return[
  ['setup','Finish setup',!!P.onboarded,()=>openOB(false)],['weight','Log your weight',of('health').some(h=>h.weight!=null),openLogProg],['photo','Take your first progress photos',of('photo').length>0,openLogProg],
