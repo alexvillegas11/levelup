@@ -1466,6 +1466,7 @@ body.on-today .kick:not([hidden]){display:block}
 #wpVL{position:fixed;inset:0;z-index:79;background:#0e0e0e}#wpVL[hidden]{display:none}
 #wpVL .vb{position:absolute;border-radius:24px;overflow:hidden;background:#121212}#wpVL video{width:100%;height:100%;object-fit:cover;display:block}
 #wp.hasvid{background:transparent!important}#wp.hasvid .wpcard{background:transparent!important}
+html.blk,html.blk body{background:#0a0a0a!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4503,6 +4504,9 @@ function stepMeta(s){const x=s.x;if(!x){const r=String(s.rx||'');let big='Go',un
 function muscleOf(s){if(s.x&&s.x.lab)return s.x.lab;if(!s.x)return s.id==='rope'?'Conditioning':s.id==='mob'?'Mobility':'Cardio';const m=EX[s.id]?.m;return m&&m[0]?NICE(m[0]):'Strength'}
 function icOf(s){return s.id==='rope'?ICS.rope:(s.id==='mile'||s.id==='run'||s.id==='walk')?ICS.run:(EX[s.id]?.g==='core'||EX[s.id]?.k==='time')?ICS.core:ICS.lift}
 let WODS=null;
+/* black status-bar area while the workout screens are open */
+(()=>{const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);let m=document.querySelector('meta[name=theme-color]');if(m){if(!m.dataset.o)m.dataset.o=m.content;m.content=on?'#0a0a0a':m.dataset.o}};
+  const mo=new MutationObserver(sync);['#wo','#wp'].forEach(q=>{const e=$(q);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});sync()})();
 /* the demo video lives in its own layer behind the player, so re-rendering the player never restarts it */
 function wpVidLayer(){let L=$('#wpVL');if(!L){L=document.createElement('div');L.id='wpVL';L.hidden=true;L.innerHTML='<div class="vb"><video muted loop playsinline webkit-playsinline preload="auto"></video></div>';document.body.appendChild(L);addEventListener('resize',wpVidPos)}return L}
 function wpVidPos(){const L=$('#wpVL'),c=document.querySelector('#wp .wpcard');if(!L||L.hidden||!c)return;const r=c.getBoundingClientRect(),b=L.firstChild;Object.assign(b.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
