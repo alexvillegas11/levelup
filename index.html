@@ -1558,6 +1558,16 @@ html.blk body{background:var(--navy)!important}#sbBar{background:var(--navy)!imp
 .exlempty{color:#8a8a8a;text-align:center;margin-top:40px}
 .xdv{border-radius:20px;overflow:hidden;background:#111;height:300px;margin-bottom:24px}.xdv video{width:100%;height:100%;object-fit:cover;display:block}
 .xdadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:120px;margin-bottom:24px;border-radius:20px;border:1.5px dashed #c9cdd6;background:#fafafa;color:#2b64f1;font:600 15px var(--f);cursor:pointer}
+
+.exlp{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#f1f2f4;margin:4px 0 12px}
+.exlp button{height:38px;border:0;border-radius:11px;background:none;font:600 12.5px var(--f);color:#6b6b6b;cursor:pointer;white-space:nowrap}
+.exlp button[aria-pressed=true]{background:#fff;color:#0e0e0e;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#exl .exlist{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 8px;margin-top:6px}
+.exg{display:flex;flex-direction:column;gap:6px;border:0;background:none;padding:0;text-align:left;cursor:pointer;min-width:0}
+.exgt{width:100%;aspect-ratio:160/262;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#2a2a2a,#0d0d0d);display:grid;place-items:center;color:#fff}
+.exgt img{width:100%;height:100%;object-fit:cover}.exgt.im{background:#e9e9e9}.exgt.im img{object-position:56% 50%}.exgt svg{width:20px;height:20px;opacity:.75}
+.exgn{font:500 10.5px/1.25 var(--f);color:#0e0e0e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:.01em}
+#exl .exlempty{grid-column:1/-1}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4619,7 +4629,7 @@ function vdb(){return VDBP||(VDBP=new Promise((res,rej)=>{try{const r=indexedDB.
 async function vTx(mode,fn){const db=await vdb();return new Promise((res,rej)=>{const t=db.transaction('v',mode),q=fn(t.objectStore('v'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
 async function vLoad(){try{const db=await vdb();await new Promise(res=>{const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res();return}const v=k.value;if(v&&v.blob&&!VMAP[k.key])VMAP[k.key]={url:URL.createObjectURL(v.blob),thumb:v.thumb||'',loop:v.loop||null};k.continue()};c.onerror=()=>res()});
   if(Object.keys(VMAP).length){(async()=>{for(const id of Object.keys(VMAP))await vEnsureLoop(id)})();if(!$('#wo').hidden)openWO(WODS);if(!$('#wp').hidden)wpRender()}}catch(_){}}
-const exVid=x=>x&&(VMAP[x.id]||VMAP[x.demo]);
+const exVid=x=>x&&(x.vk?VMAP[x.vk]:(VMAP[x.id]||VMAP[x.demo]));
 function vThumb(url){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;let done=false;const fin=d=>{if(done)return;done=true;res(d)};
   v.onloadeddata=()=>{try{v.currentTime=Math.min(.5,(v.duration||1)/3)}catch(_){fin('')}};
   v.onseeked=()=>{try{const W=210,H=324,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),r=Math.max(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*r,h=v.videoHeight*r;g.drawImage(v,(W-w)/2,(H-h)/2,w,h);fin(c.toDataURL('image/jpeg',.8))}catch(_){fin('')}};
@@ -4647,10 +4657,10 @@ async function vEnsureLoop(id){const m=VMAP[id];if(!m||m.loop||m._busy)return;m.
 function pickDemoVideo(s,cb){const inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.style.display='none';document.body.appendChild(inp);
   inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;if(f.size>400*1024*1024){toast('That video is too big. Trim it to a short clip and try again.');return}
     toast('Saving demo video and trimming the loop…');const url=URL.createObjectURL(f),thumb=await vThumb(url),loop=await vLoopFind(url);
-    try{await vTx('readwrite',st=>st.put({blob:f,thumb,loop,name:f.name,ts:Date.now()},s.id));VMAP[s.id]={url,thumb,loop};delete VEL[s.id];toast('Demo video added.');if(cb)cb();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
+    try{await vTx('readwrite',st=>st.put({blob:f,thumb,loop,name:f.name,ts:Date.now()},s.vk||s.id));VMAP[s.vk||s.id]={url,thumb,loop};delete VEL[s.vk||s.id];toast('Demo video added.');if(cb)cb();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
     catch(_){URL.revokeObjectURL(url);toast('Could not save the video on this device.')}};
   inp.click()}
-async function removeDemoVideo(s){try{await vTx('readwrite',st=>st.delete(s.id))}catch(_){}const m=VMAP[s.id];if(m)URL.revokeObjectURL(m.url);delete VMAP[s.id];delete VEL[s.id];closeSheet();toast('Demo video removed.');if(typeof exlRender==='function'&&$('#exl')&&!$('#exl').hidden)exlRender();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
+async function removeDemoVideo(s){const K=s.vk||s.id;try{await vTx('readwrite',st=>st.delete(K))}catch(_){}const m=VMAP[K];if(m)URL.revokeObjectURL(m.url);delete VMAP[K];delete VEL[K];closeSheet();toast('Demo video removed.');if(typeof exlRender==='function'&&$('#exl')&&!$('#exl').hidden)exlRender();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
 setTimeout(vLoad,300);
 const EXIMG={mclimb:'ex_mclimb.png'};let WPDS=null;const exImg=x=>EXIMG[x.id]||EXIMG[x.demo]||'';
 function openWO(ds){const p0=prog();if(!ds&&p0&&p0.start&&p0.start>today())ds=p0.start;ds=ds&&ds!==today()?ds:null;WODS=ds;const{st,D}=ds?stepsFor(ds):wfSteps(),W=ds?{}:wfDoc(),done=new Set(ds?(dayData(ds).workout?st.map(x=>x.id):[]):(W.done||[])),p=prog(),dn=dayNum(ds||today()),el=$('#wo');
@@ -4726,22 +4736,27 @@ function openExDet(x,lib){const D=exDet(x),V=exVid(x),I=exImg(x),back=D.r.some(k
 
 /* ===== Exercise library (More > Exercises) ===== */
 const EXG=[['all','All'],['abs','Abs'],['chest','Chest'],['shoulders','Shoulders'],['back','Back'],['arms','Arms'],['legs','Legs'],['glutes','Glutes'],['video','With video']];
+const EXPROG=[['m',"David's 75 Hard"],['w',"Kimya's Ignite at Home"]];
 const exGroup=id=>{const D=exDet({id,t:EX[id].n,x:{id}}),r=(D.r&&D.r[0])||'';return r==='abs'||r==='obl'?'abs':r==='chest'?'chest':r==='delt'?'shoulders':['lat','trap','lowback'].includes(r)?'back':['bicep','tricep','forearm'].includes(r)?'arms':r==='glute'?'glutes':['quad','ham','calf','calfF'].includes(r)?'legs':''};
-let EXL={q:'',g:'all'};
-function exlItems(){return Object.keys(EX).filter(id=>EX[id].g&&EX[id].m).sort((a,b)=>EX[a].n.localeCompare(EX[b].n))}
+let EXL={q:'',g:'all',p:'m'};
+const exHome=id=>{const E=EX[id],e=E.eq||[];if(['bar','cable','machine'].includes(E.k))return false;return e.every(q=>['db','bands','band','bench','mat'].includes(q))};
+const exlKey=id=>EXL.p==='w'?'w:'+id:id;
+function exlItems(){return Object.keys(EX).filter(id=>EX[id].g&&EX[id].m&&(EXL.p==='m'||exHome(id))).sort((a,b)=>EX[a].n.localeCompare(EX[b].n))}
 function exlRender(){const el=$('#exl');if(!el)return;const L=exlItems(),q=EXL.q.toLowerCase();
-  const rows=L.filter(id=>{const x={id};if(q&&!EX[id].n.toLowerCase().includes(q))return false;if(EXL.g==='video')return!!VMAP[id];if(EXL.g!=='all')return exGroup(id)===EXL.g;return true});
-  const nv=L.filter(id=>VMAP[id]).length;
+  el.querySelectorAll('[data-xp]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.xp===EXL.p));
+  const rows=L.filter(id=>{if(q&&!EX[id].n.toLowerCase().includes(q))return false;if(EXL.g==='video')return!!VMAP[exlKey(id)];if(EXL.g!=='all')return exGroup(id)===EXL.g;return true});
+  const nv=L.filter(id=>VMAP[exlKey(id)]).length;
   el.querySelector('.exlmeta').textContent=`${rows.length} exercise${rows.length===1?'':'s'} · ${nv} with video`;
-  el.querySelector('.exlist').innerHTML=rows.map(id=>{const x={id,t:EX[id].n,x:{id}},V=VMAP[id],I=EXIMG[id],D=exDet(x);
-    return`<button type="button" class="exr" data-exl="${id}"><span class="exth${V&&V.thumb?'':I?' im':''}">${V&&V.thumb?`<img src="${V.thumb}" alt="">`:I?`<img src="${I}" alt="">`:`<svg viewBox="0 0 24 24">${icOf(x)}</svg>`}${V?'<i class="exvb"><svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/></svg></i>':''}</span><span class="exrt"><b>${esc(EX[id].n)}</b><small>${esc(D.p||'')}${D.s?` · ${esc(D.s)}`:''}</small></span>${CHEV}</button>`}).join('')||'<p class="exlempty">No exercises match.</p>'}
+  el.querySelector('.exlist').innerHTML=rows.map(id=>{const V=VMAP[exlKey(id)],I=EXIMG[id];
+    return`<button type="button" class="exg" data-exl="${id}"><span class="exgt${V&&V.thumb?' v':I?' im':''}">${V&&V.thumb?`<img src="${V.thumb}" alt="">`:I?`<img src="${I}" alt="">`:`<svg viewBox="0 0 24 24">${icOf({id,x:{id}})}</svg>`}</span><span class="exgn">${esc(EX[id].n)}</span></button>`}).join('')||'<p class="exlempty">No exercises match.</p>'}
 function openExLib(){let el=$('#exl');if(!el){el=document.createElement('div');el.id='exl';el.className='pg';document.body.appendChild(el);
   el.innerHTML=`<div class="pghd"><button type="button" data-xl="back" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Exercises</h2><span></span></div>
-   <div class="pgb"><input class="pgsrch" id="exlQ" placeholder="Search exercises" autocomplete="off"><div class="exlch">${EXG.map(([k,t])=>`<button type="button" data-xg="${k}">${t}</button>`).join('')}</div><p class="exlmeta"></p><div class="exlist"></div></div>`;
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-xl],[data-xg],[data-exl]');if(!b)return;
+   <div class="pgb"><div class="exlp">${EXPROG.map(([k,t])=>`<button type="button" data-xp="${k}">${t}</button>`).join('')}</div><input class="pgsrch" id="exlQ" placeholder="Search exercises" autocomplete="off"><div class="exlch">${EXG.map(([k,t])=>`<button type="button" data-xg="${k}">${t}</button>`).join('')}</div><p class="exlmeta"></p><div class="exlist"></div></div>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-xl],[data-xg],[data-xp],[data-exl]');if(!b)return;
     if(b.dataset.xl==='back'){el.hidden=true;return}
+    if(b.dataset.xp){EXL.p=b.dataset.xp;exlRender();return}
     if(b.dataset.xg){EXL.g=b.dataset.xg;el.querySelectorAll('[data-xg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.xg===EXL.g));exlRender();return}
-    const id=b.dataset.exl;openExDet({id,t:EX[id].n,x:{id}},true)});
+    const id=b.dataset.exl;openExDet({id,t:EX[id].n,x:{id},vk:exlKey(id)},true)});
   el.querySelector('#exlQ').oninput=e=>{EXL.q=e.target.value;exlRender()}}
   closeSheet&&closeSheet();el.querySelectorAll('[data-xg]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.xg===EXL.g));exlRender();el.hidden=false;el.querySelector('.pgb').scrollTop=0}
 
