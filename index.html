@@ -5224,10 +5224,10 @@ render();
       if(cs.backgroundImage&&cs.backgroundImage.includes('gradient')){const bi=cs.backgroundImage,all=bi.match(/rgba?\([^)]*\)/g)||[],g=rgbOf(/^radial/.test(bi)?all[all.length-1]:all[0]);if(g&&g.a>.5)return g.c}
       const b=rgbOf(cs.backgroundColor);if(b&&b.a>.5)return b.c}
     return'rgb(255,255,255)'};
-  let last='',busy=0;const run=()=>{busy=0;const h=pr.offsetHeight,bar=document.getElementById('sbBar');if(!bar)return;if(!h){bar.style.removeProperty('display');return}
-    const c=colAt(h+3);if(c==null)return;bar.style.setProperty('display','block','important');if(c!==last){last=c;bar.style.setProperty('background',c,'important')}};
+  let last='',busy=0;const run=()=>{busy=0;const h=pr.offsetHeight,bar=document.getElementById('sbBar');if(!bar)return;if(!h){if(bar.style.getPropertyValue('display'))bar.style.removeProperty('display');return}
+    const c=colAt(h+3);if(c==null)return;if(bar.style.getPropertyValue('display')!=='block')bar.style.setProperty('display','block','important');if(c!==last){last=c;bar.style.setProperty('background',c,'important')}};
   const q=()=>{if(!busy){busy=1;requestAnimationFrame(run)}};
-  addEventListener('scroll',q,{capture:true,passive:true});addEventListener('click',()=>setTimeout(q,60),true);addEventListener('touchend',()=>setTimeout(q,350),true);addEventListener('resize',q);setInterval(q,400);q()})();
+  addEventListener('scroll',q,{capture:true,passive:true});addEventListener('click',()=>setTimeout(q,60),true);addEventListener('touchend',()=>setTimeout(q,350),true);addEventListener('resize',q);setInterval(q,150);try{new MutationObserver(q).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class','style','aria-current'],childList:true})}catch(_){}addEventListener('transitionend',q,true);addEventListener('animationend',q,true);q()})();
 </script>
 </body>
 </html>
