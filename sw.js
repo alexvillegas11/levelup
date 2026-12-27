@@ -1,5 +1,5 @@
 // Level Up Journal — offline cache. Shows the saved copy instantly, then refreshes it in the background.
-const CACHE = 'levelup-v80';
+const CACHE = 'levelup-v81';
 const SHELL = ['./', 'index.html', 'platform.js', 'holo.js', 'body.json', 'hero.jpg', 'ex_mclimb.png', 'sch.jpg', 'manifest.json', 'apple-touch-icon.png',
   'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js'];
 
@@ -16,7 +16,8 @@ self.addEventListener('fetch', e => {
   if (!own && !cdn) return;               // never cache the AI server
   e.respondWith(caches.open(CACHE).then(async c => {
     const hit = await c.match(e.request, { ignoreSearch: own });
-    const net = fetch(e.request).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(e.request, r.clone()); return r; }).catch(() => hit);
+    const fresh = own && /\.html$|\/$|\.js$/.test(u.pathname);
+    const net = fetch(e.request, fresh ? { cache: 'no-store' } : undefined).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(e.request, r.clone()); return r; }).catch(() => hit);
     if (own && /\.html$|\/$|\.js$/.test(u.pathname)) return net.then(r => r || hit);   // app page: newest first, cached when offline
     return hit || net;
   }));
