@@ -1313,6 +1313,41 @@ body.on-today .kick:not([hidden]){display:block}
 
 .cpo[aria-pressed=true] i{background:#2b64f1!important;border-color:#2b64f1!important;color:#fff!important}
 .ctk .ctemp span{color:#5b6270!important}.ctk .ctemp b{width:32px;height:32px;border-radius:50%;background:#2b64f1;color:#fff;display:grid;place-items:center;font:500 22px/1 var(--f)}
+
+/* streak page */
+.stk{z-index:73}.stk .pgb{padding:0 24px 120px}
+.stkh{position:absolute;left:0;right:0;top:0;z-index:3;background:transparent;transition:background .2s,box-shadow .2s;gap:10px!important}
+.stk.scr .stkh{background:#fff;box-shadow:0 1px 0 #eee}
+.stkt{opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:10px;font:500 24px var(--f)!important}.stk.scr .stkt{opacity:1}.stkt span{font-size:26px}
+.fzp{width:auto!important;height:36px!important;padding:0 14px 0 8px!important;border-radius:999px!important;background:#e4edfc!important;display:flex!important;align-items:center;gap:6px}.fzp svg{width:22px;height:24px}.fzp b{font:500 17px var(--f)}
+.sthero{margin:0 -24px;padding:calc(110px + env(safe-area-inset-top)) 24px 20px;text-align:center;background-size:104px 90px;background-position:center 40px;-webkit-mask-image:none;position:relative}
+.sthero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 38%,rgba(255,205,140,.55),rgba(255,255,255,0) 70%),radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,255,255,0) 40%,#fff 78%);pointer-events:none}
+.sthero>*{position:relative}
+.stcard{width:135px;height:180px;margin:0 auto -34px;border-radius:26px;border:1.5px solid #ee9a45;background:linear-gradient(180deg,#fff,#fbeee0);display:grid;place-items:center;padding-bottom:30px}.stcard span{font-size:70px;filter:drop-shadow(0 6px 8px rgba(230,90,20,.25))}
+.stn{display:block;font:900 64px/1 var(--f);color:#0b0b0b;margin:0 0 12px}.sthero h3{font:500 25px var(--f);margin:0 0 14px;color:#0e1525}.sthero p{color:#6b7280;font:500 15px/1.5 var(--f);margin:0 0 70px}
+.stj{background:#f4f4f4;border-radius:22px;padding:20px 16px 16px}.stj h3{font:800 19px var(--f);margin:0 0 8px}.stj>p{margin:0 0 18px;color:#555c6b;font:500 14px var(--f)}
+.stseg{display:flex;gap:4px}.stseg i{flex:1;height:9px;border-radius:9px;background:#e2e2e2;overflow:hidden}.stseg i.w{flex:2.2}.stseg i b{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#f07a1a);border-radius:9px}
+.stlab{display:flex;justify-content:space-between;color:#6b7280;font:500 14px var(--f);margin:10px 4px 14px}.stlab span:nth-child(2){margin-left:-12%}.stlab span:nth-child(3){margin-right:20%}
+.stlong{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:18px;padding:0 16px;height:48px;font:500 14.5px var(--f);color:#3a3d45}.stlong b{font:800 17px var(--f);color:#0e1525}.stlong small{font:500 14.5px var(--f)}
+.stmh{display:flex;justify-content:space-between;align-items:center;margin:44px 0 26px}.stmh h3{font:800 20px var(--f);margin:0}.stmh button{border:0;background:none;color:#2b64f1;font:500 17px var(--f);cursor:pointer}
+.scal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 10px;text-align:center}.scal b{font:500 16px var(--f);color:#0e1525;margin-bottom:12px}
+.scal span{aspect-ratio:1;border-radius:14px;background:#f4f4f4;display:grid;place-items:center;font:500 16px var(--f);color:#6b7280}.scal span:empty{background:none}
+.scal span.on{background:linear-gradient(160deg,#ffb347,#f07a1a);color:#fff;font-weight:700}.scal span.fz{background:#dbe8fc;color:#1f5fc4}.scal span.td{box-shadow:inset 0 0 0 1.5px #f0b429;background:#fdf3e6;color:#e07a1a}.scal span.on.td{background:linear-gradient(160deg,#ffb347,#f07a1a);color:#fff}
+.stmo{text-align:center;font:800 20px var(--f);margin:44px 0 24px}
+.stlive{font:900 64px/1 var(--f);color:#c9c9c9;margin:40px 0 0;letter-spacing:-.02em}
+.stshare{position:absolute;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:14px;height:56px;padding:0 30px;border-radius:999px;border:0;background:rgba(236,236,236,.95);color:#9a9a9a;font:500 19px var(--f);cursor:pointer;z-index:2;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.fzs h2{font:800 25px var(--f);margin:0 0 10px}.fzs>p{color:#555c6b;font:500 16px/1.5 var(--f);margin:0 0 26px}
+.fzbox{background:#e3eefc;border-radius:22px;padding:18px 16px}.fzbox b{font:800 19px var(--f)}.fzbox div{display:flex;gap:28px;margin-top:16px}
+.fzearn{background:#f4f4f4;border-radius:22px;padding:18px 16px;margin-top:16px}.fzearn>b{font:800 18px/1.35 var(--f);display:block}.fzearn p{color:#555c6b;font:500 14px/1.5 var(--f);margin:10px 0 16px}
+.fzearn div{display:flex;align-items:center;gap:16px}.fzearn i{flex:1;height:9px;border-radius:9px;background:#e2e2e2;overflow:hidden}.fzearn i b{display:block;height:100%;background:#3b86e8}.fzearn span{font:500 19px var(--f)}.fzearn em{font-style:normal;color:#9a9a9a}
+.stkmi span{display:flex;flex-direction:column;gap:4px}.stkmi span b{font:500 17px var(--f)}.stkmi span small{font:500 15px var(--f);color:#6b7280}
+.faq{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{font:600 16px var(--f);cursor:pointer}.faq p{color:var(--mut);margin:8px 0 0;line-height:1.5}
+.sthero::before{background:radial-gradient(ellipse 45% 38% at 50% 36%,rgba(255,200,130,.5),rgba(255,255,255,0) 70%),radial-gradient(ellipse 85% 70% at 50% 38%,rgba(255,255,255,0) 55%,#fff 80%)!important}
+.stshare{white-space:nowrap}
+.sthero{background:none!important;padding-top:calc(72px + env(safe-area-inset-top))!important;overflow:hidden}
+.sthero::before{content:''!important;position:absolute!important;left:0;right:0;top:0;height:560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='90' viewBox='0 0 104 90'%3E%3Cpath d='M26 0l26 15v30L26 60 0 45V15zM78 45l26 15v30L78 105 52 90V60z' fill='none' stroke='%23efa23a' stroke-opacity='.7' stroke-width='1.4'/%3E%3C/svg%3E") center 10px/62px 54px!important;-webkit-mask-image:radial-gradient(ellipse 48% 44% at 50% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 48% 44% at 50% 40%,#000 25%,transparent 75%);pointer-events:none;z-index:0}
+.sthero::after{content:'';position:absolute;left:0;right:0;top:0;height:560px;background:radial-gradient(ellipse 40% 34% at 50% 38%,rgba(255,196,120,.45),rgba(255,255,255,0) 70%);pointer-events:none;z-index:0}
+.sthero>*{z-index:1}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -3783,7 +3818,7 @@ function renderHome(){const el=$('#hWork');if(!el)return;
   const d=today(),T=targets(),F=foodToday(),eat=sum(F,'kcal'),hk=hkDay(d)||{},W=waterToday(),wg=waterGoal();
   // header pills
   const n=dayNum(),p=prog();
-  $('#hPills').innerHTML=`<button class="hpill" type="button" data-goto="body" aria-label="Streak ${p&&p.start&&n>=1?Math.min(n-1+(dayData(d).n===4?1:0),75):0} days"><span class="pe">🔥</span>${p&&p.start&&n>=1?Math.min(n-1+(dayData(d).n===4?1:0),75):0}</button><button class="hpill" type="button" data-go-se="1" aria-label="${fmt(seBal())} Sweat Equity"><span class="pc">${SECOIN}</span>${fmt(seBal())}</button>`;
+  $('#hPills').innerHTML=`<button class="hpill" type="button" id="hpStreak" aria-label="${stkInfo().cur} day streak"><span class="pe">🔥</span>${stkInfo().cur}</button><button class="hpill" type="button" data-go-se="1" aria-label="${fmt(seBal())} Sweat Equity"><span class="pc">${SECOIN}</span>${fmt(seBal())}</button>`;
   // workout hero
   let st=[],D=DAYS[dayIdx()],done=new Set();try{const r=wfSteps();st=r.st;D=r.D;done=new Set((items.find(i=>i.id==='wf_'+d)||{}).done||[])}catch(_){}
   const dd=dayData(d),nd=dd.workout?st.length:st.filter(x=>done.has(x.id)).length,all=st.length&&nd>=st.length;
@@ -4248,6 +4283,41 @@ async function prfClick(e){const b=e.target.closest('[data-pk]');if(!b)return;co
   if(k==='help'){openSheetHTML('Help & Support',`<h4 style="margin:0 0 6px">Quick answers</h4><ul style="padding-left:18px;margin:0 0 12px;line-height:1.5"><li><b>App not updating?</b> Close Level Up and reopen it. New versions load on open.</li><li><b>Swap a workout:</b> ⋮ on the workout card → Swap Today's Workout.</li><li><b>Reminders:</b> Settings → Reminders (open the app from its Home Screen icon).</li><li><b>Apple Health:</b> Meal tab → scroll to Apple Health.</li><li><b>Sweat Equity:</b> Store tab → How to earn.</li></ul><p class="muted">For anything else, ask Claude in the chat where you built the app.</p>`);return}
   if(k==='about'){openSheetHTML('About Level Up',`<p style="margin-top:0"><b>Level Up</b> is your personal training, nutrition and progress app for David's 75 Day Challenge.</p><p class="muted">Version ${PRV}. Built with Claude. Your data stays in your own account.</p>`);return}
   if(k==='share'){const t='I’m doing a 75 Day Challenge with my Level Up app. Join me!',u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);toast('Link copied.')}}catch(_){}return}}
+
+/* ===== STREAKS (Xeela-style) ===== */
+let STK_C=null;
+function stkDay(d){const dd=dayData(d);return !!dd.workout&&foodOn(d).length>0}
+function stkInfo(){const key=items.length+':'+today()+':'+(items.reduce((a,i)=>a+(+i.ts||0),0));if(STK_C&&STK_C.k===key)return STK_C.v;
+  const p=prog(),st=p&&p.start&&p.start<=today()?p.start:addDays(today(),-90);let cur=0,longest=0,fz=0,pr=0;const done=new Set(),frozen=new Set();
+  for(let d=st;d<=today();d=addDays(d,1)){const ok=stkDay(d);if(ok){done.add(d);cur++;pr++;if(pr>=7){pr=0;fz=Math.min(3,fz+1)}}else if(d<today()){if(fz>0&&cur>0){fz--;frozen.add(d)}else{cur=0;pr=0}}longest=Math.max(longest,cur)}
+  const v={cur,longest,fz,pr,done,frozen};STK_C={k:key,v};return v}
+const HEXBG="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='90' viewBox='0 0 104 90'%3E%3Cpath d='M26 0l26 15v30L26 60 0 45V15zM78 45l26 15v30L78 105 52 90V60z' fill='none' stroke='%23efa23a' stroke-opacity='.7' stroke-width='1.4'/%3E%3C/svg%3E\")";
+const FZI=(fill,dash)=>`<svg viewBox="0 0 64 72" width="60" height="68"><path d="M30 3c2 10 13 15 13 25 4-3 4-8 3-12 8 7 13 16 13 26 0 15-12 26-27 26S5 57 5 43c0-9 5-15 9-20 0 5 2 9 6 11-2-12 4-23 10-31z" fill="${fill}" stroke="#1f5fc4" stroke-width="1.6" ${dash?'stroke-dasharray="4 3"':''}/></svg>`;
+function openStk(){let el=$('#stk');if(!el){el=document.createElement('div');el.id='stk';el.className='pg stk';document.body.appendChild(el);el.addEventListener('click',stkClick)}
+  stkRender();el.hidden=false;const b=el.querySelector('.pgb');b.scrollTop=0;b.onscroll=()=>el.classList.toggle('scr',b.scrollTop>330);
+  try{if(!localStorage.getItem('lu_stkcoach')){localStorage.setItem('lu_stkcoach','1');setTimeout(()=>coach(0,[['#stkCard','','Hit your daily workout and nutrition goals consistently to earn your streak and transform'],['#stkFz','','Unlock a Streak Freeze every 7 streak days to keep your streak alive if you miss a day.'],['#stkShare','','Share your streak proof and celebrate your progress with friends']]),400)}}catch(_){}}
+let STKM=null;
+function stkCal(y,m,S){const first=new Date(y,m,1),off=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),t=today();let h='';for(let i=0;i<off;i++)h+='<span></span>';
+  for(let d=1;d<=n;d++){const ds=ymd(new Date(y,m,d)),c=S.done.has(ds)?'on':S.frozen.has(ds)?'fz':'';h+=`<span class="${c}${ds===t?' td':''}">${d}</span>`}return`<div class="scal"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>${h}</div>`}
+function stkRender(){const el=$('#stk');if(!el)return;const S=stkInfo(),now=new Date(),mm=STKM||{y:now.getFullYear(),m:now.getMonth()},seg=(a,b)=>cl((S.cur-a)/(b-a)*100,0,100);
+  el.innerHTML=`<div class="pghd stkh"><button type="button" data-sk="back" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 class="stkt"><span>🔥</span>${S.cur} Day Streak</h2><button class="fzp" type="button" id="stkFz" data-sk="fz" aria-label="${S.fz} streak freezes">${FZI('#3b86e8',false)}<b>${S.fz}</b></button><button type="button" data-sk="more" aria-label="More options"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="5" r="2" fill="#3a3d45"/><circle cx="12" cy="12" r="2" fill="#3a3d45"/><circle cx="12" cy="19" r="2" fill="#3a3d45"/></svg></button></div>
+   <div class="pgb"><div class="sthero"><div class="stcard" id="stkCard"><span>🔥</span></div><b class="stn">${S.cur}</b><h3>Day Streak</h3><p>${S.cur?'Keep it up! Make yourself healthier every day and don’t let your streak reset.':'Keep it up! Make yourself healthier every day and don’t let your streak reset.'}</p></div>
+   <div class="stj"><h3>Your Streak Journey</h3><p>Every day adds up. Keep pushing forward.</p><div class="stseg"><i><b style="width:${seg(0,7)}%"></b></i><i><b style="width:${seg(7,14)}%"></b></i><i class="w"><b style="width:${seg(14,30)}%"></b></i></div><div class="stlab"><span>1</span><span>7</span><span>14</span><span>30</span></div><div class="stlong"><span>Longest Streak</span><b>${S.longest} <small>Days</small></b></div></div>
+   <div class="stmh"><h3>${new Date(mm.y,mm.m,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h3><button type="button" data-sk="all">View all</button></div>${stkCal(mm.y,mm.m,S)}
+   <h3 class="stmo">More Options</h3><button class="prow" type="button" data-sk="faq"><span class="pic"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 2.5h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1z" fill="#2b64f1"/><path d="M8.5 12.5h7M8.5 15.5h7M8.5 18.5h5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></span><b>FAQ</b>${CHEV}</button>
+   <div class="stlive">Live it up!</div></div>
+   <button class="stshare" type="button" id="stkShare" data-sk="share"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="18" cy="5.5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="18.5" r="3" fill="currentColor"/><path d="m8.5 10.7 7-3.9M8.5 13.3l7 3.9" stroke="currentColor" stroke-width="2.2"/></svg>Share Proof</button>`}
+async function stkClick(e){const b=e.target.closest('[data-sk]');if(!b)return;const k=b.dataset.sk,S=stkInfo();
+  if(k==='back'){$('#stk').hidden=true;return}
+  if(k==='fz'){openSheetHTML('',`<div class="fzs"><h2>Streak Freeze</h2><p>Protect your streak if you miss a day of workout or nutrition. Equip up to 3 at once.</p><div class="fzbox"><b>${S.fz}/3 Equipped</b><div>${[0,1,2].map(i=>FZI(i<S.fz?'#3b86e8':'#cfe0fa',i>=S.fz)).join('')}</div></div><div class="fzearn"><b>Earn new freeze streak after completing 7 Days Daily Goals</b><p>Complete Daily Workouts and Meals to earn freeze streak.</p><div><i><b style="width:${S.fz>=3?100:S.pr/7*100}%"></b></i><span>${S.fz>=3?7:S.pr}<em>/7</em></span></div></div></div>`);return}
+  if(k==='more'){let m=$('#stkm');if(!m){m=document.createElement('div');m.id='stkm';m.className='hmo';document.body.appendChild(m);m.addEventListener('click',ev=>{if(ev.target===m||ev.target.closest('#stkmX')){m.classList.remove('open');return}if(ev.target.closest('[data-skm]')){m.classList.remove('open');stkClick({target:{closest:()=>({dataset:{sk:'faq'}})}})}})}
+    m.innerHTML=`<div class="hmoc"><div class="hmoh"><b>More Options</b><button type="button" id="stkmX" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button></div><button class="hmor stkmi" type="button" data-skm="1"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#2b64f1" stroke-width="1.8"/><circle cx="12" cy="7.6" r="1.3" fill="#2b64f1"/><path d="M12 11v6" stroke="#2b64f1" stroke-width="2" stroke-linecap="round"/></svg><span><b>Level Up Streaks</b><small>Learn more about Streaks</small></span></button></div>`;requestAnimationFrame(()=>m.classList.add('open'));return}
+  if(k==='faq'){const Q=[['What counts as a streak day?','Finish that day’s workout and log what you eat. Do both and the day counts.'],['When does my streak reset?','If you miss a day and have no Streak Freeze equipped, your streak goes back to 0.'],['How do Streak Freezes work?','Every 7 streak days you earn a freeze (up to 3). If you miss a day, one is used automatically and your streak stays alive.'],['Is this the same as my 75 Hard day?','No. Your 75 Hard day count follows the challenge rules. Your streak is a separate habit tracker.'],['Do streak days earn Sweat Equity?','Yes. Finishing workouts and logging food both earn points in the Store.']];
+    openSheetHTML('Streaks FAQ',Q.map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join(''));return}
+  if(k==='all'){const p=prog(),st=parseD(p&&p.start&&p.start<today()?p.start:today()),now=new Date(),L=[];let y=now.getFullYear(),m=now.getMonth();for(let i=0;i<12;i++){L.push([y,m]);if(y===st.getFullYear()&&m===st.getMonth())break;m--;if(m<0){m=11;y--}}
+    openSheetHTML('Streak history',L.map(([y,m])=>`<h4 style="margin:14px 0 8px">${new Date(y,m,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h4>${stkCal(y,m,S)}`).join(''));return}
+  if(k==='share'){const t=`🔥 ${S.cur} day streak on Level Up${S.longest>S.cur?` (best: ${S.longest})`:''}. David's 75 Day Challenge.`;try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Copied. Paste it anywhere.')}}catch(_){}}}
+document.addEventListener('click',e=>{if(e.target.closest('#hpStreak'))openStk()});
 /* ===== kickoff checklist ===== */
 (()=>{const c=$('#rseC');if(c)c.innerHTML=SECOIN;document.addEventListener('click',e=>{const b=e.target.closest('[data-rse]');if(!b)return;SEV=b.dataset.rse==='store'?'earn':'rewards';go('store')})})();
 (()=>{const c=$('#hRdc');if(c)c.innerHTML=SECOIN;const e=$('#hEarnC');if(e)e.innerHTML=SECOIN;
