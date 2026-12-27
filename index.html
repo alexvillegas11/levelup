@@ -1301,6 +1301,15 @@ body.on-today .kick:not([hidden]){display:block}
 .cpo[aria-pressed=true] i,.cpo.lock i{background:#c4c4c4!important;border-color:#c4c4c4!important;color:#3a3d45!important}
 .cpsw{margin-top:16px!important;border:0!important;background:#f4f4f4;color:#555c6b}
 .cpo{font-size:15.7px!important}.cpo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.rse{margin:36px 0 20px}.rse h3{display:flex;align-items:center;gap:12px;font:700 17.5px var(--f);color:#0e1525;margin:0 2px 14px}.rse h3 i{width:26px;height:26px;display:inline-block}
+.rseg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rseg button{position:relative;overflow:hidden;height:118px;border:0;border-radius:20px;background:linear-gradient(160deg,#0a1a45,#071230 70%);color:#fff;text-align:left;padding:18px 16px;cursor:pointer;display:block}
+.rseg b{font:500 15.5px var(--f);display:block;max-width:80%}.rseg .ch{position:absolute;right:14px;top:17px}
+.rseg .arcs{position:absolute;left:0;right:0;bottom:0;width:100%;height:60px}
+.rseg .gem{position:absolute;right:28px;bottom:10px;font-size:30px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.rseg button{display:flex!important;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:17px 16px!important}.rseg b{font-size:14.8px!important;white-space:nowrap;max-width:none!important}.rse h3{font-size:16px!important}
+.rseg b{font-size:14.2px!important;letter-spacing:-.01em}.rseg .ch{right:10px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -1327,6 +1336,7 @@ body.on-today .kick:not([hidden]){display:block}
   <div class="rdm" id="hRdm" role="button" tabindex="0"><div><b>Redeem for Rewards<svg viewBox="0 0 24 24" width="22" height="22"><path d="m9 5 7 7-7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Trade Sweat Equity for rewards</span></div><i class="rdc" id="hRdc"></i><i class="rdg"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 10h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="#e2f45a" stroke-width="2.2" stroke-linejoin="round"/><path d="M3 7h18v3H3zM12 7v14" fill="none" stroke="#e2f45a" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zm0 0c1.5-3 5-3.5 5-1.5S14 7 12 7z" fill="none" stroke="#e2f45a" stroke-width="2" stroke-linejoin="round"/></svg></i></div>
   <div class="hchips"><button type="button" id="hInv"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M21.5 2.5 2.8 10.2c-.8.3-.7 1.4.1 1.7l6.4 2.1 2.1 6.4c.3.8 1.4.9 1.7.1z" fill="#2b64f1"/><path d="m9.3 14 6-6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Invite a Friend to the Challenge<svg viewBox="0 0 24 24" width="20" height="20"><path d="m9 5 7 7-7 7" fill="none" stroke="#3a3f4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="hEarn"><span class="ic" id="hEarnC"></span>How to Earn Sweat Equity<svg viewBox="0 0 24 24" width="20" height="20"><path d="m9 5 7 7-7 7" fill="none" stroke="#3a3f4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="ctk" id="hCt"></div>
+  <div class="rse"><h3><i id="rseC"></i>Redeem your Sweat Equity</h3><div class="rseg"><button type="button" data-rse="rewards"><b>For Rewards</b><svg class="ch" viewBox="0 0 24 24" width="22" height="22"><path d="m9 5 7 7-7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="arcs" viewBox="0 0 160 70" preserveAspectRatio="none"><g fill="none" stroke="#2b64f1" stroke-opacity=".55" stroke-width="1.4"><ellipse cx="110" cy="80" rx="70" ry="44"/><ellipse cx="110" cy="80" rx="52" ry="32"/><ellipse cx="110" cy="80" rx="34" ry="20"/></g></svg><span class="gem">🎁</span></button><button type="button" data-rse="store"><b>On Level Up Store</b><svg class="ch" viewBox="0 0 24 24" width="22" height="22"><path d="m9 5 7 7-7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="arcs" viewBox="0 0 160 70" preserveAspectRatio="none"><g fill="none" stroke="#2b64f1" stroke-opacity=".55" stroke-width="1.4"><ellipse cx="110" cy="80" rx="70" ry="44"/><ellipse cx="110" cy="80" rx="52" ry="32"/><ellipse cx="110" cy="80" rx="34" ry="20"/></g></svg><span class="gem">🛍️</span></button></div></div>
   <div class="sh">Daily goals<button type="button" data-goto="fuel">Food log</button></div>
   <div class="card" id="hCal"></div>
   <div class="mt" id="hMac"></div>
@@ -4060,15 +4070,15 @@ $('#lp').addEventListener('click',e=>{const t=e.target.closest('#lpX,#lpC,#lpS,#
 
 /* ===== daily challenge tasks ===== */
 const CHX=[['soda','No Soda'],['gallon','Drink a gallon of water','auto'],['nutr','Hit daily nutrition','auto'],['alcohol','No alcohol'],['cheat','No cheat meals'],['read','Read 10 pages'],['med','Meditate'],['stretch','Stretch 10 min'],['cardio','Complete 30 mins of cardio'],['cycle','Cycling'],['photo','Take a progress photo','auto'],['habit','Work towards quitting a bad habit']];
-const chCfg=()=>{const c=items.find(i=>i.id==='challenges')||{};return{extras:c.extras||[],strict:!!c.strict}};
+const chCfg=()=>{const c=items.find(i=>i.id==='challenges');return{extras:c?c.extras||[]:['cardio','soda','gallon'],strict:!!(c&&c.strict)}};
 function extraDone(k,ds){const c=items.find(i=>i.id==='c75_'+ds)||{};if(k==='gallon'){const w=(items.find(i=>i.id==='water_'+ds)||{}).oz||0,hk=(hkDay(ds)||{}).water||0;return Math.max(w,hk)>=128}
   if(k==='nutr'){const T=targets(),F=foodOn(ds),e=sum(F,'kcal');return !!T&&F.length>0&&e<=T.kcal*1.05&&e>=T.kcal*.8&&sum(F,'p')>=T.p*.9}
   if(k==='photo')return of('photo').some(p=>p.date===ds);return !!(c.extras||{})[k]}
 function renderCT(){const el=$('#hCt');if(!el)return;const d=today(),dd=dayData(d),cfg=chCfg(),hk=hkDay(d)||{},D=DAYS[dayIdx()];
   const row=(id,label,on,sub,auto)=>`<button class="ctr${on?' on':''}${auto?' auto':''}" type="button" data-ct="${id}"><span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span><i>${on?CHK:''}</i></button>`;
   el.innerHTML=`<div class="h"><b>Challenge Tasks</b><button type="button" id="ctMore"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>More</button></div>`+
-   row('workout',D.type==='Walk'?'Recovery walk + mobility':'Complete daily workout',dd.workout,D.type==='Walk'?'':D.name,1)+row('steps','Walk 10,000 steps',dd.steps>=1e4,`${fmt(dd.steps||0)} / 10,000`,1)+row('run','Run 1 mile',dd.runMi>=1,`${(dd.runMi||0).toFixed(2)} mi`,1)+row('rope','Jump rope',dd.rope,'',0)+
-   cfg.extras.map(k=>{const c=CHX.find(x=>x[0]===k);return c?row('x_'+k,c[1],extraDone(k,d),c[2]?'Tracks itself':'',!!c[2]):''}).join('')}
+   [...['cardio','soda','gallon','habit','nutr','med','cycle'].filter(k=>cfg.extras.includes(k)).map(k=>{const c=CHX.find(x=>x[0]===k);return row('x_'+k,c[1],extraDone(k,d),'',!!c[2])}),
+    row('steps','Walk 10,000 Steps',dd.steps>=1e4,'',1),row('workout','Complete daily workout',dd.workout,'',1),row('run','Run 1 mile',dd.runMi>=1,'',1),row('rope','Jump rope',dd.rope,'',0)].slice(0,3).join('')}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ct],#ctMore');if(!b)return;
   if(b.id==='ctMore'){openCP();return}const k=b.dataset.ct,d=today();
   if(k==='workout'){openWO();return}if(k==='steps'||k==='run'){go('body');setTimeout(()=>{const t=$('[data-view="c75"]');if(t)t.scrollIntoView({block:'start'})},200);return}
@@ -4237,6 +4247,7 @@ async function prfClick(e){const b=e.target.closest('[data-pk]');if(!b)return;co
   if(k==='about'){openSheetHTML('About Level Up',`<p style="margin-top:0"><b>Level Up</b> is your personal training, nutrition and progress app for David's 75 Day Challenge.</p><p class="muted">Version ${PRV}. Built with Claude. Your data stays in your own account.</p>`);return}
   if(k==='share'){const t='I’m doing a 75 Day Challenge with my Level Up app. Join me!',u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);toast('Link copied.')}}catch(_){}return}}
 /* ===== kickoff checklist ===== */
+(()=>{const c=$('#rseC');if(c)c.innerHTML=SECOIN;document.addEventListener('click',e=>{const b=e.target.closest('[data-rse]');if(!b)return;SEV=b.dataset.rse==='store'?'earn':'rewards';go('store')})})();
 (()=>{const c=$('#hRdc');if(c)c.innerHTML=SECOIN;const e=$('#hEarnC');if(e)e.innerHTML=SECOIN;
   $('#hRdm').onclick=()=>{SEV='rewards';go('store')};
   $('#hEarn').onclick=()=>{SEV='earn';go('store')};
