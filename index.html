@@ -1499,6 +1499,17 @@ html.blk body{background:var(--navy)!important}#sbBar{background:var(--navy)!imp
 .hpzp b{color:var(--lime);font-weight:500}
 .hero .hgo.rs{z-index:7!important;background:var(--lime)!important;color:#0e0e0e!important;width:187px!important;height:55px!important;font-size:15.5px!important;font-weight:500!important;letter-spacing:.03em;box-shadow:none!important;bottom:-26px!important}
 .hero .hgo.rs svg{width:21px!important;height:21px!important}
+
+/* paused (tap the card) */
+.wpps{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.62);cursor:pointer}
+.wpps .wpx2{position:absolute;left:20px!important;top:calc(env(safe-area-inset-top) + 18px)!important;z-index:2}
+.wppc2{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 253px);display:flex;flex-direction:column;align-items:center;color:#fff;pointer-events:none}
+.wppc2 h2{font:700 28px/36px var(--f);margin:0 0 6px;letter-spacing:.01em}
+.wppc2 button{pointer-events:auto;width:80px;height:80px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0 0 0 4px}
+.wppc2 span{font:500 16px var(--f);letter-spacing:.03em;margin-top:15px}
+.wpdet{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 494px);height:47px;padding:0 18px 0 16px;border-radius:999px;border:0;background:rgba(48,48,48,.92);color:#fff;display:flex;align-items:center;gap:9px;font:500 16.5px var(--f);letter-spacing:.03em;white-space:nowrap;cursor:pointer}
+.wppc2 h2{font-size:24px!important;margin-bottom:8px!important}.wppc2 span{font-size:13.8px!important;margin-top:10px!important}
+.wppc2 button svg{width:36px;height:36px}.wpdet{font-size:15px!important;gap:8px!important;padding:0 16px 0 14px!important}.wpdet svg{width:24px;height:24px}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4610,7 +4621,7 @@ $('#wo').addEventListener('click',e=>{const t=e.target.closest('#woX,#woM,#woGo,
 document.addEventListener('click',e=>{if(e.target.closest('#wfFS'))openWO()});
 const WP={i:0,k:0,r:0,w:null,rest:0,rtot:0,iv:null,tl:0,tiv:null,W:null,sid:null};
 function wpClone(){return JSON.parse(JSON.stringify((({id,...b})=>b)(wfDoc())))}
-function openWP(at,pds){WPDS=pds||null;const{st}=wfSteps();if(WPDS){const pr=prevRun();WP.W={done:pr&&pr.ds===WPDS?pr.done||[]:[],sets:{}};setPrevRun({ds:WPDS,done:WP.W.done,ts:Date.now()})}else{WP.W=wpClone();markStarted()}const done=new Set(WP.W.done||[]);WP.i=at!=null?at:st.findIndex(x=>!done.has(x.id));if(WP.i<0)WP.i=0;WP.rest=0;wpSetK();$('#wo').hidden=true;$('#wp').hidden=false;wpRender();
+function openWP(at,pds){WP.paused=false;WPDS=pds||null;const{st}=wfSteps();if(WPDS){const pr=prevRun();WP.W={done:pr&&pr.ds===WPDS?pr.done||[]:[],sets:{}};setPrevRun({ds:WPDS,done:WP.W.done,ts:Date.now()})}else{WP.W=wpClone();markStarted()}const done=new Set(WP.W.done||[]);WP.i=at!=null?at:st.findIndex(x=>!done.has(x.id));if(WP.i<0)WP.i=0;WP.rest=0;wpSetK();$('#wo').hidden=true;$('#wp').hidden=false;wpRender();
   try{if(!localStorage.getItem('lu_wpcoach')){localStorage.setItem('lu_wpcoach','1');setTimeout(()=>coach(0),500)}}catch(_){}}
 function wpSetK(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=stepMeta(s),sets=(WP.W.sets||{})[s.id]||[];WP.k=0;while(WP.k<M.sets-1&&sets[WP.k]&&sets[WP.k].r!=null)WP.k++;const v=sets[WP.k]||{},prev=sets[WP.k-1]||{};WP.r=v.r??M.target??0;WP.w=v.w??prev.w??M.w??null;wpStopT()}
 function wpStopT(){clearInterval(WP.tiv);WP.tiv=null;WP.tl=0}
@@ -4625,11 +4636,13 @@ function wpRender(){const{st}=wfSteps(),s=st[WP.i],el=$('#wp');if(!s){wpDone();r
    <div class="wpctl"><button class="wpnav" type="button" id="wpPrev" aria-label="Back" ${WP.i===0&&WP.k===0?'disabled':''}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></svg></button>
    <button class="wpnum" type="button" id="wpNum"><b>${big}</b><span>${M.unit}${M.kind==='time'?(WP.tl?' left':' · tap to start'):''}</span></button>
    <button class="wpnav" type="button" id="wpNext" aria-label="Done, next"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M18 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M5 5l10 7-10 7z" fill="currentColor"/></svg></button></div>
-   ${WP.rest>0?wpRestHTML(st):''}`;
-  wpDemo(s)}
+   ${WP.rest>0?wpRestHTML(st):''}${WP.paused?`<div class="wpps" id="wpPs"><button class="wpi wpx wpx2" type="button" id="wpX2" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="wppc2"><h2>Paused</h2><button type="button" id="wpPlay" aria-label="Play"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M6.5 3v18l15-9z" fill="#0d63f3"/></svg></button><span>Play</span></div><button class="wpdet" type="button" id="wpDet"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7.4" r="1.3" fill="currentColor"/><path d="M12 10.8v6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Exercise Details</button></div>`:''}`;
+  wpDemo(s);wpPauseMedia()}
+function wpPauseMedia(){const v=document.querySelector('#wpVL video');if(!v||$('#wpVL').hidden)return;if(WP.paused){if(!v.paused)v.pause()}else if(v.paused)v.play().catch(()=>{})}
+function wpSetPause(on){WP.paused=!!on;wpRender()}
 function wpRestHTML(st){const s=st[WP.i],M=stepMeta(s),C=2*Math.PI*96,nextTxt=WP.rnext;
   return`<div class="wprest"><div class="rg"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="wpRg" cx="110" cy="110" r="96" fill="none" stroke="#e2f45a" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-WP.rest/(WP.rtot||1))).toFixed(1)}"/></svg><b id="wpRt">${mmss2(WP.rest)}</b></div><h3>Rest</h3><p>Next: ${esc(nextTxt||'')}</p><div class="rb"><button class="a" type="button" id="wpR15">+15 s</button><button class="b" type="button" id="wpRs">Skip rest</button></div></div>`}
-function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{WP.rest--;const C=2*Math.PI*96,t=$('#wpRt'),g=$('#wpRg');if(t)t.textContent=mmss2(Math.max(0,WP.rest));if(g)g.setAttribute('stroke-dashoffset',(C*(1-WP.rest/(WP.rtot||1))).toFixed(1));if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();wpRender()}},1000);wpRender()}
+function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{if(WP.paused)return;WP.rest--;const C=2*Math.PI*96,t=$('#wpRt'),g=$('#wpRg');if(t)t.textContent=mmss2(Math.max(0,WP.rest));if(g)g.setAttribute('stroke-dashoffset',(C*(1-WP.rest/(WP.rtot||1))).toFixed(1));if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();wpRender()}},1000);wpRender()}
 async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo||s.id;const V=exVid(s);if(V){host.innerHTML='';wpVidShow(V);return}wpVidHide();host.classList.toggle('im',!!exImg(s));if(exImg(s)){host.innerHTML=`<img src="${exImg(s)}" alt="">`;return}
   try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}host.innerHTML='';host.append(DEMO.el);
     if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}
@@ -4646,18 +4659,19 @@ async function wpNext(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=step
 function wpPrev(){clearInterval(WP.iv);if(WP.rest){WP.rest=0;if(WP.k>0)WP.k--;wpRender();return}wpStopT();if(WP.k>0){WP.k--;const{st}=wfSteps(),v=((WP.W.sets||{})[st[WP.i].id]||[])[WP.k]||{};if(v.r!=null)WP.r=v.r;wpRender();return}if(WP.i>0){WP.i--;wpSetK();wpRender()}}
 function wpDone(){wpVidHide();clearInterval(WP.iv);wpStopT();const{st,D}=wfSteps(),el=$('#wp'),sets=Object.values(WP.W.sets||{}).reduce((a,v)=>a+v.filter(x=>x&&x.r!=null).length,0);
   el.innerHTML=`<div class="wpdone"><div class="big">🔥</div><h2>Workout complete!</h2><p>${esc(D.name)} · ${st.length} exercises · ${sets} sets logged.<br>Next session’s weights are updated.</p><button class="obnext" type="button" id="wpFin" style="max-width:340px">Done</button></div>`}
-function wpClose(){wpVidHide();WPDS=null;setTimeout(()=>{try{renderHome()}catch(_){}},0);clearInterval(WP.iv);wpStopT();WP.rest=0;if(DEMO.api)DEMO.api.stop();if(DEMO.el)DEMO.el.remove();$('#wp').hidden=true}
+function wpClose(){WP.paused=false;wpVidHide();WPDS=null;setTimeout(()=>{try{renderHome()}catch(_){}},0);clearInterval(WP.iv);wpStopT();WP.rest=0;if(DEMO.api)DEMO.api.stop();if(DEMO.el)DEMO.el.remove();$('#wp').hidden=true}
 function wpSync(){if($('#wp').hidden||WP.rest)return;const{st}=wfSteps(),s=st[WP.i];if(s&&s.id!==WP.sid){wpSetK();wpRender()}}
 function wpAdjust(){const{st}=wfSteps(),s=st[WP.i],M=stepMeta(s);const m=document.createElement('div');m.className='wpadj';
   const draw=()=>{m.innerHTML=`<div><h4>Set ${WP.k+1} of ${M.sets}</h4><div class="ln"><span>${M.unit}</span><div><button type="button" data-a="r-">−</button><b>${WP.r}</b><button type="button" data-a="r+">+</button></div></div>${M.w!=null?`<div class="ln"><span>Weight (lb)</span><div><button type="button" data-a="w-">−</button><b>${WP.w??0}</b><button type="button" data-a="w+">+</button></div></div>`:''}<button class="obnext" type="button" data-a="ok" style="margin-top:12px">Done</button></div>`};draw();
   m.onclick=e=>{const b=e.target.closest('[data-a]');if(e.target===m||b&&b.dataset.a==='ok'){m.remove();wpRender();return}if(!b)return;const a=b.dataset.a,stp=M.kind==='time'?5:1;
     if(a==='r-')WP.r=Math.max(0,WP.r-stp);if(a==='r+')WP.r+=stp;if(a==='w-')WP.w=Math.max(0,(WP.w||0)-5);if(a==='w+')WP.w=(WP.w||0)+5;draw()};document.body.append(m)}
 function wpQueue(){openQueue()}
-$('#wp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const id=t.id,{st}=wfSteps(),s=st[WP.i];
+$('#wp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(WP.paused&&e.target.closest('#wpPs')){wpSetPause(false);return}if(!WP.paused&&e.target.closest('.wpcard')&&!e.target.closest('.wprest')){wpSetPause(true)}return}const id=t.id,{st}=wfSteps(),s=st[WP.i];
+  if(id==='wpPlay'){wpSetPause(false);return}if(id==='wpX2'){WP.paused=false;wpClose();return}if(id==='wpDet'&&s){openExInfo(s);return}
   if(id==='wpX'){wpClose();return}if(id==='wpFin'){wpClose();go('today');return}if(id==='wpNext'){wpNext();return}if(id==='wpPrev'){wpPrev();return}
   if(id==='wpAddV'&&s){pickDemoVideo(s);return}if(id==='wpQ'){wpQueue();return}if(id==='wpQ2'||id==='wpNm'){if(s)openExInfo(s);return}if(id==='wpSw'&&s&&s.x){if(WP.W.quick||(s.x.orig===s.x.id&&!altsFor(s.x.orig).some(q=>q.id!==s.x.id)))noAlt(s);else openSwap(s.x.orig,s.x.id);return}
   if(id==='wpRs'){clearInterval(WP.iv);WP.rest=0;wpRender();return}if(id==='wpR15'){WP.rest+=15;WP.rtot+=15;return}
-  if(id==='wpNum'&&s){const M=stepMeta(s);if(M.kind==='time'){if(WP.tiv){wpStopT();wpRender();return}WP.tl=WP.r||M.target;WP.tiv=setInterval(()=>{WP.tl--;const b=$('#wpNum b');if(b)b.textContent=WP.tl;if(WP.tl<=0){wpStopT();lkBeep();wpNext()}},1000);wpRender()}else if(M.kind!=='step')wpAdjust()}});
+  if(id==='wpNum'&&s){const M=stepMeta(s);if(M.kind==='time'){if(WP.tiv){wpStopT();wpRender();return}WP.tl=WP.r||M.target;WP.tiv=setInterval(()=>{if(WP.paused)return;WP.tl--;const b=$('#wpNum b');if(b)b.textContent=WP.tl;if(WP.tl<=0){wpStopT();lkBeep();wpNext()}},1000);wpRender()}else if(M.kind!=='step')wpAdjust()}});
 /* closing a sheet over the player resumes its demo */
 
 /* coach marks */
