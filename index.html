@@ -1741,6 +1741,14 @@ body.on-prog .top{display:none!important}
 .shp{font-weight:400!important}
 #pFab{height:55px!important;padding:0 20px 0 9px!important;font:500 14.2px var(--f)!important;letter-spacing:.04em;gap:14px!important;right:16px!important;bottom:calc(68px + env(safe-area-inset-bottom))!important}
 #pFab i{width:33px!important;height:33px!important}
+
+.cinf{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0);pointer-events:none;transition:background .2s}
+.cinf.on{background:rgba(0,0,0,.5);pointer-events:auto}
+.cinfc{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:#fff;border-radius:26px;padding:20px 16px 16px;transform:translateY(24px);opacity:0;transition:transform .22s ease,opacity .22s}
+.cinf.on .cinfc{transform:none;opacity:1}
+.cinfc h3{margin:0;text-align:center;font:700 18px/1.3 var(--f);color:#111;letter-spacing:0}
+.cinfc p{margin:10px 0 0;font:400 14.2px/20px var(--f);color:#555;letter-spacing:.012em}
+.cinfc .cinfb{display:block;width:100%;height:47px;margin-top:38px;border:0;border-radius:999px;background:#2c66f0;color:#fff;font:500 16px var(--f);letter-spacing:.03em;cursor:pointer}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4309,6 +4317,10 @@ function renderPSum(){const el=$('#pSum');if(!el)return;
 async function shareProg(){const cut='0000',P=prog(),ws=readings('weight').sort((a,b)=>a[0]<b[0]?-1:1),n=dayNum();
   const t=`Level Up${n>=1&&n<=75?` · Day ${n} of 75`:''}\n${new Set([...of('lift').map(x=>x.date),...of('workout').map(x=>x.date)]).size} workouts logged${ws.length>1?`\n${(ws[0][1]-ws.at(-1)[1]>0?'Down ':'Up ')}${Math.abs(ws[0][1]-ws.at(-1)[1]).toFixed(1)} lb since ${fmtD(ws[0][0])}`:''}`;
   try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Progress copied. Paste it anywhere.')}catch(_){}}
+function openCalInfo(){let o=document.getElementById('calInfo');if(!o){o=document.createElement('div');o.id='calInfo';o.className='cinf';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','cinfT');
+  o.innerHTML='<div class="cinfc"><h3 id="cinfT">Total Estimated Calories Burned</h3><p>This is an estimate of the calories burned from all the workouts you\'ve completed in the selected amount of time, calculated using average height, weight, and workout types. Individual results may vary.</p><button type="button" class="cinfb">Done</button></div>';
+  document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.cinfb'))o.classList.remove('on')})}
+  requestAnimationFrame(()=>o.classList.add('on'));setTimeout(()=>{const b=o.querySelector('.cinfb');b&&b.focus()},60)}
 function openLogWk(){openSheetHTML('Log workout',`<label for="lwT">What did you do?</label><select id="lwT">${['Strength','Run','Walk','Cycling','Swim','Sport','HIIT','Yoga','Other'].map(x=>`<option>${x}</option>`).join('')}</select><label for="lwN">Name (optional)</label><input id="lwN" placeholder="Pickup basketball" maxlength="40"><div class="row frow"><div><label for="lwM">Minutes</label><input id="lwM" type="number" inputmode="numeric" placeholder="45"></div><div><label for="lwK">Calories (optional)</label><input id="lwK" type="number" inputmode="numeric" placeholder="Estimated if blank"></div></div><label for="lwD">Date</label><input id="lwD" type="date" value="${today()}" max="${today()}"><button class="btn" type="button" id="lwS">Save workout</button>`);
   $('#lwS').onclick=async()=>{if(!col){toast('Sign in to save.');return}const m=+$('#lwM').value;if(!m){toast('Add the minutes.');return}const ty=$('#lwT').value,d=$('#lwD').value||today();
     try{await col.doc().set({kind:'workout',source:'manual',date:d,ts:Date.now(),type:ty,name:$('#lwN').value.trim()||ty,min:m,kcal:+$('#lwK').value||Math.round(m*({Run:11,Cycling:9,Swim:9,HIIT:10,Sport:8,Strength:6,Walk:4.5,Yoga:3.5}[ty]||6))});closeSheet();toast('Workout logged.')}catch(e){toast('Could not save.')}}}
@@ -4322,7 +4334,7 @@ function openPBAdd(){const have=new Set(pbList().flatMap(p=>p[3])),L=Object.keys
   $('#sheetBody').onclick=async e=>{const b=e.target.closest('[data-pba]');if(!b||!col)return;const D=pbDoc();try{await col.doc('pbs').set({kind:'cfg',vals:D.vals||{},list:[...(D.list||[]),b.dataset.pba],ts:Date.now()});closeSheet()}catch(_){}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pr],#pLogW,#pAddPh,[data-padd],[data-pph],#pShare,#pShare2,#pCalQ,#pLogWk,[data-pb],#pbAdd,[data-ba],#pGal,#pFab');if(!b)return;
   if(b.dataset.pr){PRANGE=b.dataset.pr;renderPSum()}else if(b.dataset.pph||b.id==='pGal'){$('#openCheck').click()}else if(b.id==='pShare'||b.id==='pShare2')shareProg();
-  else if(b.id==='pCalQ')toast('Uses calories from your watch or Strava when they’re there; otherwise about 7 kcal a minute.');else if(b.id==='pLogWk')openLogWk();
+  else if(b.id==='pCalQ')openCalInfo();else if(b.id==='pLogWk')openLogWk();
   else if(b.dataset.pb)openPB(b.dataset.pb);else if(b.id==='pbAdd')openPBAdd();else if(b.dataset.ba!=null&&b.dataset.ba)$('#openCheck').click();else openLogProg()});
 function progFirst(){if(!window.__snapOK||!$('#ob').hidden||!$('#sheet').hidden||!$('#mpf').hidden)return;try{if(localStorage.getItem('lu_pcoach'))return;localStorage.setItem('lu_pcoach','1')}catch(_){return}coach(0,[['#pFab','','Tap here to log your progress and map every milestone of your transformation.']])}
 
