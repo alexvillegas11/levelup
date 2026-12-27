@@ -1659,6 +1659,38 @@ body.on-store .top{display:none!important}
 .sxlogo b{font-size:19px!important;letter-spacing:.12em!important;white-space:nowrap}.sxlogo span{font-size:17px!important;white-space:nowrap}
 .sxmqi span,.sxmqi i{flex:none}
 .sxhero{margin-top:calc(-63px - env(safe-area-inset-top) - var(--blz,0px))!important;height:calc(390px + env(safe-area-inset-top))!important;padding-top:calc(133px + env(safe-area-inset-top))!important}
+
+/* ===== meal page (Xeela sizing) ===== */
+body.on-meal .top{display:none!important}
+#fuel.slide{padding-top:calc(env(safe-area-inset-top) + var(--blz,0px) + 8px)!important}
+#fuel .wrap{padding-left:24px!important;padding-right:24px!important}
+.nuthd{margin:0 0 15px!important;height:38px}.nuthd h1{font:800 24px var(--f)!important;letter-spacing:.005em!important}
+.nchips{gap:9px!important;margin:0 -24px 16px!important;padding:0 16px!important}
+.nchips button{height:46px!important;padding:0 24px!important;gap:12px!important;border-radius:15px!important;border:1px solid #dcdcdc!important;font:500 12.2px var(--f)!important;letter-spacing:.04em}
+.nchips button svg{width:16px!important;height:16px!important}
+.npill .pl{height:32px!important;padding:0 14px!important;gap:9px!important;border-radius:10px!important;background:#f2f2f2!important;font:500 12px var(--f)!important;letter-spacing:.04em}
+.npill .pl svg{width:15px!important;height:15px!important}.npill .pl i{height:16px!important;background:#d0d0d0!important}
+.npill .nav svg{width:22px;height:22px}
+.npill{margin:0 -16px 4px!important}
+.nring{width:230px!important;height:206px!important;margin:16px auto 0!important}.nring svg{width:230px!important;height:230px!important}
+.nring>div{top:58px!important}.nring .nl{font:500 14px var(--f)!important;letter-spacing:.04em;color:#555!important}
+.nring b{font:500 37px/1.35 var(--f)!important}.nring #kLeftL{font:500 13.6px var(--f)!important;letter-spacing:.02em}
+#kLine,#macroBars{display:none!important}
+.nmac{gap:0!important;margin:24px 0 0!important}.nmac>div{gap:12px!important;grid-template-columns:3px 1fr!important}
+.nmac small{font:500 13.3px var(--f)!important;letter-spacing:.04em;color:#555!important;margin-bottom:8px}
+.nmac b{font:500 34px/1.25 var(--f)!important}.nmac span{font:500 12.8px var(--f)!important;letter-spacing:.02em}
+.nmh{font:700 15.6px var(--f)!important;letter-spacing:.02em;margin:34px 0 13px!important}
+.nmeal{border:1px solid #e3e3e3!important;border-radius:18px!important;padding:11px 12px!important;margin:0 0 12px!important}
+.nmr{gap:12px!important}.nmr .em{width:48px!important;height:48px!important;border-radius:10px!important;font-size:24px!important;background:#f4f4f4!important}
+.nmr b{font:500 15.2px var(--f)!important;letter-spacing:.04em}.nmr small{font:500 12.2px var(--f)!important;letter-spacing:.03em;color:#6b6b6b!important}
+.nmr .ad{width:36px!important;height:36px!important;background:#e6effd!important}.nmr .ad svg{width:20px;height:20px}
+.npref{font:500 12.8px/1.55 var(--f)!important;letter-spacing:.03em;color:#555!important;margin-top:60px!important}
+#nFab{height:55px!important;padding:0 20px 0 9px!important;font:500 14.2px var(--f)!important;letter-spacing:.04em;gap:14px!important;right:16px!important}
+.nfab i{width:33px!important;height:33px!important}.nfab i svg{width:18px;height:18px}#nFab{bottom:calc(68px + env(safe-area-inset-bottom))!important;right:17px!important}
+#fuel.slide{padding-left:0!important;padding-right:0!important;background:#fff!important}#fuel .wrap{max-width:none!important}
+.nchips button{font-size:13px!important}
+.npref .nprefb{display:inline-flex;align-items:center;margin-top:36px;height:35px;padding:0 16px;border-radius:999px;background:#0d63f3!important;color:#fff!important;text-decoration:none!important;font:500 13.6px var(--f)!important;letter-spacing:.04em}
+.nchips button svg{width:18px!important;height:18px!important}.npill{margin-top:-5px!important}.nring{margin-top:28px!important}.nmac{margin-top:30px!important}.nmh{margin-top:28px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -1671,7 +1703,7 @@ body.on-store .top{display:none!important}
   <button data-go="today" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7V20a1 1 0 0 1-1 1h-4.6v-6.2h-5.8V21H4.5a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></button>
   <button data-go="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.4 1.4 0 0 0 1.4 1.1h9.1a1.4 1.4 0 0 0 1.4-1.1L21 7H6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 7H21l-1.6 8H8z" fill="currentColor"/><circle cx="9.5" cy="20" r="1.7" fill="currentColor"/><circle cx="17.5" cy="20" r="1.7" fill="currentColor"/></svg><span>Store</span></button>
   <button class="plus" id="plusBtn" type="button" aria-label="Quick add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-  <button data-go="fuel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5 19.5 19.5M15.5 3.5c-2.3 1.2-3.5 3.6-2.6 5.6l-8.4 8.4 2 2 8.4-8.4c2 .9 4.4-.3 5.6-2.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 3.5 13.5 7M20.5 7 17 10.5M18.8 5.2l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Meal</span></button>
+  <button data-go="fuel"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 .5)"><ellipse cx="7.3" cy="6.6" rx="2.55" ry="4.3" transform="rotate(-45 7.3 6.6)" fill="currentColor"/><path d="M9.3 8.6 19.4 18.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13.2 7.4 17.2 3.4M14.9 9.1l4-4M16.6 10.8l4-4M13.2 7.4c-.6 1.9.2 3.4 1.7 3.9 1.5.5 1.7-.5 1.7-.5M15.8 11.1 4.6 19.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>Meal</span></button>
   <button data-go="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.1A9 9 0 1 0 20.9 13H11z" fill="currentColor"/><path d="M13 2.5v8.5h8.5A8.6 8.6 0 0 0 13 2.5z" fill="currentColor"/></svg><span>Progress</span></button>
 </nav>
 <main class="slides" id="slides">
@@ -1749,7 +1781,7 @@ body.on-store .top{display:none!important}
   <div class="bars" id="macroBars"></div>
   <h2 class="nmh">Meals</h2>
   <div id="nMeals"></div>
-  <p class="npref">Not what you’re looking for?<br><button type="button" id="nPref">Change your dietary preference</button></p>
+  <p class="npref">Not what you're looking for?<br>Change your Dietary Preference<br><button type="button" id="nPref" class="nprefb">Change Preference</button></p>
   <div hidden><div class="card" style="padding:12px"><div class="flog">
     <button type="button" data-flog="type">Type</button>
     <button type="button" data-flog="scan">Scan</button>
@@ -1981,7 +2013,7 @@ let db=null,col=null,sample=null,assets=null,mcp=null,items=[];
 
 /* ===== slides ===== */
 const slides=$('#slides'),order=['today','store','plan','fuel','body'];
-const mark=id=>{document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));document.body.classList.toggle('on-fuel',id==='fuel');document.body.classList.toggle('on-today',id==='today');document.body.classList.toggle('on-store',id==='store');if(id==='store'&&typeof renderStore==='function')renderStore();document.body.classList.toggle('on-body',id==='body');if(id==='body')setTimeout(()=>typeof progFirst==='function'&&progFirst(),300);if(id==='fuel')setTimeout(()=>typeof nutFirst==='function'&&nutFirst(),60)};
+const mark=id=>{document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));document.body.classList.toggle('on-fuel',id==='fuel');document.body.classList.toggle('on-today',id==='today');document.body.classList.toggle('on-store',id==='store');document.body.classList.toggle('on-meal',id==='fuel');if(id==='store'&&typeof renderStore==='function')renderStore();document.body.classList.toggle('on-body',id==='body');if(id==='body')setTimeout(()=>typeof progFirst==='function'&&progFirst(),300);if(id==='fuel')setTimeout(()=>typeof nutFirst==='function'&&nutFirst(),60)};
 const go=(id,smooth=false)=>{smooth=false;const el=document.getElementById(id);mark(id);slides.scrollTo({left:el.offsetLeft,behavior:smooth?'smooth':'auto'})};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id;document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));history.replaceState(null,'','#'+id)}},{root:slides,threshold:.6});
