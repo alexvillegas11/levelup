@@ -1490,6 +1490,15 @@ html.blk body{background:var(--navy)!important}#sbBar{background:var(--navy)!imp
 /* player sizing: measure from the real screen (iOS Home Screen apps report a viewport 1 status-bar shorter) */
 .wp{padding-top:calc(env(safe-area-inset-top) + 10px)!important}
 .wpcard{height:calc(100vh - env(safe-area-inset-top) - 155px)!important}@supports(height:100dvh){.wpcard{height:calc(100dvh - env(safe-area-inset-top) - 155px)!important}}
+
+/* paused workout (Xeela) */
+.hero.paused{box-shadow:inset 0 0 0 4px var(--lime),0 14px 34px rgba(11,22,54,.2)!important}
+.hero.paused .hxw::before{filter:none}
+.hpzb{position:absolute;inset:0;border-radius:inherit;border:4px solid var(--lime);pointer-events:none;z-index:6;background:linear-gradient(rgba(228,247,42,.3),rgba(228,247,42,0) 28%,rgba(228,247,42,0) 70%,rgba(228,247,42,.24))}
+.hpzp{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 14px;border-radius:999px;background:rgba(40,40,40,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:500 14.2px var(--f);letter-spacing:.02em;margin:0 auto 14px}
+.hpzp b{color:var(--lime);font-weight:500}
+.hero .hgo.rs{z-index:7!important;background:var(--lime)!important;color:#0e0e0e!important;width:187px!important;height:55px!important;font-size:15.5px!important;font-weight:500!important;letter-spacing:.03em;box-shadow:none!important;bottom:-26px!important}
+.hero .hgo.rs svg{width:21px!important;height:21px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -3970,13 +3979,15 @@ function renderHome(){const el=$('#hWork');if(!el)return;
   const dd=dayData(d),nd=dd.workout?st.length:st.filter(x=>done.has(x.id)).length,all=st.length&&nd>=st.length;
   const wkTxt=p&&p.start?(n<1?`Starts ${fmtD(p.start)}`:n>75?'75 days complete':`Week ${Math.ceil(n/7)} · Day ${n}`):'Your plan';
   const pre=!p||!p.start||n<1,nn=Math.max(0,Math.min(75,n||0));
+  let PZ=null;{const pr=prevRun();if(pre&&p&&p.start&&pr&&pr.ds===p.start){const R=stepsFor(p.start),dn1=new Set(pr.done||[]);PZ={ds:p.start,D:R.D,n:1,pct:Math.round(R.st.filter(x=>dn1.has(x.id)).length/R.st.length*100)}}else if(!pre&&!all&&(nd>0||startedToday())){PZ={ds:null,D,n,pct:Math.round(nd/st.length*100)}}}
+  el.classList.toggle('paused',!!PZ);
   el.innerHTML=`<div class="hxw"><span class="hneon">LEVEL UP</span><span class="hneon h2n">LEVEL UP</span><svg class="hbig" viewBox="0 0 24 24">${IC.dumb}</svg><i class="hrack"></i></div>
    <button class="hsch" type="button" id="hSch" aria-label="Full schedule"><svg viewBox="0 0 24 24" width="34" height="34"><rect x="3" y="4.5" width="18" height="16.5" rx="3.2" fill="#fff"/><rect x="6.6" y="2.5" width="2.4" height="4.4" rx="1.2" fill="#fff" stroke="#0b1636" stroke-width="1.2"/><rect x="15" y="2.5" width="2.4" height="4.4" rx="1.2" fill="#fff" stroke="#0b1636" stroke-width="1.2"/><g fill="#0b1636"><rect x="6.3" y="10.5" width="2.8" height="2.6" rx=".7"/><rect x="10.6" y="10.5" width="2.8" height="2.6" rx=".7"/><rect x="14.9" y="10.5" width="2.8" height="2.6" rx=".7"/><rect x="6.3" y="14.8" width="2.8" height="2.6" rx=".7"/><rect x="10.6" y="14.8" width="2.8" height="2.6" rx=".7"/></g></svg></button>
    <button class="hmore" type="button" id="hMore" aria-label="Workout options"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="5" r="2.1" fill="#fff"/><circle cx="12" cy="12" r="2.1" fill="#fff"/><circle cx="12" cy="19" r="2.1" fill="#fff"/></svg></button>
-   <div class="hcap"><small>Today's Workout Plan</small><h2>${pre?'Welcome to Level Up':esc(D.name)}</h2>
-   <div class="hm2"><span>${D.min} mins</span><i></i><b>David's 75 Day Challenge</b></div>
+   <div class="hcap">${PZ?`<div class="hpzp"><b>${PZ.pct}%</b>Progress</div>`:''}<small>Today's Workout Plan</small><h2>${PZ?`Day ${PZ.n}: ${esc(PZ.D.name)}`:pre?'Welcome to Level Up':esc(D.name)}</h2>
+   <div class="hm2">${PZ?`<span>Week ${Math.ceil(PZ.n/7)}</span><i></i><span>Day ${PZ.n}</span><i></i>`:`<span>${D.min} mins</span><i></i>`}<b>David's 75 Day Challenge</b></div>
    <div class="hprog">Progress<i><b style="width:${cl(nn/75*100,0,100)}%"></b></i><em>Day ${nn}/75</em></div></div>
-   <button class="hgo${all?' done':''}" type="button" id="hGo">${all?'Done for today ✓':nd?'Keep going':'Let\u2019s Start'}${all?'':'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button>`;
+   ${PZ?'<i class="hpzb"></i>':''}<button class="hgo${all?' done':''}${PZ?' rs':''}" type="button" id="hGo"${PZ?` data-rs="${PZ.ds||''}"`:''}>${all?'Done for today ✓':PZ?'Resume':'Let\u2019s Start'}${all?'':'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button>`;
   {const h=el.querySelector('.hcap h2');if(h){h.style.fontSize='';requestAnimationFrame(()=>{let f=34;while(h.scrollWidth>h.clientWidth+1&&f>24){f--;h.style.setProperty('font-size',f+'px','important')}})}}
   // calories
   const tk=T?.kcal,left=tk!=null?tk-eat:null,C=2*Math.PI*44,frac=tk?cl(eat/tk,0,1):0;
@@ -3991,7 +4002,7 @@ function renderHome(){const el=$('#hWork');if(!el)return;
   $('#hPhoto').innerHTML=`<div class="phc"><div class="pt" ${lp?`style="background-image:url('/_blob/${encodeURIComponent(lp.assetId)}')"`:''}>${lp?'':SV(IC.cam,24)}</div><div><b>${lp?(ago===0?'Taken today':ago===1?'Last photo yesterday':`Last photo ${ago} days ago`):'No photos yet'}</b><small>${ph.length} photo${ph.length===1?'':'s'} · weekly works best</small></div><button class="btn sm" type="button" id="hPh">${lp&&ago<7?'Add':'Take photo'}</button></div>`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('#hGo,#hW8,#hpWater,#hPh,#plusBtn');if(!t)return;
-  if(t.id==='hGo'){openWO()}
+  if(t.id==='hGo'){if(t.dataset.rs!==undefined){openWP(null,t.dataset.rs||null);return}openWO()}
   else if(t.id==='hW8'||t.id==='hpWater')addWaterOz(8);
   else if(t.id==='hPh')openLogProg();
   else if(t.id==='plusBtn')openQuick()});
@@ -4527,6 +4538,11 @@ function stepMeta(s){const x=s.x;if(!x){const r=String(s.rx||'');let big='Go',un
 function muscleOf(s){if(s.x&&s.x.lab)return s.x.lab;if(!s.x)return s.id==='rope'?'Conditioning':s.id==='mob'?'Mobility':'Cardio';const m=EX[s.id]?.m;return m&&m[0]?NICE(m[0]):'Strength'}
 function icOf(s){return s.id==='rope'?ICS.rope:(s.id==='mile'||s.id==='run'||s.id==='walk')?ICS.run:(EX[s.id]?.g==='core'||EX[s.id]?.k==='time')?ICS.core:ICS.lift}
 let WODS=null;
+/* paused workout: started (player opened) but not finished. Practice runs before day 1 are kept on this device only. */
+const prevRun=()=>{try{return JSON.parse(localStorage.getItem('lu_prev')||'null')}catch(_){return null}};
+const setPrevRun=o=>{try{o?localStorage.setItem('lu_prev',JSON.stringify(o)):localStorage.removeItem('lu_prev')}catch(_){}};
+const markStarted=()=>{try{localStorage.setItem('lu_wpst',today())}catch(_){}};
+const startedToday=()=>{try{return localStorage.getItem('lu_wpst')===today()}catch(_){return false}};
 (()=>{const f=()=>{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const b=sa&&screen.height?screen.height:innerHeight;document.documentElement.style.setProperty('--wpbase',b+'px')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))})();
 /* black status-bar area while the workout screens are open */
 (()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));const old=document.querySelector('meta[name=theme-color]');if(old){const o=old.dataset.o||old.content,want=on?'#061a3f':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=''};
@@ -4594,7 +4610,7 @@ $('#wo').addEventListener('click',e=>{const t=e.target.closest('#woX,#woM,#woGo,
 document.addEventListener('click',e=>{if(e.target.closest('#wfFS'))openWO()});
 const WP={i:0,k:0,r:0,w:null,rest:0,rtot:0,iv:null,tl:0,tiv:null,W:null,sid:null};
 function wpClone(){return JSON.parse(JSON.stringify((({id,...b})=>b)(wfDoc())))}
-function openWP(at,pds){WPDS=pds||null;const{st}=wfSteps();WP.W=WPDS?{done:[],sets:{}}:wpClone();const done=new Set(WP.W.done||[]);WP.i=at!=null?at:st.findIndex(x=>!done.has(x.id));if(WP.i<0)WP.i=0;WP.rest=0;wpSetK();$('#wo').hidden=true;$('#wp').hidden=false;wpRender();
+function openWP(at,pds){WPDS=pds||null;const{st}=wfSteps();if(WPDS){const pr=prevRun();WP.W={done:pr&&pr.ds===WPDS?pr.done||[]:[],sets:{}};setPrevRun({ds:WPDS,done:WP.W.done,ts:Date.now()})}else{WP.W=wpClone();markStarted()}const done=new Set(WP.W.done||[]);WP.i=at!=null?at:st.findIndex(x=>!done.has(x.id));if(WP.i<0)WP.i=0;WP.rest=0;wpSetK();$('#wo').hidden=true;$('#wp').hidden=false;wpRender();
   try{if(!localStorage.getItem('lu_wpcoach')){localStorage.setItem('lu_wpcoach','1');setTimeout(()=>coach(0),500)}}catch(_){}}
 function wpSetK(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=stepMeta(s),sets=(WP.W.sets||{})[s.id]||[];WP.k=0;while(WP.k<M.sets-1&&sets[WP.k]&&sets[WP.k].r!=null)WP.k++;const v=sets[WP.k]||{},prev=sets[WP.k-1]||{};WP.r=v.r??M.target??0;WP.w=v.w??prev.w??M.w??null;wpStopT()}
 function wpStopT(){clearInterval(WP.tiv);WP.tiv=null;WP.tl=0}
@@ -4618,7 +4634,7 @@ async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo
   try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}host.innerHTML='';host.append(DEMO.el);
     if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}
     if(!host.isConnected)return;DEMO.api.set(holoShape());if(!DEMO.api.play(EX[id]?.an||id))host.insertAdjacentHTML('beforeend','<p class="wpnod">No demo for this one yet</p>')}catch(_){host.innerHTML='<p class="wpnod">Demo unavailable</p>'}}
-async function wpStepDone(s){const W=WP.W;if(WPDS){W.done=[...new Set([...(W.done||[]),s.id])];return}W.done=[...new Set([...(W.done||[]),s.id])];await wfSave({done:W.done,sets:W.sets||{},...(W.quick?{quick:true}:{})});
+async function wpStepDone(s){const W=WP.W;if(WPDS){W.done=[...new Set([...(W.done||[]),s.id])];const n=stepsFor(WPDS).st.length;setPrevRun(W.done.length>=n?null:{ds:WPDS,done:W.done,ts:Date.now()});return}W.done=[...new Set([...(W.done||[]),s.id])];await wfSave({done:W.done,sets:W.sets||{},...(W.quick?{quick:true}:{})});
   if(s.id==='rope')await setC75(today(),{rope:true});if(s.id==='mile'&&!(dayData(today()).runMi>=1))await setC75(today(),{runMi:1});
   const{st}=wfSteps();if(s.x||W.done.length>=st.length)await wfFinishLift(W)}
 async function wpNext(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=stepMeta(s);wpStopT();
@@ -4630,7 +4646,7 @@ async function wpNext(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=step
 function wpPrev(){clearInterval(WP.iv);if(WP.rest){WP.rest=0;if(WP.k>0)WP.k--;wpRender();return}wpStopT();if(WP.k>0){WP.k--;const{st}=wfSteps(),v=((WP.W.sets||{})[st[WP.i].id]||[])[WP.k]||{};if(v.r!=null)WP.r=v.r;wpRender();return}if(WP.i>0){WP.i--;wpSetK();wpRender()}}
 function wpDone(){wpVidHide();clearInterval(WP.iv);wpStopT();const{st,D}=wfSteps(),el=$('#wp'),sets=Object.values(WP.W.sets||{}).reduce((a,v)=>a+v.filter(x=>x&&x.r!=null).length,0);
   el.innerHTML=`<div class="wpdone"><div class="big">🔥</div><h2>Workout complete!</h2><p>${esc(D.name)} · ${st.length} exercises · ${sets} sets logged.<br>Next session’s weights are updated.</p><button class="obnext" type="button" id="wpFin" style="max-width:340px">Done</button></div>`}
-function wpClose(){wpVidHide();WPDS=null;clearInterval(WP.iv);wpStopT();WP.rest=0;if(DEMO.api)DEMO.api.stop();if(DEMO.el)DEMO.el.remove();$('#wp').hidden=true}
+function wpClose(){wpVidHide();WPDS=null;setTimeout(()=>{try{renderHome()}catch(_){}},0);clearInterval(WP.iv);wpStopT();WP.rest=0;if(DEMO.api)DEMO.api.stop();if(DEMO.el)DEMO.el.remove();$('#wp').hidden=true}
 function wpSync(){if($('#wp').hidden||WP.rest)return;const{st}=wfSteps(),s=st[WP.i];if(s&&s.id!==WP.sid){wpSetK();wpRender()}}
 function wpAdjust(){const{st}=wfSteps(),s=st[WP.i],M=stepMeta(s);const m=document.createElement('div');m.className='wpadj';
   const draw=()=>{m.innerHTML=`<div><h4>Set ${WP.k+1} of ${M.sets}</h4><div class="ln"><span>${M.unit}</span><div><button type="button" data-a="r-">−</button><b>${WP.r}</b><button type="button" data-a="r+">+</button></div></div>${M.w!=null?`<div class="ln"><span>Weight (lb)</span><div><button type="button" data-a="w-">−</button><b>${WP.w??0}</b><button type="button" data-a="w+">+</button></div></div>`:''}<button class="obnext" type="button" data-a="ok" style="margin-top:12px">Done</button></div>`};draw();
