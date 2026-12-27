@@ -1266,6 +1266,29 @@ body.on-today .kick:not([hidden]){display:block}
 .prow .pic{width:46px;height:46px;border-radius:14px;background:#f4f4f4;display:grid;place-items:center;flex:none}.prow .pic svg{width:22px;height:22px}
 .pver{text-align:center;color:#6b7280;font:500 14px var(--f);margin:10px 0 0}
 .cadj{display:flex;align-items:center;justify-content:center;gap:24px;margin:8px 0 6px}.cadj button{width:54px;height:54px;border-radius:50%;border:0;background:#eef2fd;color:#2b64f1;font:600 28px var(--f);cursor:pointer}.cadj b{display:block;font:800 40px var(--f);text-align:center}.cadj small{display:block;text-align:center;color:var(--mut)}
+
+/* home: redeem banner, chips, challenge tasks (Xeela sizes) */
+.htop{margin-bottom:24px!important}.htop.cd,.htop:not(.cd) .hero{margin-bottom:47px!important}
+.rdm{position:relative;overflow:hidden;height:98px;border-radius:20px;margin:0 0 13px;padding:0 20px;display:flex;align-items:center;cursor:pointer;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpath d='M14 0l14 8v16L14 32 0 24V8zM42 24l14 8v16L42 56 28 48V32z' fill='none' stroke='%233a66d6' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E") right center/56px 48px,linear-gradient(100deg,#071433 0%,#0b1d4f 45%,#1a3f9c 100%)}
+.rdm::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#071433 30%,rgba(7,20,51,0) 70%);pointer-events:none}
+.rdm>div{position:relative;z-index:1}.rdm b{display:flex;align-items:center;gap:4px;color:#fff;font:700 17.5px var(--f);margin-bottom:8px}.rdm span{color:#fff;font:500 14.5px var(--f)}
+.rdm .rdc{position:absolute;right:16px;top:-26px;width:76px;height:76px;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.rdm .rdg{position:absolute;right:16px;bottom:-24px;width:78px;height:78px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:radial-gradient(circle at 50% 30%,#2a54c8,#0e2a78);z-index:1;display:grid;place-items:center;padding-bottom:16px}
+.hchips{display:flex;gap:12px;overflow-x:auto;margin:0 calc(-1*max(4vw,14px)) 13px;padding:0 max(4vw,14px);scrollbar-width:none}.hchips::-webkit-scrollbar{display:none}
+.hchips button{flex:none;display:flex;align-items:center;gap:12px;height:49px;padding:0 12px 0 8px;border-radius:16px;border:0;background:#f4f4f4;font:500 15px var(--f);color:#0e1525;cursor:pointer;white-space:nowrap}
+.hchips .ic{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none}.hchips .ic svg{width:22px;height:22px}
+.ctk{border-radius:22px!important;background:#e8eefb!important;padding:16px 16px 16px!important;margin:0 0 20px!important}
+.ctk .h{margin:4px 0 14px 0!important}.ctk .h b{font:800 19.5px var(--f)!important}.ctk .h button{font:500 17px var(--f)!important;color:#2b64f1!important}
+.ctk .ctr{min-height:64px!important;border-radius:16px!important;padding:0 16px!important;margin:0 0 8px!important;background:#fff!important;border:0!important;box-shadow:none!important}
+.ctk .ctr:last-child{margin-bottom:0!important}
+.ctk .ctr span{font:500 17px var(--f)!important;color:#0e1525!important}.ctk .ctr small{display:none!important}
+.ctk .ctr i{width:32px!important;height:32px!important;border:1.5px solid #7d828c!important;border-style:solid!important;background:#fff!important}
+.ctk .ctr.on i{background:#2b64f1!important;border-color:#2b64f1!important;color:#fff}
+
+.rdm b{font-size:15.5px!important;margin-bottom:6px!important}.rdm span{font-size:13.5px!important}.rdm>div{max-width:66%}
+.ctk .h b{font-size:17px!important}.ctk .h button{font-size:14.5px!important}.ctk .h button svg{width:19px;height:19px}
+.ctk .ctr span{font-size:15.8px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -1289,6 +1312,8 @@ body.on-today .kick:not([hidden]){display:block}
   <div class="hello"><p id="hDate"></p><h2 id="hHi">Today</h2></div>
   <div class="htop" id="hTop"><div id="hCd"></div>
   <div class="hero" id="hWork"></div></div>
+  <div class="rdm" id="hRdm" role="button" tabindex="0"><div><b>Redeem for Rewards<svg viewBox="0 0 24 24" width="22" height="22"><path d="m9 5 7 7-7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Trade Sweat Equity for rewards</span></div><i class="rdc" id="hRdc"></i><i class="rdg"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 10h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="#e2f45a" stroke-width="2.2" stroke-linejoin="round"/><path d="M3 7h18v3H3zM12 7v14" fill="none" stroke="#e2f45a" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zm0 0c1.5-3 5-3.5 5-1.5S14 7 12 7z" fill="none" stroke="#e2f45a" stroke-width="2" stroke-linejoin="round"/></svg></i></div>
+  <div class="hchips"><button type="button" id="hInv"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M21.5 2.5 2.8 10.2c-.8.3-.7 1.4.1 1.7l6.4 2.1 2.1 6.4c.3.8 1.4.9 1.7.1z" fill="#2b64f1"/><path d="m9.3 14 6-6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Invite a Friend to the Challenge<svg viewBox="0 0 24 24" width="20" height="20"><path d="m9 5 7 7-7 7" fill="none" stroke="#3a3f4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="hEarn"><span class="ic" id="hEarnC"></span>How to Earn Sweat Equity<svg viewBox="0 0 24 24" width="20" height="20"><path d="m9 5 7 7-7 7" fill="none" stroke="#3a3f4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="ctk" id="hCt"></div>
   <div class="sh">Daily goals<button type="button" data-goto="fuel">Food log</button></div>
   <div class="card" id="hCal"></div>
@@ -4029,7 +4054,7 @@ function extraDone(k,ds){const c=items.find(i=>i.id==='c75_'+ds)||{};if(k==='gal
   if(k==='photo')return of('photo').some(p=>p.date===ds);return !!(c.extras||{})[k]}
 function renderCT(){const el=$('#hCt');if(!el)return;const d=today(),dd=dayData(d),cfg=chCfg(),hk=hkDay(d)||{},D=DAYS[dayIdx()];
   const row=(id,label,on,sub,auto)=>`<button class="ctr${on?' on':''}${auto?' auto':''}" type="button" data-ct="${id}"><span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span><i>${on?CHK:''}</i></button>`;
-  el.innerHTML=`<div class="h"><b>Challenge tasks</b><button type="button" id="ctMore"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>More</button></div>`+
+  el.innerHTML=`<div class="h"><b>Challenge Tasks</b><button type="button" id="ctMore"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>More</button></div>`+
    row('workout',D.type==='Walk'?'Recovery walk + mobility':'Complete daily workout',dd.workout,D.type==='Walk'?'':D.name,1)+row('steps','Walk 10,000 steps',dd.steps>=1e4,`${fmt(dd.steps||0)} / 10,000`,1)+row('run','Run 1 mile',dd.runMi>=1,`${(dd.runMi||0).toFixed(2)} mi`,1)+row('rope','Jump rope',dd.rope,'',0)+
    cfg.extras.map(k=>{const c=CHX.find(x=>x[0]===k);return c?row('x_'+k,c[1],extraDone(k,d),c[2]?'Tracks itself':'',!!c[2]):''}).join('')}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ct],#ctMore');if(!b)return;
@@ -4202,6 +4227,11 @@ async function prfClick(e){const b=e.target.closest('[data-pk]');if(!b)return;co
   if(k==='about'){openSheetHTML('About Level Up',`<p style="margin-top:0"><b>Level Up</b> is your personal training, nutrition and progress app for David's 75 Day Challenge.</p><p class="muted">Version ${PRV}. Built with Claude. Your data stays in your own account.</p>`);return}
   if(k==='share'){const t='I’m doing a 75 Day Challenge with my Level Up app. Join me!',u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);toast('Link copied.')}}catch(_){}return}}
 /* ===== kickoff checklist ===== */
+(()=>{const c=$('#hRdc');if(c)c.innerHTML=SECOIN;const e=$('#hEarnC');if(e)e.innerHTML=SECOIN;
+  $('#hRdm').onclick=()=>{SEV='rewards';go('store')};
+  $('#hEarn').onclick=()=>{SEV='earn';go('store')};
+  $('#hInv').onclick=async()=>{const t='I’m doing David’s 75 Day Challenge starting January 1. Want to do it with me?',u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);toast('Invite copied. Paste it in a text.')}}catch(_){}}})();
+
 (()=>{const tb=document.querySelector('.tabbar');if(!tb)return;const f=()=>document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');f();new ResizeObserver(f).observe(tb)})();
 let KICKOPEN=false;
 function kickItems(){const P=items.find(i=>i.id==='profile')||{};return[
