@@ -1437,6 +1437,9 @@ body.on-today .kick:not([hidden]){display:block}
 .wotl2 .rest i{font-size:12px!important}.wotl2 .rest b{font-size:15.5px!important;margin-bottom:6px!important}.wotl2 .rest span{font-size:13.4px!important}
 .wotl2 .rest{padding-bottom:16px!important;margin-bottom:19px!important}
 .wohd2{padding-bottom:38px!important}.wohr2{margin-bottom:33px!important}.wobd2 h3{margin-bottom:28px!important}.wotl2 .exl{margin-bottom:16px!important}.wotl2 .tx{transform:translateY(4px)}
+.wotl2 .th.im{background:#f1f1f1}.wotl2 .th.im img{mix-blend-mode:multiply}.wotl2 .th.im img{width:100%;height:100%;object-fit:cover;object-position:58% 48%;transform:scale(1.15);transform-origin:60% 46%}
+#exStage.im{background:#fff;display:grid;place-items:center}#exStage.im img{width:100%;height:100%;object-fit:contain}
+.wpdemo.im{display:flex;justify-content:center;align-items:flex-start;padding:84px 16px 0}.wpdemo.im img{width:100%;max-height:50%;object-fit:contain;background:#fff;border-radius:24px}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -3655,6 +3658,7 @@ const CUES={goblet:['Hold one dumbbell vertically against your chest, elbows dow
   run:['Run tall, slight forward lean from the ankles.','Quick, light steps landing under your hips, about 170–180 a minute.','Relax shoulders; elbows near 90° swinging front to back.'],
   walk:['Brisk pace, heel to toe.','Swing your arms to keep the pace up.','Break it into a few walks if you need to.'],
   rope:['Small hops, 1–2 cm off the ground, on the balls of your feet.','Turn the rope with your wrists, elbows tucked by your sides.','Keep knees soft; land quietly.'],
+  mclimb:['Start in a high plank, hands under your shoulders.','Drive one knee toward your chest, then switch legs quickly.','Keep hips level and abs braced; each knee drive counts as 1 rep.'],
   squat:['Bar on your upper back, feet shoulder-width, toes slightly out.','Sit down and back until thighs reach parallel or below.','Knees track over toes; drive up through mid-foot, chest up.'],
   trapdl:['Stand in the middle of the trap bar, grip the handles.','Hips back, chest up, flat back, then push the floor away.','Lock out by squeezing glutes; lower under control.'],
   rdl:['Soft knees, bar close to your legs.','Push hips straight back until you feel your hamstrings stretch.','Keep a flat back; squeeze glutes to stand.'],
@@ -4473,6 +4477,7 @@ function stepMeta(s){const x=s.x;if(!x){const r=String(s.rx||'');let big='Go',un
 function muscleOf(s){if(s.x&&s.x.lab)return s.x.lab;if(!s.x)return s.id==='rope'?'Conditioning':s.id==='mob'?'Mobility':'Cardio';const m=EX[s.id]?.m;return m&&m[0]?NICE(m[0]):'Strength'}
 function icOf(s){return s.id==='rope'?ICS.rope:(s.id==='mile'||s.id==='run'||s.id==='walk')?ICS.run:(EX[s.id]?.g==='core'||EX[s.id]?.k==='time')?ICS.core:ICS.lift}
 let WODS=null;
+const EXIMG={mclimb:'ex_mclimb.jpg'};const exImg=x=>EXIMG[x.id]||EXIMG[x.demo]||'';
 function openWO(ds){const p0=prog();if(!ds&&p0&&p0.start&&p0.start>today())ds=p0.start;ds=ds&&ds!==today()?ds:null;WODS=ds;const{st,D}=ds?stepsFor(ds):wfSteps(),W=ds?{}:wfDoc(),done=new Set(ds?(dayData(ds).workout?st.map(x=>x.id):[]):(W.done||[])),p=prog(),dn=dayNum(ds||today()),el=$('#wo');
   const sets=st.reduce((a,x)=>a+stepMeta(x).sets,0),tip=(()=>{try{return!localStorage.getItem('lu_wotip')}catch(_){return false}})(),inR=p&&p.start&&dn>=1&&dn<=75,pre=ds&&ds>today();
   const P=items.find(i=>i.id==='profile')||{},av=P.avatar?`<img src="${P.avatar}" alt="">`:`<span>${esc((P.name||'D')[0].toUpperCase())}</span>`;
@@ -4482,7 +4487,7 @@ function openWO(ds){const p0=prog();if(!ds&&p0&&p0.start&&p0.start>today())ds=p0
    <div class="wobd2"><div class="wotr"><span class="wota">${av}</span><b>David</b><em>Level Up Trainer</em></div>
    <div class="wost2"><div><svg viewBox="0 0 24 24"><path d="M14 1.5 4.5 13.5h6.5L9.5 22.5l10-12.5h-6.6z" fill="currentColor"/></svg><b>${st.length}</b><span>Exercises</span></div><div><svg viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="1" y="8" width="4.2" height="8" rx="1.3" fill="currentColor"/><rect x="18.8" y="8" width="4.2" height="8" rx="1.3" fill="currentColor"/><rect x="4" y="5.5" width="3.6" height="13" rx="1.3" fill="currentColor"/><rect x="16.4" y="5.5" width="3.6" height="13" rx="1.3" fill="currentColor"/><rect x="7" y="10.5" width="10" height="3" fill="currentColor"/></g></svg><b>${sets}</b><span>Sets</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 13.5V9.5A4 4 0 1 0 16 13.5z" fill="currentColor"/><path d="M9.5 2.5h5M12 2.5v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b>${D.min}</b><span>Mins</span></div></div>
    <div class="wohr2"></div><h3>Workout Circuit</h3>
-   <div class="wotl2">${st.map((x,q)=>{const M=stepMeta(x),r=restFor(x)||(x.id==='run'||x.id==='mob'?0:0);return`<div class="ex${done.has(x.id)?' d':''}"><div class="exl">Exercise ${q+1}</div><div class="row" data-wo="${q}"><div class="th"><svg viewBox="0 0 24 24">${icOf(x)}</svg><em>3D demo</em></div><div class="tx"><small>${esc(muscleOf(x))}</small><b>${esc(x.t)}</b><span>${meta(x,M)}</span></div></div>${r?`<div class="rest"><i>${mmss2(r)}</i><div><b>Rest</b><span>${mmss2(r)} ${r>=60?'minutes':'seconds'}</span></div></div>`:'<div class="rest none"></div>'}</div>`}).join('')}</div></div></div>
+   <div class="wotl2">${st.map((x,q)=>{const M=stepMeta(x),r=restFor(x)||(x.id==='run'||x.id==='mob'?0:0);return`<div class="ex${done.has(x.id)?' d':''}"><div class="exl">Exercise ${q+1}</div><div class="row" data-wo="${q}"><div class="th${exImg(x)?' im':''}">${exImg(x)?`<img src="${exImg(x)}" alt="">`:`<svg viewBox="0 0 24 24">${icOf(x)}</svg><em>3D demo</em>`}</div><div class="tx"><small>${esc(muscleOf(x))}</small><b>${esc(x.t)}</b><span>${meta(x,M)}</span></div></div>${r?`<div class="rest"><i>${mmss2(r)}</i><div><b>Rest</b><span>${mmss2(r)} ${r>=60?'minutes':'seconds'}</span></div></div>`:'<div class="rest none"></div>'}</div>`}).join('')}</div></div></div>
    <div class="wobot">${pre?`<button class="obnext prev" type="button" disabled>Starts ${esc(fmtD(ds))}</button>`:ds?`<button class="obnext prev" type="button" disabled>Past workout · ${esc(fmtD(ds))}</button>`:`${tip?'<div class="wotip">Tap here to start your workout!</div>':''}<button class="obnext" type="button" id="woGo">${done.size>=st.length?'Go through it again':done.size?'Continue workout':'Start workout'}</button>`}</div>`;
   el.hidden=false;const sc=$('#woSc');sc.scrollTop=0;sc.onscroll=()=>el.classList.toggle('scr',sc.scrollTop>150)}
 $('#wo').addEventListener('click',e=>{const t=e.target.closest('#woX,#woM,#woGo,[data-wo]');if(!t)return;
@@ -4510,7 +4515,7 @@ function wpRender(){const{st}=wfSteps(),s=st[WP.i],el=$('#wp');if(!s){wpDone();r
 function wpRestHTML(st){const s=st[WP.i],M=stepMeta(s),C=2*Math.PI*96,nextTxt=WP.rnext;
   return`<div class="wprest"><div class="rg"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="wpRg" cx="110" cy="110" r="96" fill="none" stroke="#e2f45a" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-WP.rest/(WP.rtot||1))).toFixed(1)}"/></svg><b id="wpRt">${mmss2(WP.rest)}</b></div><h3>Rest</h3><p>Next: ${esc(nextTxt||'')}</p><div class="rb"><button class="a" type="button" id="wpR15">+15 s</button><button class="b" type="button" id="wpRs">Skip rest</button></div></div>`}
 function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{WP.rest--;const C=2*Math.PI*96,t=$('#wpRt'),g=$('#wpRg');if(t)t.textContent=mmss2(Math.max(0,WP.rest));if(g)g.setAttribute('stroke-dashoffset',(C*(1-WP.rest/(WP.rtot||1))).toFixed(1));if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();wpRender()}},1000);wpRender()}
-async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo||s.id;
+async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo||s.id;host.classList.toggle('im',!!exImg(s));if(exImg(s)){host.innerHTML=`<img src="${exImg(s)}" alt="">`;return}
   try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}host.innerHTML='';host.append(DEMO.el);
     if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}
     if(!host.isConnected)return;DEMO.api.set(holoShape());if(!DEMO.api.play(EX[id]?.an||id))host.insertAdjacentHTML('beforeend','<p class="wpnod">No demo for this one yet</p>')}catch(_){host.innerHTML='<p class="wpnod">Demo unavailable</p>'}}
@@ -4624,7 +4629,7 @@ function openExInfo(x,startIdx){const id=x.demo||x.id,e=EX[x.id]||{},ms=e.m||(x.
    <h5>Exercise details</h5><p class="d">${esc(desc)} ${esc(x.rx?'Today: '+x.rx+'.':'')}</p>${cues.map((c,k)=>`<div class="cue">${k+1}. ${esc(c)}</div>`).join('')}
    <h5>Muscles worked</h5><div class="body"><div>${bodySVG(z,false)}<small>Front</small></div><div>${bodySVG(z,true)}<small>Back</small></div></div><div class="ml">${ms.map(m=>`<span>${esc(NICE(m))}</span>`).join('')}</div>
    ${startIdx!=null?`<button class="btn" type="button" id="exStart" style="width:100%;margin-top:22px">Start from here</button>`:''}</div>`);
-  const st=$('#exStage');(async()=>{try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}st.innerHTML='';st.append(DEMO.el);if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}if(!st.isConnected)return;DEMO.api.set(holoShape());DEMO.api.play(EX[id]?.an||id)}catch(_){}})();
+  const st=$('#exStage');if(exImg(x)){st.classList.add('im');st.innerHTML=`<img src="${exImg(x)}" alt="${esc(x.t)}">`}else(async()=>{try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}st.innerHTML='';st.append(DEMO.el);if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}if(!st.isConnected)return;DEMO.api.set(holoShape());DEMO.api.play(EX[id]?.an||id)}catch(_){}})();
   const b=$('#exStart');if(b)b.onclick=()=>{closeSheet();openWP(startIdx)}}
 
 /* ===== no alternatives ===== */
