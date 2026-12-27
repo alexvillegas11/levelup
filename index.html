@@ -1483,6 +1483,10 @@ html:root{background:#fff!important}html.wpon:root{background:#0e0e0e!important}
 .wpcard{height:calc(100vh - env(safe-area-inset-top) - var(--blz) - 214px)!important}@supports(height:100dvh){.wpcard{height:calc(100dvh - env(safe-area-inset-top) - var(--blz) - 214px)!important}}
 .pghd{padding-top:calc(10px + env(safe-area-inset-top) + var(--blz))!important}
 .kksb{height:calc(env(safe-area-inset-top) + 58px + var(--blz))!important}.kksi{top:calc(env(safe-area-inset-top) + 55px + var(--blz))!important}
+/* workout page header: navy to match the status bar strip */
+.wo{background:var(--navy)!important}.wosc{background:linear-gradient(var(--navy) 0 300px,#fff 300px)!important}.wohd2{background:var(--navy)!important}
+.wob2{border-color:rgba(255,255,255,.18)!important}.wo.scr .wob2{background:var(--navy)!important;border-color:var(--navy)!important}
+html.blk body{background:var(--navy)!important}#sbBar{background:var(--navy)!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4521,7 +4525,7 @@ function muscleOf(s){if(s.x&&s.x.lab)return s.x.lab;if(!s.x)return s.id==='rope'
 function icOf(s){return s.id==='rope'?ICS.rope:(s.id==='mile'||s.id==='run'||s.id==='walk')?ICS.run:(EX[s.id]?.g==='core'||EX[s.id]?.k==='time')?ICS.core:ICS.lift}
 let WODS=null;
 /* black status-bar area while the workout screens are open */
-(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));const old=document.querySelector('meta[name=theme-color]');if(old){const o=old.dataset.o||old.content,want=on?'#0a0a0a':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=on?'#0a0a0a':''};
+(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));const old=document.querySelector('meta[name=theme-color]');if(old){const o=old.dataset.o||old.content,want=on?'#061a3f':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}document.body.style.backgroundColor=''};
   const mo=new MutationObserver(sync);['#wo','#wp'].forEach(q=>{const e=$(q);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});sync()})();
 /* the demo video lives in its own layer behind the player, so re-rendering the player never restarts it */
 function wpVidLayer(){let L=$('#wpVL');if(!L){L=document.createElement('div');L.id='wpVL';L.hidden=true;L.innerHTML='<div class="vb"><video muted loop playsinline webkit-playsinline preload="auto"></video></div>';document.body.appendChild(L);addEventListener('resize',wpVidPos)}return L}
