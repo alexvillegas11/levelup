@@ -1310,6 +1310,9 @@ body.on-today .kick:not([hidden]){display:block}
 .rseg .gem{position:absolute;right:28px;bottom:10px;font-size:30px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
 .rseg button{display:flex!important;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:17px 16px!important}.rseg b{font-size:14.8px!important;white-space:nowrap;max-width:none!important}.rse h3{font-size:16px!important}
 .rseg b{font-size:14.2px!important;letter-spacing:-.01em}.rseg .ch{right:10px!important}
+
+.cpo[aria-pressed=true] i{background:#2b64f1!important;border-color:#2b64f1!important;color:#fff!important}
+.ctk .ctemp span{color:#5b6270!important}.ctk .ctemp b{width:32px;height:32px;border-radius:50%;background:#2b64f1;color:#fff;display:grid;place-items:center;font:500 22px/1 var(--f)}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4070,15 +4073,15 @@ $('#lp').addEventListener('click',e=>{const t=e.target.closest('#lpX,#lpC,#lpS,#
 
 /* ===== daily challenge tasks ===== */
 const CHX=[['soda','No Soda'],['gallon','Drink a gallon of water','auto'],['nutr','Hit daily nutrition','auto'],['alcohol','No alcohol'],['cheat','No cheat meals'],['read','Read 10 pages'],['med','Meditate'],['stretch','Stretch 10 min'],['cardio','Complete 30 mins of cardio'],['cycle','Cycling'],['photo','Take a progress photo','auto'],['habit','Work towards quitting a bad habit'],['steps10k','Walk 10,000 Steps','auto'],['dwork','Complete daily workout','auto']];
-const chCfg=()=>{const c=items.find(i=>i.id==='challenges');return{extras:c?c.extras||[]:['cardio','soda','gallon'],strict:!!(c&&c.strict)}};
+const chCfg=()=>{const c=items.find(i=>i.id==='challenges');return{extras:c&&c.reset1?c.extras||[]:[],strict:!!(c&&c.strict)}};
 function extraDone(k,ds){const c=items.find(i=>i.id==='c75_'+ds)||{};if(k==='steps10k')return dayData(ds).steps>=1e4;if(k==='dwork')return !!dayData(ds).workout;if(k==='gallon'){const w=(items.find(i=>i.id==='water_'+ds)||{}).oz||0,hk=(hkDay(ds)||{}).water||0;return Math.max(w,hk)>=128}
   if(k==='nutr'){const T=targets(),F=foodOn(ds),e=sum(F,'kcal');return !!T&&F.length>0&&e<=T.kcal*1.05&&e>=T.kcal*.8&&sum(F,'p')>=T.p*.9}
   if(k==='photo')return of('photo').some(p=>p.date===ds);return !!(c.extras||{})[k]}
 function renderCT(){const el=$('#hCt');if(!el)return;const d=today(),dd=dayData(d),cfg=chCfg(),hk=hkDay(d)||{},D=DAYS[dayIdx()];
   const row=(id,label,on,sub,auto)=>`<button class="ctr${on?' on':''}${auto?' auto':''}" type="button" data-ct="${id}"><span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span><i>${on?CHK:''}</i></button>`;
   el.innerHTML=`<div class="h"><b>Challenge Tasks</b><button type="button" id="ctMore"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>More</button></div>`+
-   ['cardio','soda','gallon','habit','nutr','med','cycle','steps10k','dwork'].filter(k=>cfg.extras.includes(k)).map(k=>{const c=CHX.find(x=>x[0]===k);return row(k==='dwork'?'workout':k==='steps10k'?'steps':'x_'+k,c[1],extraDone(k,d),'',!!c[2])}).slice(0,3).join('')}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-ct],#ctMore');if(!b)return;
+   (['cardio','soda','gallon','habit','nutr','med','cycle','steps10k','dwork'].filter(k=>cfg.extras.includes(k)).map(k=>{const c=CHX.find(x=>x[0]===k);return row(k==='dwork'?'workout':k==='steps10k'?'steps':'x_'+k,c[1],extraDone(k,d),'',!!c[2])}).slice(0,3).join('')||'<button class="ctr ctemp" type="button" id="ctPick"><span>Pick your daily challenges</span><b>+</b></button>')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ct],#ctMore,#ctPick');if(!b)return;if(b.id==='ctPick'){openCP();return}
   if(b.id==='ctMore'){openCP();return}const k=b.dataset.ct,d=today();
   if(k==='workout'){openWO();return}if(k==='steps'||k==='run'){go('body');setTimeout(()=>{const t=$('[data-view="c75"]');if(t)t.scrollIntoView({block:'start'})},200);return}
   if(k==='rope'){await setC75(d,{rope:!dayData(d).rope});return}
@@ -4092,7 +4095,7 @@ function openCP(){let el=$('#cpk');if(!el){el=document.createElement('div');el.c
   draw();el.hidden=false;
   el.onclick=async e=>{if(e.target.closest('[data-cplock]')){toast('Part of 75 Hard, so it’s always on.');return}const b=e.target.closest('[data-cp],#cpX,#cpS,#cpStrict');if(!b)return;
    if(b.id==='cpX'){el.hidden=true;return}if(b.id==='cpStrict'){strict=b.checked;draw();return}
-   if(b.id==='cpS'){if(!col)return;try{await col.doc('challenges').set({kind:'cfg',extras:[...sel],strict,ts:Date.now()});el.hidden=true;toast('Daily challenges saved.')}catch(_){toast('Could not save.')}return}
+   if(b.id==='cpS'){if(!col)return;try{await col.doc('challenges').set({kind:'cfg',extras:[...sel],strict,reset1:true,ts:Date.now()});el.hidden=true;toast('Daily challenges saved.')}catch(_){toast('Could not save.')}return}
    const k=b.dataset.cp;if(sel.has(k))sel.delete(k);else sel.add(k);draw()}}
 
 /* ===== countdown to Day 1 ===== */
