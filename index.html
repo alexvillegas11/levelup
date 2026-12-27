@@ -1289,6 +1289,17 @@ body.on-today .kick:not([hidden]){display:block}
 .rdm b{font-size:15.5px!important;margin-bottom:6px!important}.rdm span{font-size:13.5px!important}.rdm>div{max-width:66%}
 .ctk .h b{font-size:17px!important}.ctk .h button{font-size:14.5px!important}.ctk .h button svg{width:19px;height:19px}
 .ctk .ctr span{font-size:15.8px!important}
+
+/* daily challenges page (Xeela sizes) */
+.cpk .t{padding:calc(6px + env(safe-area-inset-top)) 16px 0 20px!important}
+.cpk .t .sv{height:36px;padding:0 18px!important;font:500 15px var(--f)!important;background:#2b64f1!important;gap:10px!important}.cpk .t .sv:disabled{background:#e9e9e9!important;color:#9a9a9a!important}.cpk .t .sv svg{width:18px;height:18px}
+.cpk .m{padding:18px 24px 30px!important}
+.cpk h2{font:800 26px var(--f)!important;margin:0 0 18px!important}
+.cpo{min-height:64px!important;border-radius:20px!important;background:#f4f4f4!important;padding:0 16px 0 16px!important;margin:0 0 8px!important;font:600 16.5px var(--f)!important;letter-spacing:.005em}
+.cpo i{width:32px!important;height:32px!important;border:1.5px solid #4a4d55!important;background:none!important}
+.cpo i svg{width:16px;height:16px}
+.cpo[aria-pressed=true] i,.cpo.lock i{background:#c4c4c4!important;border-color:#c4c4c4!important;color:#3a3d45!important}
+.cpsw{margin-top:16px!important;border:0!important;background:#f4f4f4;color:#555c6b}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4047,7 +4058,7 @@ $('#lp').addEventListener('click',e=>{const t=e.target.closest('#lpX,#lpC,#lpS,#
 
 
 /* ===== daily challenge tasks ===== */
-const CHX=[['soda','No soda'],['gallon','Drink a gallon of water','auto'],['nutr','Hit daily nutrition','auto'],['alcohol','No alcohol'],['cheat','No cheat meals'],['read','Read 10 pages'],['med','Meditate 10 min'],['stretch','Stretch 10 min'],['cardio','30 min of cardio'],['cycle','Cycling'],['photo','Take a progress photo','auto'],['habit','Work toward quitting a bad habit']];
+const CHX=[['soda','No Soda'],['gallon','Drink a gallon of water','auto'],['nutr','Hit daily nutrition','auto'],['alcohol','No alcohol'],['cheat','No cheat meals'],['read','Read 10 pages'],['med','Meditate'],['stretch','Stretch 10 min'],['cardio','Complete 30 mins of cardio'],['cycle','Cycling'],['photo','Take a progress photo','auto'],['habit','Work towards quitting a bad habit']];
 const chCfg=()=>{const c=items.find(i=>i.id==='challenges')||{};return{extras:c.extras||[],strict:!!c.strict}};
 function extraDone(k,ds){const c=items.find(i=>i.id==='c75_'+ds)||{};if(k==='gallon'){const w=(items.find(i=>i.id==='water_'+ds)||{}).oz||0,hk=(hkDay(ds)||{}).water||0;return Math.max(w,hk)>=128}
   if(k==='nutr'){const T=targets(),F=foodOn(ds),e=sum(F,'kcal');return !!T&&F.length>0&&e<=T.kcal*1.05&&e>=T.kcal*.8&&sum(F,'p')>=T.p*.9}
@@ -4063,15 +4074,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ct],
   if(k==='rope'){await setC75(d,{rope:!dayData(d).rope});return}
   if(k.startsWith('x_')){const x=k.slice(2),c=CHX.find(q=>q[0]===x);if(c&&c[2]){toast(x==='gallon'?'Log water to check this off (128 oz).':x==='nutr'?'Stay within your calories and hit 90% of your protein.':'Add a progress photo to check this off.');return}
     const cur=items.find(i=>i.id==='c75_'+d)||{},ex={...(cur.extras||{})};ex[x]=!ex[x];await setC75(d,{extras:ex})}});
-function openCP(){let el=$('#cpk');if(!el){el=document.createElement('div');el.className='cpk';el.id='cpk';document.body.append(el)}const cfg=chCfg(),sel=new Set(cfg.extras);let strict=cfg.strict;
+function openCP(){let el=$('#cpk');if(!el){el=document.createElement('div');el.className='cpk';el.id='cpk';document.body.append(el)}const cfg=chCfg(),sel=new Set(cfg.extras);let strict=cfg.strict;const ORD=[...CHX.filter(c=>sel.has(c[0])),...CHX.filter(c=>!sel.has(c[0]))];
   const draw=()=>{const ch=JSON.stringify([...sel].sort())!==JSON.stringify([...cfg.extras].sort())||strict!==cfg.strict;
-   el.innerHTML=`<div class="t"><button class="bk" type="button" id="cpX" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sv" type="button" id="cpS" ${ch?'':'disabled'}>${CHK} Save changes</button></div>
-   <div class="m"><h2>Your daily challenges</h2><p>The four 75 Hard tasks are always on. Add any others you want to do every day.</p>
-   ${[['Complete daily workout'],['Walk 10,000 steps'],['Run 1 mile'],['Jump rope']].map(r=>`<div class="cpo lock"><span>${r[0]}<small>Always on</small></span><i>${CHK}</i></div>`).join('')}
-   ${CHX.map(c=>`<button class="cpo" type="button" data-cp="${c[0]}" aria-pressed="${sel.has(c[0])}"><span>${esc(c[1])}${c[2]?'<small>Tracks itself</small>':''}</span><i>${sel.has(c[0])?CHK:''}</i></button>`).join('')}
+   el.innerHTML=`<div class="t"><button class="bk" type="button" id="cpX" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sv" type="button" id="cpS" ${ch?'':'disabled'}>${CHK} Save Changes</button></div>
+   <div class="m"><h2>Your Daily challenges</h2>
+   ${ORD.filter(c=>cfg.extras.includes(c[0])).map(c=>`<button class="cpo" type="button" data-cp="${c[0]}" aria-pressed="${sel.has(c[0])}"><span>${esc(c[1])}</span><i>${sel.has(c[0])?CHK:''}</i></button>`).join('')}
+   ${[['Complete daily workout'],['Walk 10,000 Steps'],['Run 1 mile'],['Jump rope']].map(r=>`<button class="cpo lock" type="button" data-cplock="1"><span>${r[0]}</span><i>${CHK}</i></button>`).join('')}
+   ${ORD.filter(c=>!cfg.extras.includes(c[0])).map(c=>`<button class="cpo" type="button" data-cp="${c[0]}" aria-pressed="${sel.has(c[0])}"><span>${esc(c[1])}</span><i>${sel.has(c[0])?CHK:''}</i></button>`).join('')}
    <label class="cpsw"><input type="checkbox" id="cpStrict" ${strict?'checked':''}> <span>Missing any of my added challenges also resets me to Day 1</span></label></div>`};
   draw();el.hidden=false;
-  el.onclick=async e=>{const b=e.target.closest('[data-cp],#cpX,#cpS,#cpStrict');if(!b)return;
+  el.onclick=async e=>{if(e.target.closest('[data-cplock]')){toast('Part of 75 Hard, so it’s always on.');return}const b=e.target.closest('[data-cp],#cpX,#cpS,#cpStrict');if(!b)return;
    if(b.id==='cpX'){el.hidden=true;return}if(b.id==='cpStrict'){strict=b.checked;draw();return}
    if(b.id==='cpS'){if(!col)return;try{await col.doc('challenges').set({kind:'cfg',extras:[...sel],strict,ts:Date.now()});el.hidden=true;toast('Daily challenges saved.')}catch(_){toast('Could not save.')}return}
    const k=b.dataset.cp;if(sel.has(k))sel.delete(k);else sel.add(k);draw()}}
