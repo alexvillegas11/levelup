@@ -1510,6 +1510,20 @@ html.blk body{background:var(--navy)!important}#sbBar{background:var(--navy)!imp
 .wpdet{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 494px);height:47px;padding:0 18px 0 16px;border-radius:999px;border:0;background:rgba(48,48,48,.92);color:#fff;display:flex;align-items:center;gap:9px;font:500 16.5px var(--f);letter-spacing:.03em;white-space:nowrap;cursor:pointer}
 .wppc2 h2{font-size:24px!important;margin-bottom:8px!important}.wppc2 span{font-size:13.8px!important;margin-top:10px!important}
 .wppc2 button svg{width:36px;height:36px}.wpdet{font-size:15px!important;gap:8px!important;padding:0 16px 0 14px!important}.wpdet svg{width:24px;height:24px}
+
+/* exit: save progress? */
+#wpEx{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s}#wpEx.on{opacity:1}
+.wpexc{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);background:#fff;border-radius:26px;padding:28px 16px 24px;color:#0e0e0e;font-family:var(--f);transform:translateY(24px);transition:transform .22s}#wpEx.on .wpexc{transform:none}
+.wpexh{position:relative;text-align:center;margin-bottom:16px}.wpexh h2{font:700 17.5px var(--f);margin:0;letter-spacing:.01em}
+.wpexh button{position:absolute;right:12px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;border:0;background:#3a3a3a;display:grid;place-items:center;cursor:pointer;padding:0}
+.wpexc p{margin:0 0 28px;font:500 15.5px/24px var(--f);letter-spacing:.02em;color:#0e0e0e}
+.wpext{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}.wpext>div{height:94px;border-radius:20px;background:#f4f4f4;padding:22px 16px 0}
+.wpext span{display:flex;align-items:center;gap:7px;height:30px}.wpext .r svg{width:28px;height:28px}.wpext b{font:500 27px/1 var(--f);letter-spacing:-.01em}.wpext em{font-style:normal;color:#9a9a9a}
+.wpext small{display:block;margin-top:9px;font:500 13.5px var(--f);color:#6b6b6b;letter-spacing:.03em}.wpext>div:first-child small{padding-left:2px}
+.wpexl,.wpexs{display:block;width:100%;height:56px;border-radius:999px;font:500 17px var(--f);letter-spacing:.03em;cursor:pointer}
+.wpexl{background:#fff;border:1.5px solid #d93a3a;color:#d93a3a;margin-bottom:12px}.wpexs{background:#2b64f1;border:0;color:#fff}
+.wpexc{padding-top:31px!important}.wpexh{margin-bottom:13px!important}.wpexc p{font-size:15px!important;margin-bottom:22px!important;letter-spacing:.035em!important}
+.wpext small{font-size:11.6px!important}.wpexl,.wpexs{font-size:15.2px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4640,6 +4654,19 @@ function wpRender(){const{st}=wfSteps(),s=st[WP.i],el=$('#wp');if(!s){wpDone();r
   wpDemo(s);wpPauseMedia()}
 function wpPauseMedia(){const v=document.querySelector('#wpVL video');if(!v||$('#wpVL').hidden)return;if(WP.paused){if(!v.paused)v.pause()}else if(v.paused)v.play().catch(()=>{})}
 function wpSetPause(on){WP.paused=!!on;wpRender()}
+function wpExitAsk(){const{st}=wfSteps(),done=new Set(WP.W.done||[]);if(st.length&&st.every(x=>done.has(x.id))){wpClose();return}
+  WP.paused=true;wpRender();const tot=st.reduce((a,x)=>a+stepMeta(x).sets,0),cur=st[WP.i],sd=st.filter(x=>done.has(x.id)).reduce((a,x)=>a+stepMeta(x).sets,0)+(cur&&!done.has(cur.id)?Math.min(WP.k||0,stepMeta(cur).sets):0),pct=Math.round(done.size/st.length*100),C=2*Math.PI*11;
+  let m=$('#wpEx');if(m)m.remove();m=document.createElement('div');m.id='wpEx';
+  m.innerHTML=`<div class="wpexc" role="dialog" aria-label="Save progress"><div class="wpexh"><h2>Save Progress?</h2><button type="button" id="wpExX" aria-label="Keep going"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></button></div>
+   <p>Sure you wanna Finish? You've got sets left! Smash them for the best results. 🔥</p>
+   <div class="wpext"><div><span class="r"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="none" stroke="#fff" stroke-width="5"/>${pct?`<circle cx="14" cy="14" r="11" fill="none" stroke="#2b64f1" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 14 14)"/>`:''}</svg><b>${pct}%</b></span><small>Progress</small></div><div><span><b>${sd}<em>/${tot}</em></b></span><small>Sets Completed</small></div></div>
+   <button class="wpexl" type="button" id="wpExLose">Exit &amp; Lose Data</button><button class="wpexs" type="button" id="wpExSave">Exit &amp; Save for Later</button></div>`;
+  document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));
+  const close=()=>{m.classList.remove('on');setTimeout(()=>m.remove(),220)};
+  m.onclick=async e=>{const b=e.target.closest('button');if(!b){if(e.target===m)close();return}
+    if(b.id==='wpExX'){close();return}
+    if(b.id==='wpExSave'){close();WP.paused=false;wpClose();return}
+    if(b.id==='wpExLose'){close();if(WPDS)setPrevRun(null);else{try{await wfSave({done:[],sets:{}})}catch(_){}try{localStorage.removeItem('lu_wpst')}catch(_){}}WPDS=null;WP.paused=false;wpClose();return}}}
 function wpRestHTML(st){const s=st[WP.i],M=stepMeta(s),C=2*Math.PI*96,nextTxt=WP.rnext;
   return`<div class="wprest"><div class="rg"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="wpRg" cx="110" cy="110" r="96" fill="none" stroke="#e2f45a" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-WP.rest/(WP.rtot||1))).toFixed(1)}"/></svg><b id="wpRt">${mmss2(WP.rest)}</b></div><h3>Rest</h3><p>Next: ${esc(nextTxt||'')}</p><div class="rb"><button class="a" type="button" id="wpR15">+15 s</button><button class="b" type="button" id="wpRs">Skip rest</button></div></div>`}
 function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{if(WP.paused)return;WP.rest--;const C=2*Math.PI*96,t=$('#wpRt'),g=$('#wpRg');if(t)t.textContent=mmss2(Math.max(0,WP.rest));if(g)g.setAttribute('stroke-dashoffset',(C*(1-WP.rest/(WP.rtot||1))).toFixed(1));if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();wpRender()}},1000);wpRender()}
@@ -4667,8 +4694,8 @@ function wpAdjust(){const{st}=wfSteps(),s=st[WP.i],M=stepMeta(s);const m=documen
     if(a==='r-')WP.r=Math.max(0,WP.r-stp);if(a==='r+')WP.r+=stp;if(a==='w-')WP.w=Math.max(0,(WP.w||0)-5);if(a==='w+')WP.w=(WP.w||0)+5;draw()};document.body.append(m)}
 function wpQueue(){openQueue()}
 $('#wp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(WP.paused&&e.target.closest('#wpPs')){wpSetPause(false);return}if(!WP.paused&&e.target.closest('.wpcard')&&!e.target.closest('.wprest')){wpSetPause(true)}return}const id=t.id,{st}=wfSteps(),s=st[WP.i];
-  if(id==='wpPlay'){wpSetPause(false);return}if(id==='wpX2'){WP.paused=false;wpClose();return}if(id==='wpDet'&&s){openExInfo(s);return}
-  if(id==='wpX'){wpClose();return}if(id==='wpFin'){wpClose();go('today');return}if(id==='wpNext'){wpNext();return}if(id==='wpPrev'){wpPrev();return}
+  if(id==='wpPlay'){wpSetPause(false);return}if(id==='wpX2'){wpExitAsk();return}if(id==='wpDet'&&s){openExInfo(s);return}
+  if(id==='wpX'){wpExitAsk();return}if(id==='wpFin'){wpClose();go('today');return}if(id==='wpNext'){wpNext();return}if(id==='wpPrev'){wpPrev();return}
   if(id==='wpAddV'&&s){pickDemoVideo(s);return}if(id==='wpQ'){wpQueue();return}if(id==='wpQ2'||id==='wpNm'){if(s)openExInfo(s);return}if(id==='wpSw'&&s&&s.x){if(WP.W.quick||(s.x.orig===s.x.id&&!altsFor(s.x.orig).some(q=>q.id!==s.x.id)))noAlt(s);else openSwap(s.x.orig,s.x.id);return}
   if(id==='wpRs'){clearInterval(WP.iv);WP.rest=0;wpRender();return}if(id==='wpR15'){WP.rest+=15;WP.rtot+=15;return}
   if(id==='wpNum'&&s){const M=stepMeta(s);if(M.kind==='time'){if(WP.tiv){wpStopT();wpRender();return}WP.tl=WP.r||M.target;WP.tiv=setInterval(()=>{if(WP.paused)return;WP.tl--;const b=$('#wpNum b');if(b)b.textContent=WP.tl;if(WP.tl<=0){wpStopT();lkBeep();wpNext()}},1000);wpRender()}else if(M.kind!=='step')wpAdjust()}});
