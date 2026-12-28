@@ -2342,6 +2342,11 @@ Object.assign(EX,{
  bayes:{n:'Bayesian Cable Curls',k:'cable',eq:['cable'],g:'bi',m:['biceps'],an:'curl'},
  dbskull:{n:'Dumbbell Skullcrushers',k:'db',eq:['db'],g:'tri',m:['triceps'],an:'pushdown'},
  ropeoh:{n:'Rope Overhead Extensions',k:'cable',eq:['cable'],g:'tri',m:['triceps'],an:'pushdown'},
+ revcrunch:{n:'Reverse Crunch',k:'bw',eq:[],g:'core',m:['lower abs'],an:'deadbug'},
+ rtwist:{n:'Russian Twists',k:'bw',eq:[],g:'core',m:['obliques','upper abs'],an:'deadbug'},
+ vscissor:{n:'Vertical Scissor Kicks',k:'bw',eq:[],g:'core',m:['lower abs','hip flexors'],an:'deadbug'},
+ dbdsquat:{n:'Dumbbell Deep Squats',k:'db',comp:1,lower:1,eq:['db'],g:'squat',m:['glute max','quads'],an:'squat'},
+ altlunge:{n:'Alternating Lunges',k:'db',comp:1,lower:1,eq:['db'],g:'squat',m:['quads','glute max'],an:'squat'},
  sapd:{n:'Straight Arm Lat-Pushdown',k:'cable',eq:['cable'],g:'vpull',m:['upper lats','lower lats'],an:'pulldown'},
  ugrow:{n:'Underhand Grip Cable Rows',k:'cable',comp:1,eq:['cable'],g:'hpull',m:['lower lats','rhomboids','biceps'],an:'row'},
  tbar:{n:'T-Bar Rows',k:'bar',comp:1,eq:['bar'],g:'hpull',m:['middle traps','rhomboids','lower lats'],an:'row'},
@@ -2403,7 +2408,8 @@ const DAYS=[
   {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:55,ex:['dbbench','incdb','declfly','ohp','cfront','latr','clat'],fx:{dbbench:[3,12,'Chest',90],incdb:[3,12,'Chest',90],declfly:[3,12,'Chest',90],ohp:[3,12,'Shoulders',90],cfront:[3,12,'Shoulders',90],latr:[3,12,'Shoulders',90],clat:[3,12,'Shoulders',90]},P:['middle chest','upper chest','front delts','side delts'],S:['triceps','rear delts','serratus']},
   {d:'Back',name:'Back',type:'Strength',min:55,ex:['pulldown','sapd','facepull','ugrow','tbar','shrug'],fx:{pulldown:[3,12,'Lats',90],sapd:[3,12,'Lats',90],facepull:[4,12,'Traps',90],ugrow:[3,12,'Lats',90],tbar:[3,12,'Lats',90],shrug:[4,12,'Traps',90]},P:['upper lats','lower lats','rhomboids','middle traps'],S:['rear delts','biceps','lower back','glute max']},
   {d:'Abs',name:'Abs and Cardio',type:'Cardio',min:60,ex:['kneeup','plank','toetouch','bicycle','scissors','legraise','heeltap','spdip','incwalk'],fx:{kneeup:[1,20,'Abs',30],plank:[1,60,'Abs',30,'t'],toetouch:[1,15,'Abs',30],bicycle:[1,30,'Abs',30],scissors:[1,20,'Abs',30],legraise:[1,15,'Abs',30],heeltap:[1,30,'Obliques',30],spdip:[2,20,'Obliques',30],incwalk:[1,1800,'Cardio',0,'t']},P:['upper abs','lower abs','obliques','quads'],S:['hip flexors','calves','serratus','hamstrings']},
-  {d:'Arms',name:'Biceps and Triceps',type:'Strength',min:60,ex:['shcurl','ezcurl','bayes','dbskull','diamond','ropeoh'],fx:{shcurl:[3,12,'Biceps',90],ezcurl:[3,12,'Biceps',90],bayes:[3,12,'Biceps',90],dbskull:[3,12,'Triceps',90],diamond:[3,12,'Triceps',90],ropeoh:[3,12,'Triceps',90]},P:['biceps','triceps'],S:['outer forearm','inner forearm','front delts']}
+  {d:'Arms',name:'Biceps and Triceps',type:'Strength',min:60,ex:['shcurl','ezcurl','bayes','dbskull','diamond','ropeoh'],fx:{shcurl:[3,12,'Biceps',90],ezcurl:[3,12,'Biceps',90],bayes:[3,12,'Biceps',90],dbskull:[3,12,'Triceps',90],diamond:[3,12,'Triceps',90],ropeoh:[3,12,'Triceps',90]},P:['biceps','triceps'],S:['outer forearm','inner forearm','front delts']},
+  {d:'Legs',name:'Legs and Abs',type:'Strength',min:60,ex:['deadbug','revcrunch','rtwist','vscissor','dbdsquat','hipthrust','hamcurl','altlunge'],fx:{deadbug:[1,20,'Abs',30],revcrunch:[1,15,'Abs',30],rtwist:[2,30,'Abs',30],vscissor:[1,20,'Abs',30],dbdsquat:[3,12,'Glutes',90],hipthrust:[3,12,'Glutes',90],hamcurl:[4,12,'Hamstrings',90],altlunge:[3,12,'Quads',90]},P:['glute max','quads','hamstrings','lower abs'],S:['upper abs','obliques','calves','adductors']}
 ];
 const baseIdx=ds=>{ds=ds||today();const p=prog();if(p&&p.start){const n=dayNum(ds);return((n-1)%DAYS.length+DAYS.length)%DAYS.length}return(parseD(ds).getDay()+6)%DAYS.length};
 const TT_DAYS=[21,42,63,75],VT_DAYS=[1,14,28,42,56,70,75];
