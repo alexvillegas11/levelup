@@ -1842,6 +1842,8 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
 .qsj{font-size:13.3px!important;gap:11px!important;height:31px!important;padding:0 18px 0 15px!important}.qsj svg{width:19px;height:19px}
 .qsth{font-size:12.8px!important;margin:22px 0 13px!important}
 .qsrow input{font-size:16.5px!important}
+
+.wprest .rnx[hidden]{display:none!important}.wprest .rmid{top:56px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -5061,9 +5063,9 @@ function wpRender(){const{st}=wfSteps(),s=st[WP.i],el=$('#wp');if(!s){wpDone();r
    <div class="wppc"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle cx="17" cy="17" r="14" fill="none" stroke="#e2f45a" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}"/></svg>${pct}%</div>
    <button class="wpi wpm" type="button" id="wpQ2" aria-label="More"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></svg></button>
    <div class="wpside">${s.x?`<button class="wpi" type="button" id="wpSw" aria-label="Swap exercise"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M20 9H4.5M8 5.5 4.5 9 8 12.5M4 15h15.5M16 11.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}<button class="wpi" type="button" id="wpQ" aria-label="Workout queue"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="4" y="5" width="16" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="wpset">Set<span><b>${WP.k+1}</b><em>/${M.sets}</em></span></div></div>
-   ${s.x&&!exVid(s)?`<button class="wpaddv" type="button" id="wpAddV"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add demo video</button>`:''}<button class="wpname" type="button" id="wpNm" style="border:0;background:none;color:#fff;text-align:left;padding:0;cursor:pointer">${esc(s.t)}${M.w!=null&&WP.w!=null?`<small>${WP.w} lb</small>`:''}${M.kind==='step'?`<em>${esc(s.rx)}</em>`:''}</button>${WP.rest>0?wpRestHTML(st):''}</div>
-   <div class="wpctl"><button class="wpnav" type="button" id="wpPrev" aria-label="Back" ${WP.i===0&&WP.k===0?'disabled':''}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></svg></button>
-   ${WP.rest>0?`<button class="wpqp" type="button" id="wpQ3"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="5" width="16" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Queue</button>`:`<button class="wpnum" type="button" id="wpNum"><b>${big}</b><span>${M.unit}${M.kind==='time'?(WP.tl?' left':' · tap to start'):M.rng?` · ${M.lo}–${M.hi}`:''}</span></button>`}
+   ${s.x&&!exVid(s)?`<button class="wpaddv" type="button" id="wpAddV"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add demo video</button>`:''}<button class="wpname" type="button" id="wpNm" style="border:0;background:none;color:#fff;text-align:left;padding:0;cursor:pointer">${esc(s.t)}${M.w!=null&&WP.w!=null?`<small>${WP.w} lb</small>`:''}${M.kind==='step'?`<em>${esc(s.rx)}</em>`:''}</button>${(WP.rest>0||WP.pend)?wpRestHTML(st):''}</div>
+   <div class="wpctl"><button class="wpnav" type="button" id="wpPrev" aria-label="Back" ${WP.i===0&&WP.k===0&&!WP.pend?'disabled':''}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></svg></button>
+   ${(WP.rest>0||WP.pend)?`<button class="wpqp" type="button" id="wpQ3"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="5" width="16" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Queue</button>`:`<button class="wpnum" type="button" id="wpNum"><b>${big}</b><span>${M.unit}${M.kind==='time'?(WP.tl?' left':' · tap to start'):M.rng?` · ${M.lo}–${M.hi}`:''}</span></button>`}
    <button class="wpnav" type="button" id="wpNext" aria-label="Done, next"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M18 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M5 5l10 7-10 7z" fill="currentColor"/></svg></button></div>
    ${WP.paused?`<div class="wpps" id="wpPs"><button class="wpi wpx wpx2" type="button" id="wpX2" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="wppc2"><h2>Paused</h2><button type="button" id="wpPlay" aria-label="Play"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M6.5 3v18l15-9z" fill="#0d63f3"/></svg></button><span>Play</span></div><button class="wpdet" type="button" id="wpDet"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7.4" r="1.3" fill="currentColor"/><path d="M12 10.8v6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Exercise Details</button></div>`:''}`;
   wpDemo(s);wpPauseMedia()}
@@ -5147,12 +5149,12 @@ function wpExitAsk(){const{st}=wfSteps(),done=new Set(WP.W.done||[]);if(st.lengt
 function wpRestHTML(st){const s=st[WP.i];if(!s)return'';const M=stepMeta(s),V=exVid(s),I=exImg(s),L=WP.rlog,sv=L?((WP.W.sets||{})[L.id]||[])[L.k]||{}:{};
   const th=V&&V.thumb?`<img src="${V.thumb}" alt="">`:I?`<img src="${I}" alt="" class="im">`:`<svg viewBox="0 0 24 24">${icOf(s)}</svg>`;
   const amt=M.kind==='step'?esc(s.rx||''):`${M.kind!=='time'&&M.rng?M.lo+'–'+M.hi:(WP.r??M.target)} ${M.kind==='time'?'seconds':'reps'}${M.w!=null&&WP.w!=null?` · ${WP.w} lbs`:''}`;
-  return`<div class="wprest"><div class="rnx"><span class="rth">${th}</span><div class="rtx"><small>Next</small><b>${esc(s.t)}</b><em>${amt}</em></div>${M.kind!=='step'?`<div class="rset">Set<span>${WP.k+1}/${M.sets}</span></div>`:''}</div>
+  return`<div class="wprest">${''}<div class="rnx" hidden><span class="rth">${th}</span><div class="rtx"><small>Next</small><b>${esc(s.t)}</b><em>${amt}</em></div>${M.kind!=='step'?`<div class="rset">Set<span>${WP.k+1}/${M.sets}</span></div>`:''}</div>
    <div class="rmid"><h3>REST</h3><b id="wpRt">${mmssR(WP.rest)}</b></div>
    ${L?`<div class="rtrk"><p>Track Your Progress</p><label class="rin"><input id="wpRr" type="number" inputmode="numeric" value="${sv.r??''}" aria-label="${L.u} done"><span>${L.u}</span></label><label class="rin"><input id="wpRw" type="number" inputmode="decimal" step="any" value="${sv.w??''}" placeholder="Enter Weight Lifted" aria-label="Weight lifted"><span${sv.w!=null?'':' hidden'}>lbs</span></label></div>`:''}</div>`}
 const mmssR=t=>{t=Math.max(0,t|0);return`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
 
-function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{if(WP.paused)return;WP.rest--;const t=$('#wpRt');if(t)t.textContent=mmssR(WP.rest);if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();wpRender()}},1000);wpRender()}
+function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{if(WP.paused)return;WP.rest--;const t=$('#wpRt');if(t)t.textContent=mmssR(WP.rest);if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();if(!WP.pend)wpRender()}},1000);wpRender()}
 async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo||s.id;const V=exVid(s);if(V){host.innerHTML='';wpVidShow(V);return}wpVidHide();host.classList.toggle('im',!!exImg(s));if(exImg(s)){host.innerHTML=`<img src="${exImg(s)}" alt="">`;return}
   try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}host.innerHTML='';host.append(DEMO.el);
     if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}
@@ -5160,13 +5162,22 @@ async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo
 async function wpStepDone(s){const W=WP.W;if(WPDS){W.done=[...new Set([...(W.done||[]),s.id])];const n=stepsFor(WPDS).st.length;setPrevRun(W.done.length>=n?null:{ds:WPDS,done:W.done,ts:Date.now()});return}W.done=[...new Set([...(W.done||[]),s.id])];await wfSave({done:W.done,sets:W.sets||{},...(W.quick?{quick:true}:{})});
   if(s.id==='rope')await setC75(today(),{rope:true});if(s.id==='mile'&&!(dayData(today()).runMi>=1))await setC75(today(),{runMi:1});
   const{st}=wfSteps();if(s.x||W.done.length>=st.length)await wfFinishLift(W)}
-async function wpNext(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=stepMeta(s);wpStopT();WP.rlog=null;
-  try{if(s.x){const all=WP.W.sets=WP.W.sets||{},sets=all[s.id]=all[s.id]||[];sets[WP.k]={r:+WP.r,...(M.w!=null&&WP.w!=null?{w:+WP.w,s:+M.w}:{})};WP.rlog={id:s.id,k:WP.k,u:M.kind==='time'?'Seconds':'Reps'};
-      if(WP.k+1<M.sets){await wfSave({sets:all,...(WP.W.quick?{quick:true}:{})});WP.k++;const v=sets[WP.k]||{};WP.r=v.r??M.target;WP.w=v.w??WP.w;wpStartRest(restFor(s),`Set ${WP.k+1} of ${M.sets}`);return}}
+/* Next: log screen first (stay on this exercise), Next again: move on. Back on the log screen: return to this set. */
+async function wpNext(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=stepMeta(s);wpStopT();
+  if(WP.pend){const go=WP.pend;WP.pend=null;clearInterval(WP.iv);WP.rest=0;WP.rlog=null;try{await go()}catch(err){toast('Could not save: '+(err.message||err.code))}return}
+  WP.rlog=null;
+  try{if(s.x){const all=WP.W.sets=WP.W.sets||{},sets=all[s.id]=all[s.id]||[],k=WP.k,prev=sets[k]?{...sets[k]}:null;sets[k]={r:+WP.r,...(M.w!=null&&WP.w!=null?{w:+WP.w,s:+M.w}:{})};WP.rlog={id:s.id,k,u:M.kind==='time'?'Seconds':'Reps'};
+      await wfSave({sets:all,...(WP.W.quick?{quick:true}:{})});
+      WP.undo=()=>{if(prev)sets[k]=prev;else delete sets[k];wfSave({sets:all,...(WP.W.quick?{quick:true}:{})}).catch(()=>{})};
+      WP.pend=async()=>{WP.undo=null;const v0=sets[k]||{};if(v0.w!=null)WP.w=v0.w;
+        if(k+1<M.sets){WP.k=k+1;const v=sets[WP.k]||{};WP.r=v.r??M.target;WP.w=v.w??WP.w;wpRender();return}
+        await wpStepDone(s);const done=new Set(WP.W.done);let n=st.findIndex((q,i)=>i>WP.i&&!done.has(q.id));if(n<0)n=st.findIndex(q=>!done.has(q.id));
+        if(n<0){wpDone();return}WP.i=n;wpSetK();wpRender()};
+      wpStartRest(restFor(s)||0,'');return}
     await wpStepDone(s);const done=new Set(WP.W.done);let n=st.findIndex((q,i)=>i>WP.i&&!done.has(q.id));if(n<0)n=st.findIndex(q=>!done.has(q.id));
-    if(n<0){wpDone();return}WP.i=n;wpSetK();const r=restFor(s);if(r)wpStartRest(r,st[n].t);else wpRender()}
+    if(n<0){wpDone();return}WP.i=n;wpSetK();wpRender()}
   catch(err){toast('Could not save: '+(err.message||err.code))}}
-function wpPrev(){clearInterval(WP.iv);if(WP.rest){WP.rest=0;if(WP.k>0)WP.k--;wpRender();return}wpStopT();if(WP.k>0){WP.k--;const{st}=wfSteps(),v=((WP.W.sets||{})[st[WP.i].id]||[])[WP.k]||{};if(v.r!=null)WP.r=v.r;wpRender();return}if(WP.i>0){WP.i--;wpSetK();wpRender()}}
+function wpPrev(){clearInterval(WP.iv);if(WP.pend||WP.rest){WP.pend=null;WP.rest=0;WP.rlog=null;if(WP.undo){WP.undo();WP.undo=null}wpRender();return}wpStopT();if(WP.k>0){WP.k--;const{st}=wfSteps(),v=((WP.W.sets||{})[st[WP.i].id]||[])[WP.k]||{};if(v.r!=null)WP.r=v.r;wpRender();return}if(WP.i>0){WP.i--;wpSetK();wpRender()}}
 function wpDone(){wpVidHide();clearInterval(WP.iv);wpStopT();const{st,D}=wfSteps(),el=$('#wp'),sets=Object.values(WP.W.sets||{}).reduce((a,v)=>a+v.filter(x=>x&&x.r!=null).length,0);
   el.innerHTML=`<div class="wpdone"><div class="big">🔥</div><h2>Workout complete!</h2><p>${esc(D.name)} · ${st.length} exercises · ${sets} sets logged.<br>Next session’s weights are updated.</p><button class="obnext" type="button" id="wpFin" style="max-width:340px">Done</button></div>`}
 function wpClose(){WP.paused=false;wpVidHide();WPDS=null;setTimeout(()=>{try{renderHome()}catch(_){}},0);clearInterval(WP.iv);wpStopT();WP.rest=0;if(DEMO.api)DEMO.api.stop();if(DEMO.el)DEMO.el.remove();$('#wp').hidden=true}
