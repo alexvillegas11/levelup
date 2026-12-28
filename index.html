@@ -1843,7 +1843,7 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
 .qsth{font-size:12.8px!important;margin:22px 0 13px!important}
 .qsrow input{font-size:16.5px!important}
 
-.wprest .rnx[hidden]{display:none!important}.wprest .rmid{top:56px!important}
+.wprest .rmid .rover{font:800 34px/1 var(--f);letter-spacing:.005em}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -5146,15 +5146,18 @@ function wpExitAsk(){const{st}=wfSteps(),done=new Set(WP.W.done||[]);if(st.lengt
     if(b.id==='wpExX'){close();return}
     if(b.id==='wpExSave'){close();WP.paused=false;wpClose();return}
     if(b.id==='wpExLose'){close();if(WPDS)setPrevRun(null);else{try{await wfSave({done:[],sets:{}})}catch(_){}try{localStorage.removeItem('lu_wpst')}catch(_){}}WPDS=null;WP.paused=false;wpClose();return}}}
-function wpRestHTML(st){const s=st[WP.i];if(!s)return'';const M=stepMeta(s),V=exVid(s),I=exImg(s),L=WP.rlog,sv=L?((WP.W.sets||{})[L.id]||[])[L.k]||{}:{};
+function wpRestHTML(st){let s=st[WP.i];if(!s)return'';let nk=WP.k;
+  if(WP.pend){const M0=stepMeta(s),dn=new Set(WP.W.done||[]);if(WP.rlog&&WP.k+1<M0.sets)nk=WP.k+1;else{let n=st.findIndex((q,i)=>i>WP.i&&!dn.has(q.id)&&q.id!==s.id);if(n<0)n=st.findIndex(q=>!dn.has(q.id)&&q.id!==s.id);if(n<0)return wpRestBody(null,0,st);s=st[n];nk=0}}
+  return wpRestBody(s,nk,st)}
+function wpRestBody(s,nk,st){const cur=st[WP.i];if(!s)s=cur;const M=stepMeta(s),V=exVid(s),I=exImg(s),L=WP.rlog,sv=L?((WP.W.sets||{})[L.id]||[])[L.k]||{}:{};
   const th=V&&V.thumb?`<img src="${V.thumb}" alt="">`:I?`<img src="${I}" alt="" class="im">`:`<svg viewBox="0 0 24 24">${icOf(s)}</svg>`;
-  const amt=M.kind==='step'?esc(s.rx||''):`${M.kind!=='time'&&M.rng?M.lo+'–'+M.hi:(WP.r??M.target)} ${M.kind==='time'?'seconds':'reps'}${M.w!=null&&WP.w!=null?` · ${WP.w} lbs`:''}`;
-  return`<div class="wprest">${''}<div class="rnx" hidden><span class="rth">${th}</span><div class="rtx"><small>Next</small><b>${esc(s.t)}</b><em>${amt}</em></div>${M.kind!=='step'?`<div class="rset">Set<span>${WP.k+1}/${M.sets}</span></div>`:''}</div>
-   <div class="rmid"><h3>REST</h3><b id="wpRt">${mmssR(WP.rest)}</b></div>
+  const same=s===cur,amt=M.kind==='step'?esc(s.rx||''):`${M.kind!=='time'&&M.rng?M.lo+'–'+M.hi:(same?(WP.r??M.target):M.target)} ${M.kind==='time'?'seconds':'reps'}${M.w!=null?(same&&WP.w!=null?` · ${WP.w} lbs`:M.w!=null?` · ${M.w} lbs`:''):''}`;
+  return`<div class="wprest">${''}<div class="rnx"${s===cur&&!WP.pend?'':''}><span class="rth">${th}</span><div class="rtx"><small>Next</small><b>${esc(s.t)}</b><em>${amt}</em></div>${M.kind!=='step'?`<div class="rset">Set<span>${nk+1}/${M.sets}</span></div>`:''}</div>
+   <div class="rmid">${WP.rest>0?`<h3>REST</h3><b id="wpRt">${mmssR(WP.rest)}</b>`:'<h3 class="rover">REST IS OVER</h3>'}</div>
    ${L?`<div class="rtrk"><p>Track Your Progress</p><label class="rin"><input id="wpRr" type="number" inputmode="numeric" value="${sv.r??''}" aria-label="${L.u} done"><span>${L.u}</span></label><label class="rin"><input id="wpRw" type="number" inputmode="decimal" step="any" value="${sv.w??''}" placeholder="Enter Weight Lifted" aria-label="Weight lifted"><span${sv.w!=null?'':' hidden'}>lbs</span></label></div>`:''}</div>`}
 const mmssR=t=>{t=Math.max(0,t|0);return`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
 
-function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{if(WP.paused)return;WP.rest--;const t=$('#wpRt');if(t)t.textContent=mmssR(WP.rest);if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();if(!WP.pend)wpRender()}},1000);wpRender()}
+function wpStartRest(sec,next){clearInterval(WP.iv);WP.rest=WP.rtot=sec;WP.rnext=next;WP.iv=setInterval(()=>{if(WP.paused)return;WP.rest--;const t=$('#wpRt');if(t)t.textContent=mmssR(WP.rest);if(WP.rest<=0){clearInterval(WP.iv);WP.rest=0;lkBeep();if(!WP.pend)wpRender();else{const md=document.querySelector('.wprest .rmid');if(md)md.innerHTML='<h3 class="rover">REST IS OVER</h3>'}}},1000);wpRender()}
 async function wpDemo(s){const host=$('#wpDemo');if(!host)return;const id=s.demo||s.id;const V=exVid(s);if(V){host.innerHTML='';wpVidShow(V);return}wpVidHide();host.classList.toggle('im',!!exImg(s));if(exImg(s)){host.innerHTML=`<img src="${exImg(s)}" alt="">`;return}
   try{if(!DEMO.el){DEMO.el=document.createElement('div');DEMO.el.className='demoHost'}host.innerHTML='';host.append(DEMO.el);
     if(!DEMO.api){DEMO.loading=DEMO.loading||Holo.create(DEMO.el,'body.json',{demo:true});DEMO.api=await DEMO.loading;DEMO.api.highlight({})}
