@@ -1,6 +1,6 @@
 // Level Up Journal — offline cache. Shows the saved copy instantly, then refreshes it in the background.
-const CACHE = 'levelup-v155';
-const SHELL = ['./', 'index.html', 'platform.js', 'holo.js', 'body.json', 'hero.jpg', 'ex_mclimb.png', 'sch2.jpg', 'day1.jpg', 'day2.jpg', 'day3.jpg', 'day4.jpg', 'day5.jpg', 'day6.jpg', 'day7.jpg', 'day8.jpg', 'day9.jpg', 'day10.jpg', 'day11.jpg', 'day12.jpg', 'day13.jpg', 'day14.jpg', 'day15.jpg', 'day16.jpg', 'day17.jpg', 'day18.jpg', 'day19.jpg', 'day20.jpg', 'day21.jpg', 'manifest.json', 'apple-touch-icon.png',
+const CACHE = 'levelup-v156';
+const SHELL = ['./', 'index.html', 'platform.js', 'holo.js', 'body.json', 'hero.jpg', 'ex_mclimb.png', 'sch2.jpg', 'day1.jpg', 'day2.jpg', 'day3.jpg', 'day4.jpg', 'day5.jpg', 'day6.jpg', 'day7.jpg', 'day8.jpg', 'day9.jpg', 'day10.jpg', 'day11.jpg', 'day12.jpg', 'day13.jpg', 'day14.jpg', 'day15.jpg', 'day16.jpg', 'day17.jpg', 'day18.jpg', 'day19.jpg', 'day20.jpg', 'day21.jpg', 'day22.jpg', 'day23.jpg', 'day24.jpg', 'day25.jpg', 'day26.jpg', 'day27.jpg', 'day28.jpg', 'day29.jpg', 'day30.jpg', 'day31.jpg', 'day32.jpg', 'day33.jpg', 'day34.jpg', 'day35.jpg', 'manifest.json', 'apple-touch-icon.png',
   'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js'];
 
 self.addEventListener('install', e => {
