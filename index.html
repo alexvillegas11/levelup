@@ -2359,8 +2359,8 @@ const canDo=id=>{const h=haveEq();return (EX[id].eq||[]).every(q=>h.has(q))};
 const injSet=()=>new Set(injuries().map(i=>i.region));
 function altsFor(id){const e=EX[id],inj=injSet();return Object.keys(EX).filter(k=>k!==id&&EX[k].g===e.g&&canDo(k)).map(k=>({id:k,hurt:(EX[k].m||[]).some(r=>inj.has(r))})).sort((a,b)=>a.hurt-b.hurt)}
 const swapsDoc=()=>items.find(i=>i.id==='swaps')||{always:{},day:{}};
-function resolveEx(id,ds=today()){const S=swapsDoc(),d=(S.day||{})[ds]||{};let t=d[id]||(S.always||{})[id]||id;if(!EX[t])t=id;
-  if(!canDo(t)){const a=altsFor(id).find(x=>!x.hurt)||altsFor(id)[0];if(a)return{id:a.id,auto:true}}return{id:t,swapped:t!==id}}
+function resolveEx(id,ds=today(),fixed){const S=swapsDoc(),d=(S.day||{})[ds]||{};let t=d[id]||(S.always||{})[id]||id;if(!EX[t])t=id;
+  if(!fixed&&!canDo(t)){const a=altsFor(id).find(x=>!x.hurt)||altsFor(id)[0];if(a)return{id:a.id,auto:true}}return{id:t,swapped:t!==id}}
 const DAYS=[
   {d:'Legs',name:'Legs and Abs',type:'Strength',min:60,ex:['mclimb','toetouch','deadbug','hlr','squat','hipthrust','hamcurl','stepup','legext'],fx:{mclimb:[1,30,'Abs',30],toetouch:[1,15,'Abs',30],deadbug:[1,20,'Abs',30],hlr:[1,10,'Abs',30],squat:[3,12,'Glutes',90],hipthrust:[3,12,'Glutes',90],hamcurl:[4,12,'Hamstrings',90],stepup:[3,12,'Quads',90],legext:[3,12,'Quads',90]},P:['quads','glute max','hamstrings','calves'],S:['adductors','lower abs','upper abs','lower back']},
   {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:55,ex:['dbbench','ohp','dips','pike','latr','pushup','rdelt'],P:['middle chest','upper chest','front delts','side delts'],S:['triceps','rear delts','serratus']},
@@ -2547,7 +2547,7 @@ function openCap(){
 }
 
 /* today's session + logger */
-function sessionList(dow,n,ds){const FX=DAYS[dow].fx||{};return DAYS[dow].ex.map(o=>{const r=resolveEx(o,ds),p=presc(r.id,n),f=FX[o];let x={id:r.id,orig:o,auto:!!r.auto,swapped:!!r.swapped,...p};
+function sessionList(dow,n,ds){const FX=DAYS[dow].fx||{};return DAYS[dow].ex.map(o=>{const r=resolveEx(o,ds,!!FX[o]),p=presc(r.id,n),f=FX[o];let x={id:r.id,orig:o,auto:!!r.auto,swapped:!!r.swapped,...p};
   if(f){const[sets,reps,lab,rest]=f,kind=p.kind==='load'?'load':'bw',lo=kind==='load'?Math.max(1,reps-2):reps,hi=reps;x={...x,kind,sets,lo,hi,target:hi,lab,rest,fx:1,txt:`${sets} × ${reps}${kind==='load'&&p.w?' · '+p.w+' lb':''}`}}return x})}
 function renderSession(){
   const dow=dayIdx(),D=DAYS[dow],n=Math.max(1,dayNum()||1),started=!!prog()?.start,rp=runPlan(n,dow),lg=items.find(i=>i.id==='lift_'+today());
