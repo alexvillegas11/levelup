@@ -2356,15 +2356,18 @@ function presc(id,n){
     return{txt:`${sets} × ${tgt}${hard?' · add a 10 lb vest or harder version':''}`,sets,lo:tgt,hi:tgt,kind:'bw',target:tgt};
   }
   const comp=!!e.comp,R=comp?[[3,8,12],[4,6,8],[5,4,6]][ph-1]:[[3,12,15],[3,10,12],[3,8,12]][ph-1],[sets,lo,hi]=R,inc=e.lower?.05:.025;
-  /* progressive overload: start light, add weight every session you finish all sets; two missed sessions in a row = 10 % deload */
+  /* progressive overload, driven by what you actually log:
+     first time = no suggestion (you enter what you lifted); after that the suggestion builds on your last logged weight:
+     every rep hit -> +1 step, any reps missed -> -1 step. Logging less than suggested lowers the next suggestion automatically. */
   let w=null,note='';
-  const step=loadStep(id),lw=last?.sets?.find(x=>x.w)?.w;
+  const step=loadStep(id),wl=last?last.sets.map(x=>+x.w||0).filter(Boolean):[],lw=wl.length?Math.max(...wl):0;
   if(last&&lw){
-    const need=last.sets[0]?.n||sets,done=last.sets.length>=need&&last.sets.every(x=>(x.r||0)>=(x.t||lo)),miss=!done,prevLw=H[1]?.sets?.find(x=>x.w)?.w,prevMiss=H[1]&&prevLw&&!(H[1].sets.length>=(H[1].sets[0]?.n||sets)&&H[1].sets.every(x=>(x.r||0)>=(x.t||lo)));
-    if(done){w=lw+step;note=`↑ ${step} lb: you finished every set last time`}
-    else if(miss&&prevMiss){w=Math.max(minLoad(id),r5(lw*.9));note='↓ deload 10 %, rebuild'}
-    else{w=lw;note='same weight: finish every set to move up'}
-  }else{w=startLoad(id,hi);note='starting weight: it goes up each time you finish every set'}
+    const done=last.sets.every(x=>(x.r||0)>=(x.t||lo))&&last.sets.length>=(last.sets[0]?.n||1);
+    const sg=Math.max(0,...last.sets.map(x=>+x.s||0));
+    if(done&&sg&&lw<sg){w=Math.min(sg,lw+r5(step/2,true));note=w>lw?`↑ ${w-lw} lb: working back up to ${sg} lb`:`same weight`}
+    else if(done){w=lw+step;note=`↑ ${step} lb: you hit every rep at ${lw} lb`}
+    else{w=Math.max(minLoad(id),lw-step);note=w<lw?`↓ ${lw-w} lb: build up to it`:'same weight: hit every rep to move up'}
+  }else{w=null;note='First time: lift what feels right and log the weight on the rest screen.'}
   const unit=e.k==='db'?' lb each':' lb';
   return{txt:`${sets} × ${lo}–${hi}${w?` @ ${w}${unit}`:''}`,sets,lo,hi,w,kind:'load',note:w?note:'Pick a weight you can lift for the top of the range. It adjusts after you log it.'};
 }
@@ -3618,7 +3621,7 @@ function renderWF(){
 async function wfSave(patch){if(!col)return;const{id:_,...b}=wfDoc();await col.doc('wf_'+today()).set({...b,...patch,kind:'wf',date:today(),ts:Date.now()})}
 async function wfFinishLift(Wx){
   const{L,dow,n,D}=wfSteps(),W=Wx||wfDoc(),ex={};
-  L.forEach(x=>{const sets=((W.sets||{})[x.id]||[]).filter(v=>v&&v.r!=null).map(v=>({r:+v.r,...(v.w?{w:+v.w}:{}),t:x.hi||null,n:x.sets||null,...(/negatives/.test(x.txt)?{neg:1}:{})}));if(sets.length)ex[x.id]=sets});
+  L.forEach(x=>{const sets=((W.sets||{})[x.id]||[]).filter(v=>v&&v.r!=null).map(v=>({r:+v.r,...(v.w?{w:+v.w}:{}),t:x.hi||null,n:x.sets||null,...(v.s?{s:+v.s}:{}),...(/negatives/.test(x.txt)?{neg:1}:{})}));if(sets.length)ex[x.id]=sets});
   if(!Object.keys(ex).length)return;
   await col.doc('lift_'+today()).set({kind:'lift',date:today(),dow,day:dayNum(),phase:phaseOf(n),name:D.name,ex,ts:Date.now()});
   if(!of('workout').some(w=>w.date===today()&&w.source==='plan'))await col.doc().set({kind:'workout',source:'plan',date:today(),ts:Date.now(),type:D.type,min:D.min,name:D.name});
@@ -5101,7 +5104,7 @@ async function wpStepDone(s){const W=WP.W;if(WPDS){W.done=[...new Set([...(W.don
   if(s.id==='rope')await setC75(today(),{rope:true});if(s.id==='mile'&&!(dayData(today()).runMi>=1))await setC75(today(),{runMi:1});
   const{st}=wfSteps();if(s.x||W.done.length>=st.length)await wfFinishLift(W)}
 async function wpNext(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=stepMeta(s);wpStopT();WP.rlog=null;
-  try{if(s.x){const all=WP.W.sets=WP.W.sets||{},sets=all[s.id]=all[s.id]||[];sets[WP.k]={r:+WP.r,...(M.w!=null&&WP.w!=null?{w:+WP.w}:{})};WP.rlog={id:s.id,k:WP.k,u:M.kind==='time'?'Seconds':'Reps'};
+  try{if(s.x){const all=WP.W.sets=WP.W.sets||{},sets=all[s.id]=all[s.id]||[];sets[WP.k]={r:+WP.r,...(M.w!=null&&WP.w!=null?{w:+WP.w,s:+M.w}:{})};WP.rlog={id:s.id,k:WP.k,u:M.kind==='time'?'Seconds':'Reps'};
       if(WP.k+1<M.sets){await wfSave({sets:all,...(WP.W.quick?{quick:true}:{})});WP.k++;const v=sets[WP.k]||{};WP.r=v.r??M.target;WP.w=v.w??WP.w;wpStartRest(restFor(s),`Set ${WP.k+1} of ${M.sets}`);return}}
     await wpStepDone(s);const done=new Set(WP.W.done);let n=st.findIndex((q,i)=>i>WP.i&&!done.has(q.id));if(n<0)n=st.findIndex(q=>!done.has(q.id));
     if(n<0){wpDone();return}WP.i=n;wpSetK();const r=restFor(s);if(r)wpStartRest(r,st[n].t);else wpRender()}
@@ -5126,7 +5129,7 @@ $('#wp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t){
 let wpRSave=null;
 $('#wp').addEventListener('input',e=>{const t=e.target;if(t.id!=='wpRr'&&t.id!=='wpRw')return;const L=WP.rlog;if(!L)return;const all=WP.W.sets=WP.W.sets||{},arr=all[L.id]=all[L.id]||[],v=arr[L.k]=arr[L.k]||{};
   if(t.id==='wpRr'){if(t.value==='')delete v.r;else v.r=+t.value}else{if(t.value==='')delete v.w;else v.w=+t.value;const u=t.parentNode.querySelector('span');if(u)u.hidden=t.value===''}
-  clearTimeout(wpRSave);wpRSave=setTimeout(()=>{wfSave({sets:all,...(WP.W.quick?{quick:true}:{})}).catch(()=>{})},500)});
+  clearTimeout(wpRSave);wpRSave=setTimeout(async()=>{try{await wfSave({sets:all,...(WP.W.quick?{quick:true}:{})});if(!WPDS&&(WP.W.done||[]).includes(L.id))await wfFinishLift(WP.W)}catch(_){}},500)});
 /* closing a sheet over the player resumes its demo */
 
 /* coach marks */
