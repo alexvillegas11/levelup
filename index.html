@@ -2308,7 +2308,7 @@ const EX={
   row:{n:'One-arm dumbbell row',k:'db',comp:1},
   pulldown:{n:'Lat Pulldown',k:'cable',comp:1},
   facepull:{n:'Facepulls',k:'cable'},
-  curl:{n:'Dumbbell curls',k:'db'},
+  curl:{n:'Dumbbell Curls',k:'db'},
   rdelt:{n:'Reverse fly',k:'db'},
   broad:{n:'Broad jumps',k:'plyo'},
   pogo:{n:'Pogo hops → depth jumps',k:'plyo'},
@@ -2349,6 +2349,17 @@ Object.assign(EX,{
  altlunge:{n:'Alternating Lunges',k:'db',comp:1,lower:1,eq:['db'],g:'squat',m:['quads','glute max'],an:'squat'},
  arnold:{n:'Arnold Press',k:'db',comp:1,eq:['db','bench'],g:'vpush',m:['front delts','side delts','triceps'],an:'ohp'},
  flymach:{n:'Seated Chest Fly Machine',k:'cable',eq:['cable'],g:'fly',m:['middle chest','front delts'],an:'dbbench'},
+ cyr:{n:'Cable Y-Raises',k:'cable',eq:['cable'],g:'rear',m:['traps','rear delts'],an:'latr'},
+ plrow:{n:'Plate-Loaded Rows',k:'cable',comp:1,eq:['cable'],g:'hpull',m:['lats','rhomboids','biceps'],an:'row'},
+ rcfly:{n:'Reverse Cable Flies',k:'cable',eq:['cable'],g:'rear',m:['rear delts','traps'],an:'latr'},
+ rgpd:{n:'Reverse Grip Lat Pulldown',k:'cable',comp:1,eq:['cable'],g:'vpull',m:['lower lats','biceps'],an:'pulldown'},
+ skull:{n:'Skullcrushers',k:'bar',eq:['bar','bench'],g:'tri',m:['triceps'],an:'pushdown'},
+ sbpush:{n:'Straightbar Tricep Pushdown',k:'cable',eq:['cable'],g:'tri',m:['triceps'],an:'pushdown'},
+ ropeham:{n:'Rope Hammer Curls',k:'cable',eq:['cable'],g:'bi',m:['biceps','outer forearm'],an:'curl'},
+ preach:{n:'Preacher Curl Machine',k:'cable',eq:['cable'],g:'bi',m:['biceps'],an:'curl'},
+ incbb:{n:'Incline Barbell Bench Press',k:'bar',comp:1,eq:['bar','bench','rack'],g:'hpush',m:['upper chest','front delts','triceps'],an:'bbbench'},
+ incfly:{n:'Incline Cable Flies',k:'cable',eq:['cable'],g:'fly',m:['upper chest'],an:'dbbench'},
+ stair:{n:'Stairmaster',k:'time',eq:[],g:'core',m:['glute max','quads','calves'],an:'plank'},
  sapd:{n:'Straight Arm Lat-Pushdown',k:'cable',eq:['cable'],g:'vpull',m:['upper lats','lower lats'],an:'pulldown'},
  ugrow:{n:'Underhand Grip Cable Rows',k:'cable',comp:1,eq:['cable'],g:'hpull',m:['lower lats','rhomboids','biceps'],an:'row'},
  tbar:{n:'T-Bar Rows',k:'bar',comp:1,eq:['bar'],g:'hpull',m:['middle traps','rhomboids','lower lats'],an:'row'},
@@ -2412,7 +2423,14 @@ const DAYS=[
   {d:'Abs',name:'Abs and Cardio',type:'Cardio',min:60,ex:['kneeup','plank','toetouch','bicycle','scissors','legraise','heeltap','spdip','incwalk'],fx:{kneeup:[1,20,'Abs',30],plank:[1,60,'Abs',30,'t'],toetouch:[1,15,'Abs',30],bicycle:[1,30,'Abs',30],scissors:[1,20,'Abs',30],legraise:[1,15,'Abs',30],heeltap:[1,30,'Obliques',30],spdip:[2,20,'Obliques',30],incwalk:[1,1800,'Cardio',0,'t']},P:['upper abs','lower abs','obliques','quads'],S:['hip flexors','calves','serratus','hamstrings']},
   {d:'Arms',name:'Biceps and Triceps',type:'Strength',min:60,ex:['shcurl','ezcurl','bayes','dbskull','diamond','ropeoh'],fx:{shcurl:[3,12,'Biceps',90],ezcurl:[3,12,'Biceps',90],bayes:[3,12,'Biceps',90],dbskull:[3,12,'Triceps',90],diamond:[3,12,'Triceps',90],ropeoh:[3,12,'Triceps',90]},P:['biceps','triceps'],S:['outer forearm','inner forearm','front delts']},
   {d:'Legs',name:'Legs and Abs',type:'Strength',min:60,ex:['deadbug','revcrunch','rtwist','vscissor','dbdsquat','hipthrust','hamcurl','altlunge'],fx:{deadbug:[1,20,'Abs',30],revcrunch:[1,15,'Abs',30],rtwist:[2,30,'Abs',30],vscissor:[1,20,'Abs',30],dbdsquat:[3,12,'Glutes',90],hipthrust:[3,12,'Glutes',90],hamcurl:[4,12,'Hamstrings',90],altlunge:[3,12,'Quads',90]},P:['glute max','quads','hamstrings','lower abs'],S:['upper abs','obliques','calves','adductors']},
-  {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:60,ex:['ohp','arnold','latr','clat','bbbench','incdb','flymach'],fx:{ohp:[3,12,'Shoulders',90],arnold:[3,12,'Shoulders',90],latr:[3,12,'Shoulders',90],clat:[3,12,'Shoulders',90],bbbench:[3,12,'Chest',90],incdb:[3,12,'Chest',90],flymach:[3,12,'Chest',90]},P:['front delts','side delts','middle chest','upper chest'],S:['triceps','rear delts']}
+  {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:60,ex:['ohp','arnold','latr','clat','bbbench','incdb','flymach'],fx:{ohp:[3,12,'Shoulders',90],arnold:[3,12,'Shoulders',90],latr:[3,12,'Shoulders',90],clat:[3,12,'Shoulders',90],bbbench:[3,12,'Chest',90],incdb:[3,12,'Chest',90],flymach:[3,12,'Chest',90]},P:['front delts','side delts','middle chest','upper chest'],S:['triceps','rear delts']},
+  {d:'Back',name:'Back',type:'Strength',min:60,ex:['cyr','plrow','ugrow','rcfly','pulldown','rgpd'],fx:{cyr:[3,12,'Traps',90],plrow:[3,12,'Lats',90],ugrow:[3,12,'Lats',90],rcfly:[4,12,'Traps',90],pulldown:[3,12,'Lats',90],rgpd:[3,12,'Lats',90]},P:['upper lats','lower lats','traps','rear delts'],S:['rhomboids','biceps']},
+  {d:'Abs',name:'Abs and Cardio',type:'Cardio',min:60,ex:['mclimb','plank','bicycle','deadbug','toetouch','hlr','legraise','spdip','incwalk'],fx:{mclimb:[1,30,'Abs',30],plank:[1,60,'Abs',30,'t'],bicycle:[1,30,'Abs',30],deadbug:[1,20,'Abs',30],toetouch:[1,15,'Abs',30],hlr:[1,10,'Abs',30],legraise:[1,15,'Abs',30],spdip:[1,20,'Obliques',30],incwalk:[1,1800,'Cardio',0,'t']},P:['upper abs','lower abs','obliques'],S:['hip flexors','calves']},
+  {d:'Arms',name:'Biceps and Triceps',type:'Strength',min:60,ex:['skull','diamond','sbpush','curl','ropeham','preach'],fx:{skull:[3,12,'Triceps',90],diamond:[3,12,'Triceps',90],sbpush:[3,12,'Triceps',90],curl:[3,12,'Biceps',90],ropeham:[3,12,'Biceps',90],preach:[3,12,'Biceps',90]},P:['biceps','triceps'],S:['outer forearm','inner forearm']},
+  {d:'Legs',name:'Legs and Abs',type:'Strength',min:60,ex:['kneeup','toetouch','scissors','rtwist','squat','hipthrust','hamcurl','altlunge','legext'],fx:{kneeup:[2,15,'Abs',30],toetouch:[1,15,'Abs',30],scissors:[1,20,'Abs',30],rtwist:[1,30,'Abs',30],squat:[3,12,'Glutes',90],hipthrust:[3,12,'Glutes',90],hamcurl:[4,12,'Hamstrings',90],altlunge:[3,12,'Quads',90],legext:[3,12,'Quads',90]},P:['glute max','quads','hamstrings','lower abs'],S:['upper abs','obliques','calves']},
+  {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:60,ex:['dbbench','incbb','incfly','arnold','cfront','latr','clat'],fx:{dbbench:[3,12,'Chest',90],incbb:[3,12,'Chest',90],incfly:[3,12,'Chest',90],arnold:[3,12,'Shoulders',90],cfront:[3,12,'Shoulders',90],latr:[3,12,'Shoulders',90],clat:[3,12,'Shoulders',90]},P:['middle chest','upper chest','front delts','side delts'],S:['triceps']},
+  {d:'Back',name:'Back',type:'Strength',min:60,ex:['cyr','plrow','ugrow','rcfly','pulldown','rgpd'],fx:{cyr:[3,12,'Traps',90],plrow:[3,12,'Lats',90],ugrow:[3,12,'Lats',90],rcfly:[4,12,'Traps',90],pulldown:[3,12,'Lats',90],rgpd:[3,12,'Lats',90]},P:['upper lats','lower lats','traps','rear delts'],S:['rhomboids','biceps']},
+  {d:'Abs',name:'Abs and Cardio',type:'Cardio',min:60,ex:['bicycle','rtwist','vscissor','plank','heeltap','revcrunch','spdip','mclimb','stair'],fx:{bicycle:[1,30,'Abs',30],rtwist:[1,30,'Abs',30],vscissor:[1,20,'Abs',30],plank:[1,60,'Abs',30,'t'],heeltap:[1,40,'Obliques',30],revcrunch:[1,20,'Abs',30],spdip:[1,25,'Obliques',30],mclimb:[1,30,'Abs',30],stair:[1,1200,'Cardio',0,'t']},P:['upper abs','lower abs','obliques'],S:['glute max','calves']}
 ];
 const baseIdx=ds=>{ds=ds||today();const p=prog();if(p&&p.start){const n=dayNum(ds);return((n-1)%DAYS.length+DAYS.length)%DAYS.length}return(parseD(ds).getDay()+6)%DAYS.length};
 const TT_DAYS=[21,42,63,75],VT_DAYS=[1,14,28,42,56,70,75];
