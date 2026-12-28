@@ -1858,6 +1858,8 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
 .mwob:focus{outline:none}.mwob{display:block;width:100%;height:46px;margin-top:28px;border:0;border-radius:999px;background:#2c66f0;color:#fff;font:500 16.5px var(--f);letter-spacing:.03em;cursor:pointer}
 
 .sdr .th.ph{background:#111;overflow:hidden}.sdr .th.ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+#sch [data-sw]{-webkit-tap-highlight-color:transparent;transition:none!important;animation:none!important}#sch [data-sw]:active{transform:none!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -5357,12 +5359,17 @@ function schRender(){const el=$('#sch'),st=schStart(),BSw=BS&&!BS.missing?BS.w:2
    <h4>About your program</h4><p class="ab">Seventy-five days in three phases. Foundation (days 1–28) builds your base and technique. Build (29–56) adds load and volume. Peak (57–75) pushes speed, power and your best numbers. Workouts follow a 5-day body-part split on repeat: Legs and Abs, Chest and Shoulders, Back, Abs and Cardio, then Biceps and Triceps, so you hit Day 75 on arms. Abs and Cardio days alternate interval and tempo runs. Your weights rise when you hit the top of your reps, and every day includes your mile, 10,000 steps and jump rope.</p>
    <h4 style="color:#6b7280;font-weight:600;font-size:18px">Key benefits</h4>
    ${[['Visible muscle definition','Build and shape muscle with targeted training.',ICS.lift],['More strength','Lift heavier and do more reps as the weeks go on.','<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/>'],['Faster metabolism','Burn more calories, even at rest, as you add muscle.',IC.fire],['Faster mile','Your daily mile and runs push your pace down.',ICS.run],['Discipline that lasts','Seventy-five days with no misses builds the habit.','<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>']].map(k=>`<div class="kb"><i><svg viewBox="0 0 24 24">${k[2]}</svg></i><div><b>${k[0]}</b><span>${k[1]}</span></div></div>`).join('')}`;
-  el.innerHTML=`<div class="scht"><button type="button" id="schX" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>David's 75 Day Challenge Schedule</b><button type="button" id="schT" aria-label="Jump to this week"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M20 9H4.5M8 5.5 4.5 9 8 12.5M4 15h15.5M16 11.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  const __h=`<div class="scht"><button type="button" id="schX" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>David's 75 Day Challenge Schedule</b><button type="button" id="schT" aria-label="Jump to this week"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M20 9H4.5M8 5.5 4.5 9 8 12.5M4 15h15.5M16 11.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
    <div class="schm"><div class="schh"><div class="n">75</div><small>Full program schedule</small><h2>David's 75&nbsp;Day<br>Challenge</h2></div><div class="seg2"><button type="button" data-st="w" aria-pressed="${SCH.tab==='w'}">Workouts</button><button type="button" data-st="o" aria-pressed="${SCH.tab==='o'}">Overview</button></div>${body}</div>`;
-  const w=el.querySelector('[data-sw][aria-pressed=true]');if(w)w.scrollIntoView({inline:'center',block:'nearest'})}
+  if(schRender.keep&&el.querySelector('#schW')){const tmp=document.createElement('div');tmp.innerHTML=__h;
+    el.querySelectorAll('#schW [data-sw]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sw===SCH.wk)));
+    const oldRows=[...el.querySelectorAll('#schW ~ .sdr')],nw=[...tmp.querySelectorAll('#schW ~ .sdr')],anchor=el.querySelector('#schW');
+    let after=anchor;nw.forEach(r=>{after.after(r);after=r});oldRows.forEach(r=>r.remove());return}
+  el.innerHTML=__h;
+  const w=el.querySelector('[data-sw][aria-pressed=true]');if(w&&!schRender.keep){const c=w.parentElement;c.scrollLeft=Math.max(0,w.offsetLeft-(c.clientWidth-w.offsetWidth)/2)}}
 $('#sch').addEventListener('click',e=>{const t=e.target.closest('#schX,#schT,[data-st],[data-sw],[data-dsw],[data-sd]');if(!t)return;if(t.dataset.dsw){openDaySwap(t.dataset.dsw);return}
   if(t.id==='schX'){$('#sch').hidden=true;return}if(t.id==='schT'){SCH.wk=null;openSch();return}
-  if(t.dataset.st){SCH.tab=t.dataset.st;schRender();return}if(t.dataset.sw){SCH.wk=+t.dataset.sw;schRender();return}
+  if(t.dataset.st){SCH.tab=t.dataset.st;schRender();return}if(t.dataset.sw){const m=$('#sch .schm'),y=m?m.scrollTop:0,c=t.parentElement,x=c?c.scrollLeft:0;SCH.wk=+t.dataset.sw;schRender.keep=1;schRender();schRender.keep=0;const m2=$('#sch .schm');if(m2)m2.scrollTop=y;const c2=$('#sch [data-sw]')?.parentElement;if(c2)c2.scrollLeft=x;return}
   if(t.dataset.sd){openWO(t.dataset.sd)}});
 document.addEventListener('click',e=>{if(e.target.closest('#hSch'))openSch()});
 
