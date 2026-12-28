@@ -769,7 +769,11 @@ html,body,button,a,input,select,textarea,label,.slide,.card{touch-action:manipul
 .hprog i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}.hprog i b{display:block;height:100%;background:var(--lime)}
 .hprog em{font-style:normal;color:var(--lime)}
 /* countdown */
-.cdw{border-radius:24px;background:#2457e6;padding:8px 8px 12px;margin:0 0 16px}
+.cdw{border-radius:24px 24px 0 0;background:#2b64f1;padding:12px 12px 14px;margin:0}
+.cdw h4{margin:0 0 9px;text-align:center;color:#fff;font:600 15px var(--f);letter-spacing:.01em}.cdw h4 b{color:#e7f443;font-weight:700}
+.cdg{display:grid;grid-template-columns:repeat(4,1fr);border-radius:18px;background:#0d2660;padding:12px 0 10px}
+.cdg div{display:flex;flex-direction:column;align-items:center;gap:3px;border-left:1px solid rgba(255,255,255,.16)}.cdg div:first-child{border:0}
+.cdg b{font:700 30px/1 var(--f);color:#e7f443;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.cdg span{font:600 10.5px var(--f);color:#fff;text-transform:uppercase;letter-spacing:.08em}
 .cdw .cdi{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:18px;background:#0d2660;padding:12px 16px;color:#fff}
 .cdw .cdi small{display:block;color:var(--lime);font:700 14.5px var(--f)}.cdw .cdi span{font:500 13.5px var(--f);opacity:.9}
 .cdw .cdi b{font:800 18px var(--f);color:var(--lime);white-space:nowrap;letter-spacing:.01em}
@@ -1860,6 +1864,12 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
 .sdr .th.ph{background:#111;overflow:hidden}.sdr .th.ph img{width:100%;height:100%;object-fit:cover;display:block}
 
 #sch [data-sw]{-webkit-tap-highlight-color:transparent;transition:none!important;animation:none!important}#sch [data-sw]:active{transform:none!important}
+
+.htop .cdw h4{margin:2px 0 10px;text-align:center;color:#fff;font:600 15.5px var(--f)}.htop .cdw h4 b{color:var(--lime);font-weight:700}
+.htop .cdg{display:grid;grid-template-columns:repeat(4,1fr);border-radius:20px;background:#102a6b;padding:13px 0 11px;margin:0 0 12px}
+.htop .cdg div{display:flex;flex-direction:column;align-items:center;gap:4px;border-left:1px solid rgba(255,255,255,.14)}.htop .cdg div:first-child{border:0}
+.htop .cdg b{font:700 30px/1 var(--f);color:var(--lime);font-variant-numeric:tabular-nums}
+.htop .cdg span{font:600 10.5px var(--f);color:#fff;text-transform:uppercase;letter-spacing:.08em}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4431,8 +4441,8 @@ function renderHome(){const el=$('#hWork');if(!el)return;setTimeout(checkMissed,
   el.innerHTML=`<div class="hxw"><span class="hneon">LEVEL UP</span><span class="hneon h2n">LEVEL UP</span><svg class="hbig" viewBox="0 0 24 24">${IC.dumb}</svg><i class="hrack"></i></div>
    <button class="hsch" type="button" id="hSch" aria-label="Full schedule"><svg viewBox="0 0 24 24" width="34" height="34"><rect x="3" y="4.5" width="18" height="16.5" rx="3.2" fill="#fff"/><rect x="6.6" y="2.5" width="2.4" height="4.4" rx="1.2" fill="#fff" stroke="#0b1636" stroke-width="1.2"/><rect x="15" y="2.5" width="2.4" height="4.4" rx="1.2" fill="#fff" stroke="#0b1636" stroke-width="1.2"/><g fill="#0b1636"><rect x="6.3" y="10.5" width="2.8" height="2.6" rx=".7"/><rect x="10.6" y="10.5" width="2.8" height="2.6" rx=".7"/><rect x="14.9" y="10.5" width="2.8" height="2.6" rx=".7"/><rect x="6.3" y="14.8" width="2.8" height="2.6" rx=".7"/><rect x="10.6" y="14.8" width="2.8" height="2.6" rx=".7"/></g></svg></button>
    <button class="hmore" type="button" id="hMore" aria-label="Workout options"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="5" r="2.1" fill="#fff"/><circle cx="12" cy="12" r="2.1" fill="#fff"/><circle cx="12" cy="19" r="2.1" fill="#fff"/></svg></button>
-   <div class="hcap">${PZ?`<div class="hpzp"><b>${PZ.pct}%</b>Progress</div>`:''}<small>Today's Workout Plan</small><h2>${PZ?`Day ${PZ.n}: ${esc(PZ.D.name)}`:pre?'Welcome to Level Up':esc(D.name)}</h2>
-   <div class="hm2">${PZ?`<span>Week ${Math.ceil(PZ.n/7)}</span><i></i><span>Day ${PZ.n}</span><i></i>`:`<span>${D.min} mins</span><i></i>`}<b>David's 75 Day Challenge</b></div>
+   <div class="hcap">${PZ?`<div class="hpzp"><b>${PZ.pct}%</b>Progress</div>`:''}<small>Today's Workout Plan</small><h2>${PZ?`Day ${PZ.n}: ${esc(PZ.D.name)}`:`Day ${pre?1:Math.max(1,n||1)}: ${esc((pre?DAYS[0]:D).name)}`}</h2>
+   <div class="hm2">${(N=>`<span>Week ${Math.ceil(N/7)}</span><i></i><span>Day ${N}</span><i></i>`)(PZ?PZ.n:pre?1:Math.max(1,n||1))}<b>David's 75 Day Challenge</b></div>
    <div class="hprog">Progress<i><b style="width:${cl(nn/75*100,0,100)}%"></b></i><em>Day ${nn}/75</em></div></div>
    ${PZ?'<i class="hpzb"></i>':''}<button class="hgo${all?' done':''}${PZ?' rs':''}" type="button" id="hGo"${PZ?` data-rs="${PZ.ds||''}"`:''}>${all?'Done for today ✓':PZ?'Resume':'Let\u2019s Start'}${all?'':'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button>`;
   {const h=el.querySelector('.hcap h2');if(h){h.style.fontSize='';requestAnimationFrame(()=>{let f=34;while(h.scrollWidth>h.clientWidth+1&&f>24){f--;h.style.setProperty('font-size',f+'px','important')}})}}
@@ -4755,8 +4765,8 @@ function openCP(){let el=$('#cpk');if(!el){el=document.createElement('div');el.c
 /* ===== countdown to Day 1 ===== */
 let CDIV=null;
 function renderCd(){const el=$('#hCd');if(!el)return;const p=prog();$('#hTop')?.classList.toggle('cd',!!(p&&p.start&&p.start>today()));if(!p||!p.start||p.start<=today()){el.innerHTML='';clearInterval(CDIV);CDIV=null;return}
-  const tick=()=>{const ms=parseD(p.start)-new Date();if(ms<=0){renderCd();return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sx=Math.floor(ms/1e3)%60,b=$('#cdT');if(b)b.textContent=`${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(sx).padStart(2,'0')}s`};
-  el.innerHTML=`<div class="cdw"><div class="cdi"><div><small>${p.start.slice(5)==='01-01'?'New Year’s Challenge':'75 Day Challenge'}</small><span>Starts In</span></div><b id="cdT"></b></div><p>Complete First Workout &amp; Earn <span class="cdf">${SECOIN}</span><b>${fmt(SE_FIRST)} Sweat Equity</b></p></div>`;tick();if(!CDIV)CDIV=setInterval(tick,1000)}
+  const tick=()=>{const ms=parseD(p.start)-new Date();if(ms<=0){renderCd();return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sx=Math.floor(ms/1e3)%60;[d,h,m,sx].forEach((v,k)=>{const b=document.getElementById('cdT'+k);if(b&&b.textContent!==String(v))b.textContent=v})};
+  el.innerHTML=`<div class="cdw"><h4><b>${p.start.slice(5)==='01-01'?'New Year’s Challenge':'75 Day Challenge'}</b> Starts In</h4><div class="cdg">${['Days','Hours','Minutes','Seconds'].map((l,k)=>`<div><b id="cdT${k}"></b><span>${l}</span></div>`).join('')}</div></div>`;tick();if(!CDIV)CDIV=setInterval(tick,1000)}
 
 
 document.addEventListener('click',e=>{if(!e.target.closest('#hMore'))return;let m=$('#hmo');
