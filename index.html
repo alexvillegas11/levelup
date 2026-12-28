@@ -2355,18 +2355,22 @@ function presc(id,n){
     const hard=tgt>(ph===1?15:12);
     return{txt:`${sets} × ${tgt}${hard?' · add a 10 lb vest or harder version':''}`,sets,lo:tgt,hi:tgt,kind:'bw',target:tgt};
   }
-  const comp=!!e.comp,R=comp?[[3,8,12],[4,6,8],[5,4,6]][ph-1]:[[3,12,15],[3,10,12],[3,8,12]][ph-1],[sets,lo,hi]=R,inc=e.lower?.05:.025;
-  /* progressive overload, driven by what you actually log:
-     first time = no suggestion (you enter what you lifted); after that the suggestion builds on your last logged weight:
-     every rep hit -> +1 step, any reps missed -> -1 step. Logging less than suggested lowers the next suggestion automatically. */
+  /* rep ranges (double progression): big lifts 8–10, smaller lifts 10–12 */
+  const comp=!!e.comp,R=comp?[3,8,10]:[3,10,12],[sets,lo,hi]=R,inc=e.lower?.05:.025;
+  /* progressive overload with a rep range (driven by what you log):
+     first time = no suggestion; then from your last logged weight:
+     every set at the top of the range -> add weight; any set below the bottom -> drop weight; otherwise stay.
+     If you lifted less than suggested and hit the top, come back up no higher than the old suggestion. */
   let w=null,note='';
-  const step=loadStep(id),wl=last?last.sets.map(x=>+x.w||0).filter(Boolean):[],lw=wl.length?Math.max(...wl):0;
+  const step=loadStep(id),down=e.k==='db'&&!e.comp&&!e.lower?2.5:5,wl=last?last.sets.map(x=>+x.w||0).filter(Boolean):[],lw=wl.length?Math.max(...wl):0;
   if(last&&lw){
-    const done=last.sets.every(x=>(x.r||0)>=(x.t||lo))&&last.sets.length>=(last.sets[0]?.n||1);
+    const tp=x=>x.t||hi,bt=x=>x.lo||(x.t&&x.t<=10?x.t-2:x.t?x.t-2:lo),need=last.sets[0]?.n||1;
+    const top=last.sets.length>=need&&last.sets.every(x=>(x.r||0)>=tp(x)),below=last.sets.some(x=>(x.r||0)<bt(x));
     const sg=Math.max(0,...last.sets.map(x=>+x.s||0));
-    if(done&&sg&&lw<sg){w=Math.min(sg,lw+r5(step/2,true));note=w>lw?`↑ ${w-lw} lb: working back up to ${sg} lb`:`same weight`}
-    else if(done){w=lw+step;note=`↑ ${step} lb: you hit every rep at ${lw} lb`}
-    else{w=Math.max(minLoad(id),lw-step);note=w<lw?`↓ ${lw-w} lb: build up to it`:'same weight: hit every rep to move up'}
+    if(top&&sg&&lw<sg){w=Math.min(sg,lw+r5(step/2,true));note=w>lw?`↑ ${w-lw} lb: working back up to ${sg} lb`:'same weight'}
+    else if(top){const fail=H.slice(1,5).map(h=>Math.max(0,...h.sets.map(x=>+x.w||0))).find(v=>v>lw);w=fail?Math.min(lw+step,fail):lw+step;note=`↑ ${w-lw} lb: you hit ${hi} reps on every set at ${lw} lb`}
+    else if(below){w=Math.max(minLoad(id),lw-down);note=w<lw?`↓ ${lw-w} lb: you dropped under ${lo} reps, build back up`:'same weight'}
+    else{w=lw;note=`same weight: get all sets to ${hi} reps to move up`}
   }else{w=null;note='First time: lift what feels right and log the weight on the rest screen.'}
   const unit=e.k==='db'?' lb each':' lb';
   return{txt:`${sets} × ${lo}–${hi}${w?` @ ${w}${unit}`:''}`,sets,lo,hi,w,kind:'load',note:w?note:'Pick a weight you can lift for the top of the range. It adjusts after you log it.'};
@@ -2491,7 +2495,7 @@ function openCap(){
 
 /* today's session + logger */
 function sessionList(dow,n,ds){const FX=DAYS[dow].fx||{};return DAYS[dow].ex.map(o=>{const r=resolveEx(o,ds),p=presc(r.id,n),f=FX[o];let x={id:r.id,orig:o,auto:!!r.auto,swapped:!!r.swapped,...p};
-  if(f){const[sets,reps,lab,rest]=f,kind=p.kind==='load'?'load':'bw';x={...x,kind,sets,lo:reps,hi:reps,target:reps,lab,rest,txt:`${sets} × ${reps}${kind==='load'&&p.w?' · '+p.w+' lb':''}`}}return x})}
+  if(f){const[sets,reps,lab,rest]=f,kind=p.kind==='load'?'load':'bw',lo=kind==='load'?p.lo:reps,hi=kind==='load'?p.hi:reps;x={...x,kind,sets,lo,hi,target:hi,lab,rest,txt:`${sets} × ${lo===hi?hi:lo+'–'+hi}${kind==='load'&&p.w?' · '+p.w+' lb':''}`}}return x})}
 function renderSession(){
   const dow=dayIdx(),D=DAYS[dow],n=Math.max(1,dayNum()||1),started=!!prog()?.start,rp=runPlan(n,dow),lg=items.find(i=>i.id==='lift_'+today());
   const inj=injuries().map(i=>i.region),hit=[...D.P,...D.S].filter(r=>inj.includes(r));
@@ -3621,7 +3625,7 @@ function renderWF(){
 async function wfSave(patch){if(!col)return;const{id:_,...b}=wfDoc();await col.doc('wf_'+today()).set({...b,...patch,kind:'wf',date:today(),ts:Date.now()})}
 async function wfFinishLift(Wx){
   const{L,dow,n,D}=wfSteps(),W=Wx||wfDoc(),ex={};
-  L.forEach(x=>{const sets=((W.sets||{})[x.id]||[]).filter(v=>v&&v.r!=null).map(v=>({r:+v.r,...(v.w?{w:+v.w}:{}),t:x.hi||null,n:x.sets||null,...(v.s?{s:+v.s}:{}),...(/negatives/.test(x.txt)?{neg:1}:{})}));if(sets.length)ex[x.id]=sets});
+  L.forEach(x=>{const sets=((W.sets||{})[x.id]||[]).filter(v=>v&&v.r!=null).map(v=>({r:+v.r,...(v.w?{w:+v.w}:{}),t:x.hi||null,lo:x.lo||null,n:x.sets||null,...(v.s?{s:+v.s}:{}),...(/negatives/.test(x.txt)?{neg:1}:{})}));if(sets.length)ex[x.id]=sets});
   if(!Object.keys(ex).length)return;
   await col.doc('lift_'+today()).set({kind:'lift',date:today(),dow,day:dayNum(),phase:phaseOf(n),name:D.name,ex,ts:Date.now()});
   if(!of('workout').some(w=>w.date===today()&&w.source==='plan'))await col.doc().set({kind:'workout',source:'plan',date:today(),ts:Date.now(),type:D.type,min:D.min,name:D.name});
@@ -4914,7 +4918,7 @@ const mmss2=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padSt
 function stepMeta(s){const x=s.x;if(!x){const r=String(s.rx||'');let big='Go',unit='';
     if(s.id==='mile'){big='1';unit='Mile'}else if(s.id==='run'){const m=r.match(/([\d.]+)\s*mi/);big=m?m[1]:'Run';unit=m?'Miles':''}else if(s.id==='rope'){const m=r.match(/(\d+)\s*rounds?/);big=m?m[1]:'Rope';unit=m?'Rounds':''}else if(s.id==='mob'){big='15';unit='Minutes'}
     return{sets:1,big,unit,kind:'step'}}
-  const tgt=x.target??x.hi??+((String(x.txt).match(/×\s*(\d+)/)||[])[1]||10);return{sets:x.sets||3,target:tgt,unit:x.kind==='time'?'Seconds':'Reps',w:x.kind==='load'?x.w:null,kind:x.kind}}
+  const tgt=x.target??x.hi??+((String(x.txt).match(/×\s*(\d+)/)||[])[1]||10);return{sets:x.sets||3,target:tgt,lo:x.lo??tgt,hi:x.hi??tgt,unit:x.kind==='time'?'Seconds':'Reps',w:x.kind==='load'?x.w:null,kind:x.kind}}
 function muscleOf(s){if(s.x&&s.x.lab)return s.x.lab;if(!s.x)return s.id==='rope'?'Conditioning':s.id==='mob'?'Mobility':'Cardio';const m=EX[s.id]?.m;return m&&m[0]?NICE(m[0]):'Strength'}
 function icOf(s){return s.id==='rope'?ICS.rope:(s.id==='mile'||s.id==='run'||s.id==='walk')?ICS.run:(EX[s.id]?.g==='core'||EX[s.id]?.k==='time')?ICS.core:ICS.lift}
 let WODS=null;
@@ -4976,7 +4980,7 @@ const EXIMG={mclimb:'ex_mclimb.png'};let WPDS=null;const exImg=x=>EXIMG[x.id]||E
 function openWO(ds){const p0=prog();if(!ds&&p0&&p0.start&&p0.start>today())ds=p0.start;ds=ds&&ds!==today()?ds:null;WODS=ds;const{st,D}=ds?stepsFor(ds):wfSteps(),W=ds?{}:wfDoc(),done=new Set(ds?(dayData(ds).workout?st.map(x=>x.id):[]):(W.done||[])),p=prog(),dn=dayNum(ds||today()),el=$('#wo');
   const sets=st.reduce((a,x)=>a+stepMeta(x).sets,0),tip=(()=>{try{return!localStorage.getItem('lu_wotip')}catch(_){return false}})(),inR=p&&p.start&&dn>=1&&dn<=75,pre=ds&&ds>today();
   const P=items.find(i=>i.id==='profile')||{},av=P.avatar?`<img src="${P.avatar}" alt="">`:`<span>${esc((P.name||'D')[0].toUpperCase())}</span>`;
-  const meta=(x,M)=>M.kind==='step'?esc(x.rx):`${M.sets} Set${M.sets===1?'':'s'}<i>•</i>${M.kind==='time'?M.target+' Seconds':M.target+' Reps'}${M.w?`<i>•</i>${M.w} lb`:''}`;
+  const meta=(x,M)=>M.kind==='step'?esc(x.rx):`${M.sets} Set${M.sets===1?'':'s'}<i>•</i>${M.kind==='time'?M.target+' Seconds':(M.lo<M.hi?M.lo+'–'+M.hi:M.target)+' Reps'}${M.w?`<i>•</i>${M.w} lb`:''}`;
   el.innerHTML=`<button class="wob2 l" type="button" id="woX" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="wob2 r" type="button" id="woM" aria-label="Training location"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></button>
   <div class="wosc" id="woSc"><div class="wohd2"><h2>${inR?`Day ${dn}: `:''}${esc(D.name)}</h2><p>${inR?`<span>Week ${Math.ceil(dn/7)}</span><i>•</i><span>Day ${dn}</span><i>•</i>`:''}<b>David's 75 Day Challenge</b></p></div>
    <div class="wobd2"><div class="wotr"><span class="wota">${av}</span><b>David</b><em>Level Up Trainer</em></div>
@@ -5006,7 +5010,7 @@ function wpRender(){const{st}=wfSteps(),s=st[WP.i],el=$('#wp');if(!s){wpDone();r
    <div class="wpside">${s.x?`<button class="wpi" type="button" id="wpSw" aria-label="Swap exercise"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M20 9H4.5M8 5.5 4.5 9 8 12.5M4 15h15.5M16 11.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}<button class="wpi" type="button" id="wpQ" aria-label="Workout queue"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="4" y="5" width="16" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="wpset">Set<span><b>${WP.k+1}</b><em>/${M.sets}</em></span></div></div>
    ${s.x&&!exVid(s)?`<button class="wpaddv" type="button" id="wpAddV"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add demo video</button>`:''}<button class="wpname" type="button" id="wpNm" style="border:0;background:none;color:#fff;text-align:left;padding:0;cursor:pointer">${esc(s.t)}${M.w!=null&&WP.w!=null?`<small>${WP.w} lb</small>`:''}${M.kind==='step'?`<em>${esc(s.rx)}</em>`:''}</button>${WP.rest>0?wpRestHTML(st):''}</div>
    <div class="wpctl"><button class="wpnav" type="button" id="wpPrev" aria-label="Back" ${WP.i===0&&WP.k===0?'disabled':''}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></svg></button>
-   ${WP.rest>0?`<button class="wpqp" type="button" id="wpQ3"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="5" width="16" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Queue</button>`:`<button class="wpnum" type="button" id="wpNum"><b>${big}</b><span>${M.unit}${M.kind==='time'?(WP.tl?' left':' · tap to start'):''}</span></button>`}
+   ${WP.rest>0?`<button class="wpqp" type="button" id="wpQ3"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="5" width="16" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Queue</button>`:`<button class="wpnum" type="button" id="wpNum"><b>${big}</b><span>${M.unit}${M.kind==='time'?(WP.tl?' left':' · tap to start'):M.lo<M.hi?` · ${M.lo}–${M.hi}`:''}</span></button>`}
    <button class="wpnav" type="button" id="wpNext" aria-label="Done, next"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M18 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M5 5l10 7-10 7z" fill="currentColor"/></svg></button></div>
    ${WP.paused?`<div class="wpps" id="wpPs"><button class="wpi wpx wpx2" type="button" id="wpX2" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="wppc2"><h2>Paused</h2><button type="button" id="wpPlay" aria-label="Play"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M6.5 3v18l15-9z" fill="#0d63f3"/></svg></button><span>Play</span></div><button class="wpdet" type="button" id="wpDet"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7.4" r="1.3" fill="currentColor"/><path d="M12 10.8v6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Exercise Details</button></div>`:''}`;
   wpDemo(s);wpPauseMedia()}
@@ -5089,7 +5093,7 @@ function wpExitAsk(){const{st}=wfSteps(),done=new Set(WP.W.done||[]);if(st.lengt
     if(b.id==='wpExLose'){close();if(WPDS)setPrevRun(null);else{try{await wfSave({done:[],sets:{}})}catch(_){}try{localStorage.removeItem('lu_wpst')}catch(_){}}WPDS=null;WP.paused=false;wpClose();return}}}
 function wpRestHTML(st){const s=st[WP.i];if(!s)return'';const M=stepMeta(s),V=exVid(s),I=exImg(s),L=WP.rlog,sv=L?((WP.W.sets||{})[L.id]||[])[L.k]||{}:{};
   const th=V&&V.thumb?`<img src="${V.thumb}" alt="">`:I?`<img src="${I}" alt="" class="im">`:`<svg viewBox="0 0 24 24">${icOf(s)}</svg>`;
-  const amt=M.kind==='step'?esc(s.rx||''):`${WP.r??M.target} ${M.kind==='time'?'seconds':'reps'}${M.w!=null&&WP.w!=null?` · ${WP.w} lbs`:''}`;
+  const amt=M.kind==='step'?esc(s.rx||''):`${M.kind!=='time'&&M.lo<M.hi?M.lo+'–'+M.hi:(WP.r??M.target)} ${M.kind==='time'?'seconds':'reps'}${M.w!=null&&WP.w!=null?` · ${WP.w} lbs`:''}`;
   return`<div class="wprest"><div class="rnx"><span class="rth">${th}</span><div class="rtx"><small>Next</small><b>${esc(s.t)}</b><em>${amt}</em></div>${M.kind!=='step'?`<div class="rset">Set<span>${WP.k+1}/${M.sets}</span></div>`:''}</div>
    <div class="rmid"><h3>REST</h3><b id="wpRt">${mmssR(WP.rest)}</b></div>
    ${L?`<div class="rtrk"><p>Track Your Progress</p><label class="rin"><input id="wpRr" type="number" inputmode="numeric" value="${sv.r??''}" aria-label="${L.u} done"><span>${L.u}</span></label><label class="rin"><input id="wpRw" type="number" inputmode="decimal" step="any" value="${sv.w??''}" placeholder="Enter Weight Lifted" aria-label="Weight lifted"><span${sv.w!=null?'':' hidden'}>lbs</span></label></div>`:''}</div>`}
