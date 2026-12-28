@@ -2303,6 +2303,13 @@ const lifts=()=>of('lift').slice().sort((a,b)=>a.date<b.date?1:-1);
 function histFor(id){return lifts().filter(l=>l.ex&&l.ex[id]&&l.ex[id].length).map(l=>({date:l.date,phase:l.phase||phaseOf(dayNum(l.date)),sets:l.ex[id]}))}
 function e1rmFor(id){const p=prog(),c=p?.cap?.[id];let best=c&&c.w&&c.r?epley(c.w,c.r):0;for(const h of histFor(id))for(const s of h.sets)if(s.w&&s.r)best=Math.max(best,epley(s.w,s.r));return best}
 
+
+/* ===== progressive overload helpers ===== */
+const BW_NOW=()=>{try{const W=seWeights();if(W.length)return W[W.length-1][1]}catch(_){}const P=items.find(i=>i.id==='profile')||{};return +P.weight||+P.w||180};
+const START_RATIO={squat:.25,trapdl:.35,deadlift:.35,rdl:.25,bbbench:.25,hipthrust:.35,legpress:.5,hamcurl:.15,legext:.15,ham:.15,stepup:.08,bss:.07,revlunge:.07,goblet:.15,dbrdl:.12,calf:.08,seatcalf:.2,dbbench:.12,dbfloor:.1,ohp:.08,mpress:.25,latr:.03,rdelt:.03,trix:.07,curl:.06,hammer:.07,row:.12,dbrow2:.1,dbpullover:.1,pulldown:.3,cablerow:.3,facepull:.15,pushdown:.15};
+function minLoad(id){const e=EX[id]||{};return e.k==='bar'?45:e.k==='db'?5:10}
+function loadStep(id){const e=EX[id]||{};if(e.k==='bar')return e.lower?10:5;if(e.k==='db')return e.comp||e.lower?5:2.5;return e.lower?10:5}
+function startLoad(id,hi){const e1=e1rmFor(id);if(e1)return Math.max(minLoad(id),r5(e1/(1+((hi||10)+2)/30)));const e=EX[id]||{},r=START_RATIO[id]??(e.k==='bar'?.25:e.k==='db'?.08:.2);return Math.max(minLoad(id),r5(BW_NOW()*r))}
 /* set/rep/weight prescription with double progression */
 function presc(id,n){
   const e=EX[id],ph=phaseOf(Math.max(1,n)),p=prog(),cap=p?.cap?.[id],H=histFor(id),last=H[0];
@@ -2323,13 +2330,15 @@ function presc(id,n){
     return{txt:`${sets} × ${tgt}${hard?' · add a 10 lb vest or harder version':''}`,sets,lo:tgt,hi:tgt,kind:'bw',target:tgt};
   }
   const comp=!!e.comp,R=comp?[[3,8,12],[4,6,8],[5,4,6]][ph-1]:[[3,12,15],[3,10,12],[3,8,12]][ph-1],[sets,lo,hi]=R,inc=e.lower?.05:.025;
+  /* progressive overload: start light, add weight every session you finish all sets; two missed sessions in a row = 10 % deload */
   let w=null,note='';
-  if(last&&last.phase===ph&&last.sets[0]?.w){
-    const lw=last.sets[0].w,allTop=last.sets.length>=sets&&last.sets.every(s=>(s.r||0)>=hi),miss=last.sets.some(s=>(s.r||0)<lo),prevMiss=H[1]&&H[1].phase===ph&&H[1].sets.some(s=>(s.r||0)<lo);
-    if(allTop){const best=Math.max(...last.sets.map(s=>s.w&&s.r?epley(s.w,s.r):0)),fit=best?r5(best/(1+hi/30)):0,step=Math.max(r5(lw*(1+inc),true),lw+(lw<25?2.5:5));w=Math.max(step,fit);note=w>step?`↑ ${w-lw} lb: last time was too easy (${last.sets.map(s=>s.r).join('/')} reps)`:'↑ you hit every rep last time'}
-    else if(miss&&prevMiss){w=r5(lw*.9);note='↓ deload 10 %, rebuild'}
-    else{w=lw;note=`same weight, beat last time: ${last.sets.map(s=>s.r).join('/')} reps`}
-  }else{const e1=e1rmFor(id);if(e1){w=r5(e1/(1+(hi+2)/30));note=last?'new phase, reset from your strength':'from your starting numbers'}}
+  const step=loadStep(id),lw=last?.sets?.find(x=>x.w)?.w;
+  if(last&&lw){
+    const need=last.sets[0]?.n||sets,done=last.sets.length>=need&&last.sets.every(x=>(x.r||0)>=(x.t||lo)),miss=!done,prevLw=H[1]?.sets?.find(x=>x.w)?.w,prevMiss=H[1]&&prevLw&&!(H[1].sets.length>=(H[1].sets[0]?.n||sets)&&H[1].sets.every(x=>(x.r||0)>=(x.t||lo)));
+    if(done){w=lw+step;note=`↑ ${step} lb: you finished every set last time`}
+    else if(miss&&prevMiss){w=Math.max(minLoad(id),r5(lw*.9));note='↓ deload 10 %, rebuild'}
+    else{w=lw;note='same weight: finish every set to move up'}
+  }else{w=startLoad(id,hi);note='starting weight: it goes up each time you finish every set'}
   const unit=e.k==='db'?' lb each':' lb';
   return{txt:`${sets} × ${lo}–${hi}${w?` @ ${w}${unit}`:''}`,sets,lo,hi,w,kind:'load',note:w?note:'Pick a weight you can lift for the top of the range. It adjusts after you log it.'};
 }
@@ -3583,7 +3592,7 @@ function renderWF(){
 async function wfSave(patch){if(!col)return;const{id:_,...b}=wfDoc();await col.doc('wf_'+today()).set({...b,...patch,kind:'wf',date:today(),ts:Date.now()})}
 async function wfFinishLift(Wx){
   const{L,dow,n,D}=wfSteps(),W=Wx||wfDoc(),ex={};
-  L.forEach(x=>{const sets=((W.sets||{})[x.id]||[]).filter(v=>v&&v.r!=null).map(v=>({r:+v.r,...(v.w?{w:+v.w}:{}),t:x.hi||null,...(/negatives/.test(x.txt)?{neg:1}:{})}));if(sets.length)ex[x.id]=sets});
+  L.forEach(x=>{const sets=((W.sets||{})[x.id]||[]).filter(v=>v&&v.r!=null).map(v=>({r:+v.r,...(v.w?{w:+v.w}:{}),t:x.hi||null,n:x.sets||null,...(/negatives/.test(x.txt)?{neg:1}:{})}));if(sets.length)ex[x.id]=sets});
   if(!Object.keys(ex).length)return;
   await col.doc('lift_'+today()).set({kind:'lift',date:today(),dow,day:dayNum(),phase:phaseOf(n),name:D.name,ex,ts:Date.now()});
   if(!of('workout').some(w=>w.date===today()&&w.source==='plan'))await col.doc().set({kind:'workout',source:'plan',date:today(),ts:Date.now(),type:D.type,min:D.min,name:D.name});
