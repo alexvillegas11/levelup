@@ -1758,6 +1758,9 @@ body.on-prog .top{display:none!important}
 
 /* fixed header-sized dark block behind the player: iOS tints the status strip from fixed top elements */
 #wpTint{position:fixed;left:0;right:0;top:0;height:64px;background:#0e0e0e;z-index:78;pointer-events:none}
+
+/* player is scrollable by 1px so it can nudge iOS into re-tinting the status strip */
+.wp{overflow-y:auto!important;overscroll-behavior:none}.wp::after{content:'';position:absolute;left:0;top:100%;width:1px;height:2px;pointer-events:none}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4882,7 +4885,7 @@ const markStarted=()=>{try{localStorage.setItem('lu_wpst',today())}catch(_){}};
 const startedToday=()=>{try{return localStorage.getItem('lu_wpst')===today()}catch(_){return false}};
 (()=>{const f=()=>{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const b=sa&&screen.height?screen.height:innerHeight;document.documentElement.style.setProperty('--wpbase',b+'px')};f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300))})();
 /* black status-bar area while the workout screens are open */
-(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));{const wpO=!!($('#wp')&&!$('#wp').hidden);let t=document.getElementById('wpTint');if(wpO&&!t){t=document.createElement('div');t.id='wpTint';document.body.appendChild(t)}else if(!wpO&&t)t.remove()}const old=null;if(old){const o=old.dataset.o||old.content,want=on?'#0a0a0a':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}};
+(()=>{if(!$('#sbBar')){const b=document.createElement('div');b.id='sbBar';document.body.prepend(b)}const sync=()=>{const on=['#wo','#wp'].some(q=>{const e=$(q);return e&&!e.hidden});document.documentElement.classList.toggle('blk',on);document.documentElement.classList.toggle('wpon',!!($('#wp')&&!$('#wp').hidden));{const wpO=!!($('#wp')&&!$('#wp').hidden);let t=document.getElementById('wpTint');if(wpO&&!t){t=document.createElement('div');t.id='wpTint';document.body.appendChild(t);const W=$('#wp');requestAnimationFrame(()=>{W.scrollTop=2;requestAnimationFrame(()=>{W.scrollTop=0;setTimeout(()=>{W.scrollTop=1;requestAnimationFrame(()=>W.scrollTop=0)},250)})})}else if(!wpO&&t)t.remove()}const old=null;if(old){const o=old.dataset.o||old.content,want=on?'#0a0a0a':o;if(old.content!==want){const m=document.createElement('meta');m.name='theme-color';m.content=want;m.dataset.o=o;old.replaceWith(m)}}};
   const mo=new MutationObserver(sync);['#wo','#wp'].forEach(q=>{const e=$(q);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});sync()})();
 /* the demo video lives in its own layer behind the player, so re-rendering the player never restarts it */
 function wpVidLayer(){let L=$('#wpVL');if(!L){L=document.createElement('div');L.id='wpVL';L.hidden=true;L.innerHTML='<div class="vb"><video muted loop playsinline webkit-playsinline preload="auto"></video></div>';document.body.appendChild(L);addEventListener('resize',wpVidPos)}return L}
