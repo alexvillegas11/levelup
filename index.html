@@ -4996,7 +4996,7 @@ function wpVidHide(){const L=$('#wpVL');if(!L)return;L.hidden=true;const w=$('#w
 const VMAP={},VEL={};let VDBP=null;
 function vdb(){return VDBP||(VDBP=new Promise((res,rej)=>{try{const r=indexedDB.open('lu_demo',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
 async function vTx(mode,fn){const db=await vdb();return new Promise((res,rej)=>{const t=db.transaction('v',mode),q=fn(t.objectStore('v'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
-async function vLoad(){try{const db=await vdb();await new Promise(res=>{const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res();return}const v=k.value;if(v&&v.blob&&!VMAP[k.key])VMAP[k.key]={url:URL.createObjectURL(v.blob),thumb:v.thumb||'',loop:v.loop||null};k.continue()};c.onerror=()=>res()});
+async function vLoad(){try{const db=await vdb();await new Promise(res=>{const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res();return}const v=k.value;if(v&&v.blob&&!VMAP[k.key])VMAP[k.key]={url:URL.createObjectURL(v.blob),thumb:v.thumb||'',loop:FULLVID.has(String(k.key).replace(/^w:/,''))?{a:0,b:1e9,full:1}:(v.loop||null)};k.continue()};c.onerror=()=>res()});
   if(Object.keys(VMAP).length){(async()=>{for(const id of Object.keys(VMAP))await vEnsureLoop(id)})();if(!$('#wo').hidden)openWO(WODS);if(!$('#wp').hidden)wpRender()}}catch(_){}}
 const exVid=x=>x&&(x.vk?VMAP[x.vk]:(VMAP[x.id]||VMAP[x.demo]));
 function vThumb(url){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;let done=false;const fin=d=>{if(done)return;done=true;res(d)};
@@ -5020,13 +5020,15 @@ function vLoopAttach(v,L){v._loop=L||null;v.loop=true;if(v._lh)return;v._lh=1;
   if('requestVideoFrameCallback' in HTMLVideoElement.prototype){const cb=()=>{chk();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}
   else{const tick=()=>{if(!v.isConnected){v._lh=0;return}if(!v.paused)chk();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
   v.addEventListener('ended',()=>{if(v._loop){v.currentTime=v._loop.a;v.play().catch(()=>{})}})}
-async function vEnsureLoop(id){const m=VMAP[id];if(!m||m.loop||m._busy)return;m._busy=1;const L=await vLoopFind(m.url);m._busy=0;if(!L)return;m.loop=L;
+/* demo videos that always play start-to-finish (no auto-trim) */
+const FULLVID=new Set(['stepup']);
+async function vEnsureLoop(id){const m=VMAP[id];if(m&&FULLVID.has(String(id).replace(/^w:/,''))){m.loop={a:0,b:1e9,full:1};return}if(!m||m.loop||m._busy)return;m._busy=1;const L=await vLoopFind(m.url);m._busy=0;if(!L)return;m.loop=L;
   try{const rec=await vTx('readonly',st=>st.get(id));if(rec)await vTx('readwrite',st=>st.put({...rec,loop:L},id))}catch(_){}
   const v=$('#wpVL video');if(v&&v.dataset.u===m.url)vLoopAttach(v,L)}
 function pickDemoVideo(s,cb){const inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.style.display='none';document.body.appendChild(inp);
   inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;if(f.size>400*1024*1024){toast('That video is too big. Trim it to a short clip and try again.');return}
     toast('Saving demo video and trimming the loop…');const url=URL.createObjectURL(f),thumb=await vThumb(url),loop=await vLoopFind(url);
-    try{await vTx('readwrite',st=>st.put({blob:f,thumb,loop,name:f.name,ts:Date.now()},s.vk||s.id));VMAP[s.vk||s.id]={url,thumb,loop};delete VEL[s.vk||s.id];toast('Demo video added.');if(cb)cb();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
+    try{await vTx('readwrite',st=>st.put({blob:f,thumb,loop,name:f.name,ts:Date.now()},s.vk||s.id));VMAP[s.vk||s.id]={url,thumb,loop:FULLVID.has(s.id)?{a:0,b:1e9,full:1}:loop};delete VEL[s.vk||s.id];toast('Demo video added.');if(cb)cb();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
     catch(_){URL.revokeObjectURL(url);toast('Could not save the video on this device.')}};
   inp.click()}
 async function removeDemoVideo(s){const K=s.vk||s.id;try{await vTx('readwrite',st=>st.delete(K))}catch(_){}const m=VMAP[K];if(m)URL.revokeObjectURL(m.url);delete VMAP[K];delete VEL[K];closeSheet();toast('Demo video removed.');if(typeof exlRender==='function'&&$('#exl')&&!$('#exl').hidden)exlRender();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
