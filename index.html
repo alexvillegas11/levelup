@@ -1844,6 +1844,18 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
 .qsrow input{font-size:16.5px!important}
 
 .wprest .rmid .rover{font:800 34px/1 var(--f);letter-spacing:.005em}
+
+/* missed workout popup */
+#mwo{position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;padding:0 16px 34px;background:rgba(0,0,0,0);transition:background .25s}
+#mwo.on{background:rgba(0,0,0,.45)}
+.mwoc{position:relative;width:100%;max-width:361px;background:#fff;border-radius:30px;overflow:hidden;text-align:center;padding:0 16px 25px;transform:translateY(30px) scale(.97);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s;font-family:var(--f)}
+#mwo.on .mwoc{transform:none;opacity:1}
+.mwog{position:absolute;left:50%;top:-40px;width:300px;height:280px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(246,226,160,.85),rgba(250,238,200,.45) 55%,rgba(255,255,255,0));pointer-events:none}
+.mwoe{position:relative;font-size:72px;line-height:1;padding-top:52px}
+.mwoc h2{position:relative;margin:26px 22px 0;font:700 27.5px/37px var(--f);color:#111;letter-spacing:-.005em}
+.mwoc p.a{margin:14px 6px 0;font:500 16.8px/24px var(--f);color:#111;letter-spacing:.02em}
+.mwoc p.b{margin:14px -6px 0;font:400 14.9px/20px var(--f);color:#555;letter-spacing:.01em}
+.mwob:focus{outline:none}.mwob{display:block;width:100%;height:46px;margin-top:28px;border:0;border-radius:999px;background:#2c66f0;color:#fff;font:500 16.5px var(--f);letter-spacing:.03em;cursor:pointer}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4328,7 +4340,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-sp],
   if(b.dataset.sp==='add')openSpend();else if(b.dataset.sp==='edit')openBudgetEdit()});
 async function addWaterOz(oz){if(!col)return;const d=today(),cur=waterDoc(d),log=JSON.parse(JSON.stringify(cur?.log||[]));log.push(oz);const t=Math.round(log.reduce((a,v)=>a+v,0)*10)/10;
   try{await col.doc('water_'+d).set({kind:'water',date:d,oz:t,log,ts:Date.now()});toast(`+${oz} oz · ${Math.round(t)} oz today`)}catch(_){toast('Could not save.')}}
-function renderHome(){const el=$('#hWork');if(!el)return;
+function renderHome(){const el=$('#hWork');if(!el)return;setTimeout(checkMissed,700);
   const now=new Date(),hr=now.getHours();$('#hDate').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   $('#hHi').textContent=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   const d=today(),T=targets(),F=foodToday(),eat=sum(F,'kcal'),hk=hkDay(d)||{},W=waterToday(),wg=waterGoal();
@@ -5285,6 +5297,18 @@ function openQueue(keepScroll){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const
     WP.W.order=order;try{await wfSave({order,sets:WP.W.sets||{},done:WP.W.done||[],...(WP.W.quick?{quick:true}:{})})}catch(_){}
     setTimeout(()=>{const{st:s3}=wfSteps();WP.i=Math.max(0,s3.findIndex(x=>x.id===cur));list.querySelectorAll('[data-qgo]').forEach(el=>{const id=el.closest('.qsr').dataset.qid;el.dataset.qgo=s3.findIndex(x=>x.id===id)})},300)};
   list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end)}
+
+
+/* ===== missed workout popup (Xeela) ===== */
+function lastMissedDay(){const p=prog();if(!p||!p.start)return null;const t=today();if(p.start>=t)return null;
+  const d=parseD(t);for(let i=1;i<=75;i++){d.setDate(d.getDate()-1);const ds=ymd(d);if(ds<p.start)break;const n=dayNum(ds);if(n<1||n>75)continue;try{if(!dayData(ds).workout)return ds}catch(_){return null}return null}return null}
+function checkMissed(){if($('#mwo'))return;const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden&&getComputedStyle(e).display!=='none'};
+  if(['ci','wo','wp','ob','kks','sch'].some(vis))return;if(!document.body.classList.contains('on-today'))return;
+  const m=lastMissedDay();if(!m)return;let seen='';try{seen=localStorage.getItem('lu_missSeen')||''}catch(_){}if(seen>=m)return;
+  const o=document.createElement('div');o.id='mwo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','mwoT');
+  o.innerHTML=`<div class="mwoc"><div class="mwog"></div><div class="mwoe" aria-hidden="true">🎯</div><h2 id="mwoT">It looks like you missed a workout</h2><p class="a">Life Happens, and That's Okay! Your commitment to the challenge matters most.</p><p class="b">Stay consistent and aim to keep up without missing a day—better results are just around the corner! Let's keep building momentum!</p><button type="button" class="mwob">Okay, Got It!</button></div>`;
+  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));setTimeout(()=>{const b=o.querySelector('.mwob');b&&b.focus()},80);
+  o.querySelector('.mwob').onclick=()=>{try{localStorage.setItem('lu_missSeen',m)}catch(_){}o.classList.remove('on');setTimeout(()=>o.remove(),250)}}
 
 /* ===== exercise details with muscles worked ===== */
 const MZ=[['chest',/chest/],['fdelt',/front delts|side delts|delts$/],['rdelt',/rear delts/],['bi',/biceps/],['tri',/triceps/],['fore',/forearm|outer f/],['abs',/abs|core/],['obl',/obliques|serratus/],['quad',/quads|hip flexors/],['add',/adductors/],['ham',/hamstrings/],['glute',/glute/],['calf',/calves|soleus/],['lat',/lats/],['trap',/traps|rhomboids/],['lowb',/lower back/]];
