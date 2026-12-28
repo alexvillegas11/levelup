@@ -1870,6 +1870,43 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
 .htop .cdg div{display:flex;flex-direction:column;align-items:center;gap:2px;border-left:1px solid rgba(255,255,255,.12)}.htop .cdg div:first-child{border:0}
 .htop .cdg b{font:600 20px/1 var(--f);color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .htop .cdg span{font:500 8.5px var(--f);color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.1em}
+/* ===== friends ===== */
+body.on-friends .top{display:none!important}
+body:not(.on-store) #store{display:none!important}
+#friends.slide{padding-top:0!important;background:#fff}#frWrap{padding:0 20px 120px!important;max-width:560px}
+body:not(.on-friends) #friends .wph{position:relative!important}
+.frp{font-family:var(--f);color:#111}
+.frhb{display:flex;gap:2px}
+.frob{text-align:center;padding:14px 6px 4px}.fri{display:grid;place-items:center;margin:4px auto 10px}
+.frob small{display:block;color:#6b7280;font:500 13px var(--f)}.frob h3{margin:2px 0 6px;font:700 21px var(--f)}.frob>p{margin:0 auto 16px;max-width:300px;color:#5b6170;font:400 14px/1.45 var(--f)}
+.frob label{display:block;text-align:left;font:600 12.5px var(--f);color:#4b5160;margin:0 0 12px}
+.frob input,.frjoin input{display:block;width:100%;box-sizing:border-box;margin-top:5px;height:44px;border:1px solid #e3e5ea;border-radius:12px;padding:0 13px;font:500 15px var(--f);color:#111;background:#fafafa}
+.frob input:focus,.frjoin input:focus{outline:none;border-color:#2b64f1;background:#fff}
+.frbtn{width:100%;height:46px;border:0;border-radius:23px;background:#2b64f1;color:#fff;font:600 15px var(--f);cursor:pointer;margin-top:2px}.frbtn:disabled{opacity:.55}
+.frlink{border:0;background:none;color:#6b7280;font:500 14px var(--f);margin:12px auto 0;display:block;cursor:pointer}
+.fror{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:#9aa0ab;font:500 12px var(--f)}.fror:before,.fror:after{content:"";flex:1;height:1px;background:#eceef1}
+.frjoin{display:flex;gap:8px}.frjoin input{margin:0;text-transform:uppercase;letter-spacing:.08em}.frjoin button{flex:none;height:44px;padding:0 18px;border:1px solid #2b64f1;border-radius:12px;background:#fff;color:#2b64f1;font:600 14px var(--f);cursor:pointer}
+.frtip{text-align:left;background:#f1f5ff;border-radius:12px;padding:11px 13px;margin:0 0 14px;font:400 13px/1.45 var(--f);color:#334}
+.frerr{color:#d23c2c;font:500 13px var(--f);margin:0 0 12px}
+.frc{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:18px;padding:15px 16px;margin:4px 0 14px;background:linear-gradient(135deg,#2b64f1,#1c3fae);color:#fff}
+.frc small{display:block;font:500 11.5px var(--f);opacity:.75}.frc b{display:block;font:700 18px var(--f);margin:1px 0 2px}.frc span{font:500 12.5px var(--f);opacity:.85}
+.frc button{flex:none;height:34px;padding:0 15px;border:0;border-radius:17px;background:#e7f443;color:#111;font:600 13.5px var(--f);cursor:pointer}
+.frseg{margin:0 0 10px!important}
+.frme{margin:0 2px 10px;font:400 13px var(--f);color:#5b6170}.frme b{color:#111;font-weight:600}
+.frl{display:flex;flex-direction:column;gap:8px}
+.frr{display:flex;align-items:center;gap:10px;border:1px solid #eef0f3;border-radius:16px;padding:10px 12px;background:#fff}
+.frr.me{border-color:#c9d7fd;background:#f6f8ff}
+.frr .rk{flex:none;width:20px;text-align:center;font:600 14px var(--f);font-style:normal;color:#8a909b}.frr .rk.r1{color:#d9a400}.frr .rk.r2{color:#8c96a3}.frr .rk.r3{color:#b8733a}
+.frr .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 15px var(--f);font-style:normal}
+.frr .nm{flex:1;min-width:0}.frr .nm>b{display:block;font:600 14.5px var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frr .nm em{font:600 10.5px var(--f);font-style:normal;color:#2b64f1;background:#e6edff;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+.frr .st{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:3px}.frr .st span{display:inline-flex;align-items:center;gap:3px;font:500 11.5px var(--f);color:#9aa0ab}.frr .st span.on{color:#14a37f}.frr .st svg{width:12px;height:12px}
+.frr .pt{flex:none;text-align:right}.frr .pt b{display:block;font:700 17px var(--f)}.frr .pt small{font:500 10.5px var(--f);color:#9aa0ab}
+.frempty{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;border:1.5px dashed #d5dcea;border-radius:16px;background:none;padding:16px;margin-top:4px;cursor:pointer;font-family:var(--f)}.frempty svg{width:44px;height:44px}.frempty b{font:600 14.5px var(--f);color:#2b64f1}.frempty span{font:400 12.5px var(--f);color:#6b7280}
+.frup{text-align:center;margin:12px 0 0;font:400 12px var(--f);color:#9aa0ab}.frup button{border:0;background:none;color:#2b64f1;font:500 12px var(--f);padding:0;cursor:pointer}
+.frru{margin:22px 0 0;border-radius:16px;background:#f6f7f9;padding:14px 16px}.frru h4{margin:0 0 8px;font:600 14px var(--f)}
+.frru div{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font:400 13px var(--f);color:#3a3f4a}.frru div span{display:flex;align-items:center;gap:7px}.frru svg{width:15px;height:15px;color:#2b64f1}.frru div b{font:600 13px var(--f)}
+.frru p{margin:8px 0 0;font:400 12px/1.4 var(--f);color:#8a909b}
+.frsh{display:flex;flex-direction:column;gap:8px}.frsh button{height:48px;border:1px solid #eceef1;border-radius:14px;background:#fff;font:500 15px var(--f);color:#111;cursor:pointer}.frsh button.dg{color:#d23c2c}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -1880,7 +1917,7 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
 </header>
 <nav class="seg tabbar" aria-label="Screens">
   <button data-go="today" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7V20a1 1 0 0 1-1 1h-4.6v-6.2h-5.8V21H4.5a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></button>
-  <button data-go="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.4 1.4 0 0 0 1.4 1.1h9.1a1.4 1.4 0 0 0 1.4-1.1L21 7H6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 7H21l-1.6 8H8z" fill="currentColor"/><circle cx="9.5" cy="20" r="1.7" fill="currentColor"/><circle cx="17.5" cy="20" r="1.7" fill="currentColor"/></svg><span>Store</span></button>
+  <button data-go="friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6" fill="currentColor"/><path d="M2.6 20c.6-4.2 3.2-6.6 6.4-6.6s5.8 2.4 6.4 6.6z" fill="currentColor"/><circle cx="17" cy="9.2" r="2.8" fill="currentColor"/><path d="M15.6 13.7c.5-.1 1-.2 1.4-.2 2.6 0 4.6 1.9 5.1 5.4h-5" fill="currentColor"/></svg><span>Friends</span></button>
   <button class="plus" id="plusBtn" type="button" aria-label="Quick add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <button data-go="fuel"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 .5)"><ellipse cx="7.3" cy="6.6" rx="2.55" ry="4.3" transform="rotate(-45 7.3 6.6)" fill="currentColor"/><path d="M9.3 8.6 19.4 18.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13.2 7.4 17.2 3.4M14.9 9.1l4-4M16.6 10.8l4-4M13.2 7.4c-.6 1.9.2 3.4 1.7 3.9 1.5.5 1.7-.5 1.7-.5M15.8 11.1 4.6 19.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>Meal</span></button>
   <button data-go="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.1A9 9 0 1 0 20.9 13H11z" fill="currentColor"/><path d="M13 2.5v8.5h8.5A8.6 8.6 0 0 0 13 2.5z" fill="currentColor"/></svg><span>Progress</span></button>
@@ -1910,7 +1947,7 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
   <div class="kick" id="hKick"></div>
  </div>
 </section>
-<section class="slide" id="store" aria-label="Store">
+<section class="slide" id="friends" aria-label="Friends">  <div class="wrap" id="frWrap"></div> </section> <section class="slide" id="store" aria-label="Store">
  <div class="wrap" id="storeWrap"></div>
 </section>
 <section class="slide" id="plan" aria-label="Weekly workout schedule">
@@ -2191,8 +2228,8 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(
 let db=null,col=null,sample=null,assets=null,mcp=null,items=[];
 
 /* ===== slides ===== */
-const slides=$('#slides'),order=['today','store','plan','fuel','body'];
-const mark=id=>{document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));document.body.classList.toggle('on-fuel',id==='fuel');document.body.classList.toggle('on-today',id==='today');document.body.classList.toggle('on-store',id==='store');document.body.classList.toggle('on-meal',id==='fuel');document.body.classList.toggle('on-prog',id==='body');if(id==='store'&&typeof renderStore==='function')renderStore();document.body.classList.toggle('on-body',id==='body');if(id==='body')setTimeout(()=>typeof progFirst==='function'&&progFirst(),300);if(id==='fuel')setTimeout(()=>typeof nutFirst==='function'&&nutFirst(),60)};
+const slides=$('#slides'),order=['today','friends','plan','fuel','body'];
+const mark=id=>{document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));document.body.classList.toggle('on-fuel',id==='fuel');document.body.classList.toggle('on-today',id==='today');document.body.classList.toggle('on-store',id==='store');document.body.classList.toggle('on-friends',id==='friends');if(id==='friends'&&typeof friendsShown==='function')friendsShown();document.body.classList.toggle('on-meal',id==='fuel');document.body.classList.toggle('on-prog',id==='body');if(id==='store'&&typeof renderStore==='function')renderStore();document.body.classList.toggle('on-body',id==='body');if(id==='body')setTimeout(()=>typeof progFirst==='function'&&progFirst(),300);if(id==='fuel')setTimeout(()=>typeof nutFirst==='function'&&nutFirst(),60)};
 const go=(id,smooth=false)=>{smooth=false;const el=document.getElementById(id);mark(id);slides.scrollTo({left:el.offsetLeft,behavior:smooth?'smooth':'auto'})};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id;document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));history.replaceState(null,'','#'+id)}},{root:slides,threshold:.6});
@@ -3302,7 +3339,7 @@ document.querySelector('.flog').addEventListener('click',e=>{const b=e.target.cl
   else if(k==='photo')$('#fPhoto').click();
   else if(k==='saved'){const sv=$('#savedMeals');if(sv&&sv.textContent.trim())setTimeout(()=>sv.scrollIntoView({block:'center'}),60);else $('#fMsg').textContent='No saved meals yet. Log a meal, then tap ★ Save meal in Today’s food.'}
   else setTimeout(()=>$('#fText').focus(),80)});
-function renderToday(){const el=$('#todayCard');if(!el)return;
+function renderToday(){try{cirPush()}catch(_){}const el=$('#todayCard');if(!el)return;
   const d=today(),dd=dayData(d),T=targets(),F=foodToday(),W=waterToday(),dow=dayIdx(),D=DAYS[dow];
   const lp=items.find(i=>i.id==='look_plan'),r=lp&&lp.accepted?lp.r:null,lx=lkDayDoc(d),ldn=new Set(lx?.done||[]);
   const am=r?.daily?.am?.length||0,pm=r?.daily?.pm?.length||0,amD=r?(r.daily.am||[]).filter((_,i)=>ldn.has('a'+i)).length:0,pmD=r?(r.daily.pm||[]).filter((_,i)=>ldn.has('p'+i)).length:0;
@@ -3342,6 +3379,89 @@ function renderFolds(){document.querySelectorAll('#body .sec[data-view]').forEac
   sec.classList.add('fold');sec.classList.toggle('open',FOLD.has(v));let h=sec.querySelector(':scope>.foldh');
   if(!h){h=document.createElement('button');h.type='button';h.className='foldh';sec.prepend(h);h.onclick=()=>{FOLD.has(v)?FOLD.delete(v):FOLD.add(v);renderFolds();if(FOLD.has(v))setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),30)}}
   h.setAttribute('aria-expanded',FOLD.has(v));h.innerHTML=`<span><small>${esc(FOLDNAME[v])}</small><b>${esc(foldSum(v))}</b></span><em aria-hidden="true">›</em>`})}
+/* ===== Friends circle (shared scores through the Cloudflare worker) ===== */
+const CIR_HOME='https://alexvillegas11.github.io/levelup/';
+const CIR_API=()=>{let u='';try{u=(JSON.parse(localStorage.getItem('levelup_cfg'))||{}).url||''}catch(_){}return(u||'https://levelup-ai.alexvillegas11.workers.dev').replace(/\/+$/,'')};
+const cirGet=()=>{try{return JSON.parse(localStorage.getItem('lu_circle'))}catch(_){return null}};
+const cirSet=v=>{try{v?localStorage.setItem('lu_circle',JSON.stringify(v)):localStorage.removeItem('lu_circle')}catch(_){}};
+const cirJoinCode=()=>{try{return localStorage.getItem('lu_join')||''}catch(_){return ''}};
+(()=>{try{const j=new URLSearchParams(location.search).get('join');if(j){localStorage.setItem('lu_join',j.toUpperCase().slice(0,8));history.replaceState(null,'',location.pathname+'#friends')}}catch(_){}})();
+async function cirCall(path,body){let r;try{r=await fetch(CIR_API()+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})}catch(_){throw new Error('Could not reach the server. Check your connection.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong.');return j}
+function cirMe(d){const dd=dayData(d),wa=Math.max((waterDoc(d)||{}).oz||0,(hkDay(d)||{}).water||0);return{date:d,w:dd.workout?1:0,wa:Math.round(wa),wg:waterGoal(),st:Math.round(dd.steps||0),sg:10000,mi:+(dd.runMi||0).toFixed(2)}}
+let CIR_SIG='',CIR_T=null;
+function cirPush(now){const c=cirGet();if(!c)return;clearTimeout(CIR_T);CIR_T=setTimeout(async()=>{let days;try{days=[today(),daysAgo(1)].map(cirMe)}catch(_){return}const sig=JSON.stringify(days);if(sig===CIR_SIG)return;try{await cirCall('/circle/score',{code:c.code,mid:c.mid,tok:c.tok,days});CIR_SIG=sig;if(FR.data)cirLoad()}catch(_){}},now?0:2500)}
+const cirPts=s=>s?(s.p!=null?s.p:Math.round((s.w?100:0)+50*Math.min(1,(s.wa||0)/(s.wg||64))+50*Math.min(1,(s.st||0)/(s.sg||10000))+((s.mi||0)>=1?50:0))):0;
+const FR={tab:'today',data:null,err:'',at:0,busy:false,info:null,me:null,cn:'',jc:''};let FR_IV=null;
+async function cirLoad(){const c=cirGet();if(!c)return;try{FR.data=await cirCall(`/circle/board?code=${c.code}&mid=${c.mid}&tok=${c.tok}`);FR.err='';FR.at=Date.now()}catch(e){FR.err=e.message;if(/not in this circle|not found/i.test(e.message)){cirSet(null);FR.data=null}}renderFriends()}
+const AVC=['#2b64f1','#e2533b','#14a37f','#8a4bdf','#f08a1c','#0f9bd7','#d6407e','#5b6b7f'];
+const avc=t=>AVC[[...String(t)].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+const fmtK=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k':String(Math.round(n));
+const FRI={w:'<svg viewBox="0 0 24 24"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M20.5 10v4M6.5 12h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>',
+ wa:'<svg viewBox="0 0 24 24"><path d="M12 3.2c3.6 4.3 5.6 7.6 5.6 10.4a5.6 5.6 0 0 1-11.2 0c0-2.8 2-6.1 5.6-10.4z" fill="currentColor"/></svg>',
+ st:'<svg viewBox="0 0 24 24"><ellipse cx="8.2" cy="8" rx="2.6" ry="4" fill="currentColor"/><ellipse cx="15.8" cy="12" rx="2.6" ry="4" fill="currentColor"/><circle cx="8.2" cy="14.6" r="1.6" fill="currentColor"/><circle cx="15.8" cy="18.6" r="1.6" fill="currentColor"/></svg>',
+ mi:'<svg viewBox="0 0 24 24"><circle cx="14.5" cy="4.6" r="2.1" fill="currentColor"/><path d="M7 21l3-6 3 2.5V22M10 15l1.6-5.2L8 11.5 6.5 14M11.6 9.8l3.4 1.8 2.6 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+ share:'<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ more:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="19" r="1.9" fill="currentColor"/></svg>',
+ ppl:'<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="24" r="9" fill="#2b64f1"/><path d="M16 50c1.5-9 8.2-14 16-14s14.5 5 16 14" fill="#2b64f1"/><circle cx="14" cy="29" r="6.2" fill="#9db6fb"/><path d="M3 50c.9-6.6 5.4-10.2 11-10.2 2.4 0 4.5.6 6.3 1.8" fill="#9db6fb"/><circle cx="50" cy="29" r="6.2" fill="#e7f443"/><path d="M61 50c-.9-6.6-5.4-10.2-11-10.2-2.4 0-4.5.6-6.3 1.8" fill="#e7f443"/></svg>'};
+const isStandalone=()=>!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+function cirInvite(){const c=cirGet();if(!c)return;const url=CIR_HOME+'?join='+c.code,text=`Join my Level Up circle "${c.name}" and compete with me every day. Code: ${c.code}`;
+  if(navigator.share)navigator.share({title:'Join my Level Up circle',text,url}).catch(()=>{});else{try{navigator.clipboard.writeText(text+'\n'+url);toast('Invite link copied')}catch(_){toast(url)}}}
+function renderFriends(){const el=$('#frWrap');if(!el)return;const c=cirGet(),P=items.find(i=>i.id==='profile')||{},myName=esc(FR.me!=null?FR.me:(P.name||''));
+  if(!c){const jc=cirJoinCode();
+    if(jc){if(!FR.info||FR.info.code!==jc){FR.info={code:jc};cirCall('/circle/info?code='+jc).then(r=>{FR.info=r;renderFriends()}).catch(e=>{FR.info={code:jc,err:e.message};renderFriends()})}
+      const I=FR.info;el.innerHTML=`<div class="frp"><div class="wph"><h2>Friends</h2></div>
+      <div class="frob"><div class="fri">${FRI.ppl}</div><small>You're invited to</small><h3>${esc(I.name||'a Level Up circle')}</h3><p>${I.count?`${I.count} ${I.count===1?'person is':'people are'} competing. `:''}Race each other every day on workouts, water, steps and miles.</p>
+      ${!isStandalone()?`<div class="frtip"><b>Using the Home Screen app?</b> iPhone keeps it separate from Safari. Add Level Up to your Home Screen first (Share › Add to Home Screen), open it, go to Friends and enter code <b>${esc(jc)}</b>.</div>`:''}
+      ${I.err?`<p class="frerr">${esc(I.err)}</p>`:''}
+      <label>Your name<input id="frMe" value="${myName}" maxlength="24" placeholder="First name" autocomplete="given-name"></label>
+      <button class="frbtn" id="frJoinGo" type="button"${FR.busy?' disabled':''}>Join circle</button>
+      <button class="frlink" id="frJoinNo" type="button">Not now</button></div></div>`;return}
+    el.innerHTML=`<div class="frp"><div class="wph"><h2>Friends</h2></div>
+    <div class="frob"><div class="fri">${FRI.ppl}</div><h3>Compete with friends</h3><p>Start a circle, send the link, and race each other every day on workouts, water, steps and miles.</p>
+    ${FR.err?`<p class="frerr">${esc(FR.err)}</p>`:''}
+    <label>Your name<input id="frMe" value="${myName}" maxlength="24" placeholder="First name" autocomplete="given-name"></label>
+    <label>Circle name<input id="frName" value="${esc(FR.cn)}" maxlength="30" placeholder="${myName?myName+'’s Circle':'Gym Crew'}"></label>
+    <button class="frbtn" id="frCreate" type="button"${FR.busy?' disabled':''}>Create circle</button>
+    <div class="fror"><span>or join one</span></div>
+    <div class="frjoin"><input id="frCode" value="${esc(FR.jc)}" maxlength="8" placeholder="Invite code" autocapitalize="characters" autocorrect="off"><button type="button" id="frJoin"${FR.busy?' disabled':''}>Join</button></div></div>
+    ${frRules()}</div>`;return}
+  const D=FR.data,td=today(),wk=Array.from({length:7},(_,k)=>daysAgo(k));
+  const rows=(D?D.members:[]).map(m=>{const t=m.days[td]||null;let pts=0,sub='';
+    if(FR.tab==='today'){pts=cirPts(t);const s=t||{};sub=`<span class="${s.w?'on':''}">${FRI.w}${s.w?'Done':'—'}</span><span class="${s.wa>=s.wg&&s.wg?'on':''}">${FRI.wa}${s.wa?Math.round(s.wa)+' oz':'0 oz'}</span><span class="${s.st>=(s.sg||10000)?'on':''}">${FRI.st}${fmtK(s.st||0)}</span><span class="${s.mi>=1?'on':''}">${FRI.mi}${(s.mi||0).toFixed(1)} mi</span>`}
+    else{const ds=FR.tab==='week'?wk:Object.keys(m.days);let w=0,g=0;for(const d of ds){const x=m.days[d];if(!x)continue;pts+=cirPts(x);w+=x.w?1:0;g+=(x.wa>=x.wg?1:0)+(x.st>=(x.sg||10000)?1:0)+(x.mi>=1?1:0)}
+      sub=`<span class="${w?'on':''}">${FRI.w}${w} workout${w===1?'':'s'}</span><span class="${g?'on':''}">${g} goal${g===1?'':'s'} hit</span>`}
+    return{m,pts,sub}}).sort((a,b)=>b.pts-a.pts||a.m.name.localeCompare(b.m.name));
+  let rk=0,prev=null;rows.forEach((r,k)=>{if(r.pts!==prev){rk=k+1;prev=r.pts}r.rk=rk});
+  const mine=rows.find(r=>r.m.mid===c.mid);
+  el.innerHTML=`<div class="frp"><div class="wph"><h2>Friends</h2><span class="frhb"><button type="button" id="frShare" aria-label="Invite friends">${FRI.share}</button><button type="button" id="frMore" aria-label="Circle options">${FRI.more}</button></span></div>
+   <div class="frc"><div><small>Your circle</small><b>${esc(D?D.name:c.name)}</b><span>${D?D.members.length:'—'} ${D&&D.members.length===1?'member':'members'} · Code ${esc(c.code)}</span></div><button type="button" id="frInv">Invite</button></div>
+   <div class="pseg frseg">${[['today','Today'],['week','This Week'],['all','All Time']].map(t=>`<button type="button" data-frt="${t[0]}" aria-pressed="${FR.tab===t[0]}">${t[1]}</button>`).join('')}</div>
+   ${mine&&rows.length>1?`<p class="frme">You're <b>${mine.rk===1?'in 1st':'#'+mine.rk}</b> ${FR.tab==='today'?'today':FR.tab==='week'?'this week':'overall'} with <b>${fmt(mine.pts)} pts</b>${mine.rk>1?` · ${fmt(rows[0].pts-mine.pts)} behind ${esc(rows[0].m.name)}`:rows[1]?` · ${fmt(mine.pts-rows[1].pts)} ahead`:''}</p>`:''}
+   ${FR.err&&!D?`<p class="frerr">${esc(FR.err)}</p>`:''}
+   <div class="frl">${D?rows.map(r=>`<div class="frr${r.m.mid===c.mid?' me':''}"><i class="rk r${r.rk}">${r.rk}</i><i class="av" style="background:${avc(r.m.mid)}">${esc((r.m.name||'?')[0].toUpperCase())}</i><div class="nm"><b>${esc(r.m.name)}${r.m.mid===c.mid?' <em>You</em>':''}</b><div class="st">${r.sub}</div></div><div class="pt"><b>${fmt(r.pts)}</b><small>pts</small></div></div>`).join(''):`<p class="muted" style="text-align:center;padding:24px 0">${FR.err?'':'Loading…'}</p>`}
+   ${D&&D.members.length===1?`<button class="frempty" type="button" id="frInv2">${FRI.ppl}<b>Invite your first friend</b><span>Send the link. Once they join, you'll see each other here.</span></button>`:''}</div>
+   <p class="frup">${FR.at?`Updated ${new Date(FR.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · `:''}<button type="button" id="frRef">Refresh</button></p>
+   ${frRules()}</div>`}
+const frRules=()=>`<div class="frru"><h4>How points work</h4><div><span>${FRI.w}Workout done</span><b>100</b></div><div><span>${FRI.wa}Water goal (partial counts)</span><b>50</b></div><div><span>${FRI.st}10,000 steps (partial counts)</span><b>50</b></div><div><span>${FRI.mi}Run 1 mile</span><b>50</b></div><p>Up to 250 points a day. Your numbers sync by themselves whenever you open the app.</p></div>`;
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#frWrap')&&!t.closest('[data-frx]'))return;
+  const tb=t.closest('[data-frt]');if(tb){FR.tab=tb.dataset.frt;renderFriends();return}
+  const nm=()=>($('#frMe')?.value||'').trim();
+  if(t.closest('#frCreate')){if(!nm()){toast('Add your name first');$('#frMe').focus();return}FR.busy=true;FR.err='';renderFriends();
+    try{const r=await cirCall('/circle/create',{name:($('#frName')?.value||'').trim()||nm()+'’s Circle',me:nm()});cirSet(r);CIR_SIG='';cirPush(true);FR.busy=false;await cirLoad();cirInvite()}catch(er){FR.busy=false;FR.err=er.message;renderFriends()}return}
+  if(t.closest('#frJoin')||t.closest('#frJoinGo')){const code=(t.closest('#frJoinGo')?cirJoinCode():($('#frCode')?.value||'')).trim().toUpperCase();if(!code){toast('Enter the invite code');return}if(!nm()){toast('Add your name first');$('#frMe').focus();return}
+    FR.busy=true;FR.err='';const keep=nm();renderFriends();try{const r=await cirCall('/circle/join',{code,me:keep});cirSet(r);try{localStorage.removeItem('lu_join')}catch(_){}FR.busy=false;CIR_SIG='';cirPush(true);await cirLoad();toast('You joined '+r.name)}catch(er){FR.busy=false;FR.err=er.message;if(FR.info)FR.info.err=er.message;renderFriends()}return}
+  if(t.closest('#frJoinNo')){try{localStorage.removeItem('lu_join')}catch(_){}FR.info=null;renderFriends();return}
+  if(t.closest('#frShare')||t.closest('#frInv')||t.closest('#frInv2')){cirInvite();return}
+  if(t.closest('#frRef')){cirPush(true);cirLoad();return}
+  if(t.closest('#frMore')){const c=cirGet();openSheetHTML('Circle options',`<div class="frsh"><button type="button" data-frx="copy">Copy invite link</button><button type="button" data-frx="rename">Change my name</button><button type="button" data-frx="leave" class="dg">Leave circle</button></div>`);return}
+  const x=t.closest('[data-frx]');if(x){const c=cirGet();if(!c)return;const k=x.dataset.frx;
+    if(k==='copy'){const u=CIR_HOME+'?join='+c.code;try{await navigator.clipboard.writeText(u);toast('Invite link copied')}catch(_){toast(u)}closeSheet();return}
+    if(k==='rename'){const v=prompt('Your name in the circle',(FR.data?.members.find(m=>m.mid===c.mid)||{}).name||'');if(v&&v.trim()){try{await cirCall('/circle/rename',{code:c.code,mid:c.mid,tok:c.tok,me:v.trim()});closeSheet();cirLoad()}catch(er){toast(er.message)}}return}
+    if(k==='leave'){if(!confirm('Leave this circle? Your scores in it will be removed.'))return;try{await cirCall('/circle/leave',{code:c.code,mid:c.mid,tok:c.tok})}catch(_){}cirSet(null);FR.data=null;closeSheet();renderFriends();return}}
+});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='frMe')FR.me=e.target.value;else if(id==='frName')FR.cn=e.target.value;else if(id==='frCode')FR.jc=e.target.value});
+function friendsShown(){renderFriends();if(cirGet()){cirPush(true);cirLoad();clearInterval(FR_IV);FR_IV=setInterval(()=>{if(document.body.classList.contains('on-friends')&&!document.hidden)cirLoad();else{clearInterval(FR_IV);FR_IV=null}},45000)}}
+
 /* ===== water ===== */
 const waterDoc=d=>items.find(i=>i.id==='water_'+d);
 function waterGoal(){const w=(typeof BS!=='undefined'&&BS&&BS.w)||+(items.find(i=>i.id==='profile')||{}).weight||180;return Math.max(64,Math.min(140,Math.round(w*.5/8)*8))}

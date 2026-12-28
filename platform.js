@@ -249,7 +249,7 @@
   window.openAppSettings = () => { const el = sheet(); el._fill(); el.classList.add('on'); };
   document.addEventListener('click', e => { if (e.target.closest('.logo, [data-appsettings]')) window.openAppSettings(); });
   // first launch: open settings once so AI and backups get set up
-  ready.then(() => setTimeout(() => { const c = cfg(); if (!c.url && !c.seen) { c.seen = 1; setCfg(c); window.openAppSettings(); } }, 1500));
+  ready.then(() => setTimeout(() => { const c = cfg(); let inv = false; try { inv = !!localStorage.getItem('lu_join') || /[?&]join=/.test(location.search) } catch (_) {} if (!c.url && !c.seen && !inv) { c.seen = 1; setCfg(c); window.openAppSettings(); } }, 1500));
 
   if ('serviceWorker' in navigator) {
     // apply new versions on the first launch: reload once when a fresh service worker takes over
