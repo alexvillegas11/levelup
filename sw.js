@@ -1,5 +1,5 @@
 // Level Up Journal — offline cache. Shows the saved copy instantly, then refreshes it in the background.
-const CACHE = 'levelup-v149';
+const CACHE = 'levelup-v150';
 const SHELL = ['./', 'index.html', 'platform.js', 'holo.js', 'body.json', 'hero.jpg', 'ex_mclimb.png', 'sch2.jpg', 'day1.jpg', 'day2.jpg', 'day3.jpg', 'day4.jpg', 'day5.jpg', 'day6.jpg', 'day7.jpg', 'day8.jpg', 'day9.jpg', 'day10.jpg', 'day11.jpg', 'day12.jpg', 'day13.jpg', 'day14.jpg', 'manifest.json', 'apple-touch-icon.png',
   'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js'];
 
