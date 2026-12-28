@@ -1792,6 +1792,9 @@ body.on-prog .top{display:none!important}
 
 /* sticky headers of pages that aren't showing must not stick: iOS tints the status strip from sticky/fixed top elements */
 body:not(.on-store) .sxh,body:not(.on-prog) .wph,html.blk .sxh,html.blk .wph{position:relative!important}
+
+/* while the player is open, nothing of the app behind it is rendered (iOS was tinting the strip from the Home page underneath) */
+html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
