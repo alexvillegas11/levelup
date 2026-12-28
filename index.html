@@ -5345,7 +5345,7 @@ let SCH={tab:'w',wk:null};
 function schStart(){const p=prog();return p&&p.start?p.start:obStart()}
 function openSch(){const st=schStart(),n=Math.max(1,Math.min(75,Math.round((parseD(today())-parseD(st))/864e5)+1));if(SCH.wk==null)SCH.wk=today()<st?1:Math.ceil(n/7);$('#sch').hidden=false;schRender()}
 /* per-day photos for the schedule (day number -> image) */
-const DAYPIC={1:'day1.jpg',2:'day2.jpg',3:'day3.jpg',4:'day4.jpg',5:'day5.jpg',6:'day6.jpg',7:'day7.jpg',8:'day8.jpg',9:'day9.jpg',10:'day10.jpg',11:'day11.jpg',12:'day12.jpg'};
+const DAYPIC={1:'day1.jpg',2:'day2.jpg',3:'day3.jpg',4:'day4.jpg',5:'day5.jpg',6:'day6.jpg',7:'day7.jpg',8:'day8.jpg',9:'day9.jpg',10:'day10.jpg',11:'day11.jpg',12:'day12.jpg',13:'day13.jpg'};
 function schRender(){const el=$('#sch'),st=schStart(),BSw=BS&&!BS.missing?BS.w:200,avgMin=Math.round(DAYS.reduce((a,d)=>a+d.min,0)/DAYS.length),kcal=Math.round(6*BSw*.4536*avgMin/60/10)*10;
   const groups=new Set();DAYS.forEach(d=>[...(d.P||[]),...(d.S||[])].forEach(m=>groups.add(m)));
   let body='';
