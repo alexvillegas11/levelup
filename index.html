@@ -2301,7 +2301,7 @@ const EX={
   rdl:{n:'Romanian deadlift',k:'bar',comp:1,lower:1},
   bss:{n:'Bulgarian split squat (DB each hand)',k:'db',lower:1},
   calf:{n:'Single-leg calf raise (DB)',k:'db',lower:1},
-  plank:{n:'Plank',k:'time'},
+  plank:{n:'Planks',k:'time'},
   splank:{n:'Side plank (each side)',k:'time'},
   deadbug:{n:'Deadbugs',k:'bw'},
   pullup:{n:'Pull-ups',k:'bw'},
@@ -2331,6 +2331,12 @@ Object.entries({
  stepup:['db box','single','quads,glute max'],nordic:['','ham','hamstrings'],seatcalf:['cable','calf','soleus'],hs:['','vpush','front delts,triceps'],lsit:['','core','lower abs,hip flexors,triceps'],pushup:['','hpush','middle chest,triceps,front delts']
 }).forEach(([id,[eq,g,m]])=>Object.assign(EX[id],{eq:eq?eq.split(' '):[],g,m:m.split(',')}));
 Object.assign(EX,{
+ kneeup:{n:'Hanging Knee Ups',k:'bw',eq:['pullbar'],g:'core',m:['lower abs','hip flexors'],an:'deadbug'},
+ bicycle:{n:'Bicycle Crunches',k:'bw',eq:[],g:'core',m:['upper abs','obliques'],an:'deadbug'},
+ scissors:{n:'Scissors',k:'bw',eq:[],g:'core',m:['lower abs','hip flexors'],an:'deadbug'},
+ heeltap:{n:'Heel taps',k:'bw',eq:[],g:'core',m:['obliques'],an:'deadbug'},
+ spdip:{n:'Side Plank Dips',k:'bw',eq:[],g:'core',m:['obliques'],an:'plank'},
+ incwalk:{n:'Incline Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  sapd:{n:'Straight Arm Lat-Pushdown',k:'cable',eq:['cable'],g:'vpull',m:['upper lats','lower lats'],an:'pulldown'},
  ugrow:{n:'Underhand Grip Cable Rows',k:'cable',comp:1,eq:['cable'],g:'hpull',m:['lower lats','rhomboids','biceps'],an:'row'},
  tbar:{n:'T-Bar Rows',k:'bar',comp:1,eq:['bar'],g:'hpull',m:['middle traps','rhomboids','lower lats'],an:'row'},
@@ -2353,7 +2359,7 @@ Object.assign(EX,{
  benchdip:{n:'Bench dips',k:'bw',eq:['bench'],g:'tri',m:['triceps','front delts'],an:'dips'},
  pushdown:{n:'Cable triceps pushdown',k:'cable',eq:['cable'],g:'tri',m:['triceps'],an:'pushdown'},
  bandlat:{n:'Band lateral raises',k:'bw',eq:['bands'],g:'side',m:['side delts'],an:'latr'},
- legraise:{n:'Lying leg raises',k:'bw',eq:[],g:'core',m:['lower abs','hip flexors'],an:'deadbug'},
+ legraise:{n:'Lying Leg Raises',k:'bw',eq:[],g:'core',m:['lower abs','hip flexors'],an:'deadbug'},
  sqjump:{n:'Squat jumps',k:'plyo',eq:[],g:'plyoV',m:['quads','glute max','calves'],an:'box'},
  goblet:{n:'Goblet squat',k:'db',comp:1,lower:1,eq:['db'],g:'squat',m:['quads','glute max','adductors'],an:'goblet'},
  legpress:{n:'Leg press',k:'cable',comp:1,lower:1,eq:['cable'],g:'squat',m:['quads','glute max'],an:'bwsquat'},
@@ -2391,7 +2397,7 @@ const DAYS=[
   {d:'Legs',name:'Legs and Abs',type:'Strength',min:60,ex:['mclimb','toetouch','deadbug','hlr','squat','hipthrust','hamcurl','stepup','legext'],fx:{mclimb:[1,30,'Abs',30],toetouch:[1,15,'Abs',30],deadbug:[1,20,'Abs',30],hlr:[1,10,'Abs',30],squat:[3,12,'Glutes',90],hipthrust:[3,12,'Glutes',90],hamcurl:[4,12,'Hamstrings',90],stepup:[3,12,'Quads',90],legext:[3,12,'Quads',90]},P:['quads','glute max','hamstrings','calves'],S:['adductors','lower abs','upper abs','lower back']},
   {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:55,ex:['dbbench','incdb','declfly','ohp','cfront','latr','clat'],fx:{dbbench:[3,12,'Chest',90],incdb:[3,12,'Chest',90],declfly:[3,12,'Chest',90],ohp:[3,12,'Shoulders',90],cfront:[3,12,'Shoulders',90],latr:[3,12,'Shoulders',90],clat:[3,12,'Shoulders',90]},P:['middle chest','upper chest','front delts','side delts'],S:['triceps','rear delts','serratus']},
   {d:'Back',name:'Back',type:'Strength',min:55,ex:['pulldown','sapd','facepull','ugrow','tbar','shrug'],fx:{pulldown:[3,12,'Lats',90],sapd:[3,12,'Lats',90],facepull:[4,12,'Traps',90],ugrow:[3,12,'Lats',90],tbar:[3,12,'Lats',90],shrug:[4,12,'Traps',90]},P:['upper lats','lower lats','rhomboids','middle traps'],S:['rear delts','biceps','lower back','glute max']},
-  {d:'Abs',name:'Abs and Cardio',type:'Cardio',min:50,ex:['plank','splank','hlr','mclimb','deadbug','lsit'],run:'cardio',P:['upper abs','lower abs','obliques','quads'],S:['hip flexors','calves','serratus','hamstrings']},
+  {d:'Abs',name:'Abs and Cardio',type:'Cardio',min:60,ex:['kneeup','plank','toetouch','bicycle','scissors','legraise','heeltap','spdip','incwalk'],fx:{kneeup:[1,20,'Abs',30],plank:[1,60,'Abs',30,'t'],toetouch:[1,15,'Abs',30],bicycle:[1,30,'Abs',30],scissors:[1,20,'Abs',30],legraise:[1,15,'Abs',30],heeltap:[1,30,'Obliques',30],spdip:[2,20,'Obliques',30],incwalk:[1,1800,'Cardio',0,'t']},P:['upper abs','lower abs','obliques','quads'],S:['hip flexors','calves','serratus','hamstrings']},
   {d:'Arms',name:'Biceps and Triceps',type:'Strength',min:50,ex:['curl','hammer','trix','pushdown','diamond','dips'],P:['biceps','triceps'],S:['outer forearm','inner forearm','front delts']}
 ];
 const baseIdx=ds=>{ds=ds||today();const p=prog();if(p&&p.start){const n=dayNum(ds);return((n-1)%DAYS.length+DAYS.length)%DAYS.length}return(parseD(ds).getDay()+6)%DAYS.length};
@@ -2574,7 +2580,7 @@ function openCap(){
 
 /* today's session + logger */
 function sessionList(dow,n,ds){const FX=DAYS[dow].fx||{};return DAYS[dow].ex.map(o=>{const r=resolveEx(o,ds,!!FX[o]),p=presc(r.id,n),f=FX[o];let x={id:r.id,orig:o,auto:!!r.auto,swapped:!!r.swapped,...p};
-  if(f){const[sets,reps,lab,rest]=f,kind=p.kind==='load'?'load':'bw',lo=kind==='load'?Math.max(1,reps-2):reps,hi=reps;x={...x,kind,sets,lo,hi,target:hi,lab,rest,fx:1,txt:`${sets} × ${reps}${kind==='load'&&p.w?' · '+p.w+' lb':''}`}}return x})}
+  if(f){const[sets,reps,lab,rest,tm]=f,kind=tm==='t'?'time':p.kind==='load'?'load':'bw',lo=kind==='load'?Math.max(1,reps-2):reps,hi=reps;x={...x,kind,sets,lo,hi,target:hi,lab,rest,fx:1,txt:`${sets} × ${reps}${kind==='load'&&p.w?' · '+p.w+' lb':''}`}}return x})}
 function renderSession(){
   const dow=dayIdx(),D=DAYS[dow],n=Math.max(1,dayNum()||1),started=!!prog()?.start,rp=runPlan(n,dow),lg=items.find(i=>i.id==='lift_'+today());
   const inj=injuries().map(i=>i.region),hit=[...D.P,...D.S].filter(r=>inj.includes(r));
@@ -5061,13 +5067,13 @@ const EXIMG={mclimb:'ex_mclimb.png'};let WPDS=null;const exImg=x=>EXIMG[x.id]||E
 function openWO(ds){const p0=prog();if(!ds&&p0&&p0.start&&p0.start>today())ds=p0.start;ds=ds&&ds!==today()?ds:null;WODS=ds;const{st,D}=ds?stepsFor(ds):wfSteps(),W=ds?{}:wfDoc(),done=new Set(ds?(dayData(ds).workout?st.map(x=>x.id):[]):(W.done||[])),p=prog(),dn=dayNum(ds||today()),el=$('#wo');
   const sets=st.reduce((a,x)=>a+stepMeta(x).sets,0),tip=(()=>{try{return!localStorage.getItem('lu_wotip')}catch(_){return false}})(),inR=p&&p.start&&dn>=1&&dn<=75,pre=ds&&ds>today();
   const P=items.find(i=>i.id==='profile')||{},av=P.avatar?`<img src="${P.avatar}" alt="">`:`<span>${esc((P.name||'D')[0].toUpperCase())}</span>`;
-  const meta=(x,M)=>M.kind==='step'?esc(x.rx):`${M.sets} Set${M.sets===1?'':'s'}<i>•</i>${M.kind==='time'?M.target+' Seconds':(M.rng?M.lo+'–'+M.hi:M.target)+' Reps'}${M.w?`<i>•</i>${M.w} lb`:''}`;
+  const meta=(x,M)=>M.kind==='step'?esc(x.rx):`${M.sets} Set${M.sets===1?'':'s'}<i>•</i>${M.kind==='time'?mmss2(M.target)+(M.target>=60?' minutes':' seconds'):(M.rng?M.lo+'–'+M.hi:M.target)+' Reps'}${M.w?`<i>•</i>${M.w} lb`:''}`;
   el.innerHTML=`<button class="wob2 l" type="button" id="woX" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="wob2 r" type="button" id="woM" aria-label="Training location"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></button>
   <div class="wosc" id="woSc"><div class="wohd2"><h2>${inR?`Day ${dn}: `:''}${esc(D.name)}</h2><p>${inR?`<span>Week ${Math.ceil(dn/7)}</span><i>•</i><span>Day ${dn}</span><i>•</i>`:''}<b>David's 75 Day Challenge</b></p></div>
    <div class="wobd2"><div class="wotr"><span class="wota">${av}</span><b>David</b><em>Level Up Trainer</em></div>
    <div class="wost2"><div><svg viewBox="0 0 24 24"><path d="M14 1.5 4.5 13.5h6.5L9.5 22.5l10-12.5h-6.6z" fill="currentColor"/></svg><b>${st.length}</b><span>Exercises</span></div><div><svg viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="1" y="8" width="4.2" height="8" rx="1.3" fill="currentColor"/><rect x="18.8" y="8" width="4.2" height="8" rx="1.3" fill="currentColor"/><rect x="4" y="5.5" width="3.6" height="13" rx="1.3" fill="currentColor"/><rect x="16.4" y="5.5" width="3.6" height="13" rx="1.3" fill="currentColor"/><rect x="7" y="10.5" width="10" height="3" fill="currentColor"/></g></svg><b>${sets}</b><span>Sets</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 13.5V9.5A4 4 0 1 0 16 13.5z" fill="currentColor"/><path d="M9.5 2.5h5M12 2.5v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b>${D.min}</b><span>Mins</span></div></div>
    <div class="wohr2"></div><h3>Workout Circuit</h3>
-   <div class="wotl2">${st.map((x,q)=>{const M=stepMeta(x),r=restFor(x)||(x.id==='run'||x.id==='mob'?0:0);return`<div class="ex${done.has(x.id)?' d':''}"><div class="exl">Exercise ${q+1}</div><div class="row" data-wo="${q}"><div class="th${exVid(x)?' vd':exImg(x)?' im':''}">${exVid(x)?(exVid(x).thumb?`<img src="${exVid(x).thumb}" alt="">`:`<video src="${exVid(x).url}#t=0.5" muted playsinline preload="metadata"></video>`):exImg(x)?`<img src="${exImg(x)}" alt="">`:`<svg viewBox="0 0 24 24">${icOf(x)}</svg><em>3D demo</em>`}</div><div class="tx"><small>${esc(muscleOf(x))}</small><b>${esc(x.t)}</b><span>${meta(x,M)}</span></div></div>${r?`<div class="rest"><i>${mmss2(r)}</i><div><b>Rest</b><span>${mmss2(r)} ${r>=60?'minutes':'seconds'}</span></div></div>`:'<div class="rest none"></div>'}</div>`}).join('')}</div></div></div>
+   <div class="wotl2">${st.map((x,q)=>{const M=stepMeta(x),r=restFor(x)||(x.id==='run'||x.id==='mob'?0:0);return`<div class="ex${done.has(x.id)?' d':''}"><div class="exl">Exercise ${q+1}</div><div class="row" data-wo="${q}"><div class="th${exVid(x)?' vd':exImg(x)?' im':''}">${exVid(x)?(exVid(x).thumb?`<img src="${exVid(x).thumb}" alt="">`:`<video src="${exVid(x).url}#t=0.5" muted playsinline preload="metadata"></video>`):exImg(x)?`<img src="${exImg(x)}" alt="">`:`<svg viewBox="0 0 24 24">${icOf(x)}</svg><em>3D demo</em>`}</div><div class="tx"><small>${esc(muscleOf(x))}</small><b>${esc(x.t)}</b><span>${meta(x,M)}</span></div></div>${(r||x.x?.fx)?`<div class="rest"><i>${mmss2(r)}</i><div><b>Rest</b><span>${mmss2(r)} ${r>=60?'minutes':'seconds'}</span></div></div>`:'<div class="rest none"></div>'}</div>`}).join('')}</div></div></div>
    <div class="wobot">${pre?`<button class="obnext prev" type="button" disabled>Starts ${esc(fmtD(ds))}</button>`:ds?`<button class="obnext prev" type="button" disabled>Past workout · ${esc(fmtD(ds))}</button>`:`${tip?'<div class="wotip">Tap here to start your workout!</div>':''}<button class="obnext" type="button" id="woGo">${done.size>=st.length?'Go through it again':done.size?'Continue workout':'Start workout'}</button>`}</div>`;
   el.hidden=false;const sc=$('#woSc');sc.scrollTop=0;sc.onscroll=()=>el.classList.toggle('scr',sc.scrollTop>150)}
 $('#wo').addEventListener('click',e=>{const t=e.target.closest('#woX,#woM,#woGo,[data-wo]');if(!t)return;
