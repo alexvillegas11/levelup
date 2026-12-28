@@ -2289,11 +2289,11 @@ const ALIAS={chest:'middle chest',lats:'upper lats','upper back':'rhomboids',tra
 const regName=r=>ALIAS[r]||r;
 /* ===== 75-day program: steps, daily mile, strength + vertical + 7:00 mile ===== */
 const EX={
-  dbbench:{n:'Dumbbell bench press',k:'db',comp:1},
-  ohp:{n:'Dumbbell shoulder press',k:'db',comp:1},
+  dbbench:{n:'Dumbbell Bench Press',k:'db',comp:1},
+  ohp:{n:'Shoulder Press',k:'db',comp:1},
   dips:{n:'Dips',k:'bw'},
   pike:{n:'Pike push-ups → handstand push-ups',k:'bw'},
-  latr:{n:'Lateral raises',k:'db'},
+  latr:{n:'Dumbbell Lateral Raises',k:'db'},
   trix:{n:'Overhead triceps extension',k:'db'},
   hlr:{n:'Hanging Leg Raises',k:'bw'},
   box:{n:'Box jumps',k:'plyo'},
@@ -2331,6 +2331,10 @@ Object.entries({
  stepup:['db box','single','quads,glute max'],nordic:['','ham','hamstrings'],seatcalf:['cable','calf','soleus'],hs:['','vpush','front delts,triceps'],lsit:['','core','lower abs,hip flexors,triceps'],pushup:['','hpush','middle chest,triceps,front delts']
 }).forEach(([id,[eq,g,m]])=>Object.assign(EX[id],{eq:eq?eq.split(' '):[],g,m:m.split(',')}));
 Object.assign(EX,{
+ incdb:{n:'Incline Dumbbell Bench Press',k:'db',comp:1,eq:['db','bench'],g:'hpush',m:['upper chest','front delts','triceps'],an:'dbbench'},
+ declfly:{n:'Decline Cable Flies',k:'cable',eq:['cable'],g:'hpush',m:['middle chest','upper chest'],an:'dbbench'},
+ cfront:{n:'Single Arm Cable Front Raise',k:'cable',eq:['cable'],g:'side',m:['front delts'],an:'latr'},
+ clat:{n:'Single Arm Cable Lateral Raise',k:'cable',eq:['cable'],g:'side',m:['side delts'],an:'latr'},
  toetouch:{n:'Toe Touches',k:'bw',eq:[],g:'core',m:['upper abs','lower abs'],an:'deadbug'},
  hipthrust:{n:'Hip Thrust Machine',k:'cable',comp:1,lower:1,eq:['cable'],g:'hinge',m:['glute max','hamstrings'],an:'rdl'},
  hamcurl:{n:'Hamstring Curls',k:'cable',lower:1,eq:['cable'],g:'ham',m:['hamstrings'],an:'rdl'},
@@ -2381,7 +2385,7 @@ function resolveEx(id,ds=today(),fixed){const S=swapsDoc(),d=(S.day||{})[ds]||{}
   if(!fixed&&!canDo(t)){const a=altsFor(id).find(x=>!x.hurt)||altsFor(id)[0];if(a)return{id:a.id,auto:true}}return{id:t,swapped:t!==id}}
 const DAYS=[
   {d:'Legs',name:'Legs and Abs',type:'Strength',min:60,ex:['mclimb','toetouch','deadbug','hlr','squat','hipthrust','hamcurl','stepup','legext'],fx:{mclimb:[1,30,'Abs',30],toetouch:[1,15,'Abs',30],deadbug:[1,20,'Abs',30],hlr:[1,10,'Abs',30],squat:[3,12,'Glutes',90],hipthrust:[3,12,'Glutes',90],hamcurl:[4,12,'Hamstrings',90],stepup:[3,12,'Quads',90],legext:[3,12,'Quads',90]},P:['quads','glute max','hamstrings','calves'],S:['adductors','lower abs','upper abs','lower back']},
-  {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:55,ex:['dbbench','ohp','dips','pike','latr','pushup','rdelt'],P:['middle chest','upper chest','front delts','side delts'],S:['triceps','rear delts','serratus']},
+  {d:'Chest',name:'Chest and Shoulders',type:'Strength',min:55,ex:['dbbench','incdb','declfly','ohp','cfront','latr','clat'],fx:{dbbench:[3,12,'Chest',90],incdb:[3,12,'Chest',90],declfly:[3,12,'Chest',90],ohp:[3,12,'Shoulders',90],cfront:[3,12,'Shoulders',90],latr:[3,12,'Shoulders',90],clat:[3,12,'Shoulders',90]},P:['middle chest','upper chest','front delts','side delts'],S:['triceps','rear delts','serratus']},
   {d:'Back',name:'Back',type:'Strength',min:55,ex:['pullup','row','pulldown','trapdl','facepull','ytw'],P:['upper lats','lower lats','rhomboids','middle traps'],S:['rear delts','biceps','lower back','glute max']},
   {d:'Abs',name:'Abs and Cardio',type:'Cardio',min:50,ex:['plank','splank','hlr','mclimb','deadbug','lsit'],run:'cardio',P:['upper abs','lower abs','obliques','quads'],S:['hip flexors','calves','serratus','hamstrings']},
   {d:'Arms',name:'Biceps and Triceps',type:'Strength',min:50,ex:['curl','hammer','trix','pushdown','diamond','dips'],P:['biceps','triceps'],S:['outer forearm','inner forearm','front delts']}
