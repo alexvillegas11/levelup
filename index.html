@@ -1795,6 +1795,9 @@ body:not(.on-store) .sxh,body:not(.on-prog) .wph,html.blk .sxh,html.blk .wph{pos
 
 /* while the player is open, nothing of the app behind it is rendered (iOS was tinting the strip from the Home page underneath) */
 html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!important}
+
+/* Let's Start: sit above the hero caption so the whole button is tappable */
+.hgo{z-index:6!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s}.hgo:active{transform:translateX(-50%) scale(.96)!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
