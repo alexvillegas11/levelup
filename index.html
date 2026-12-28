@@ -1761,6 +1761,8 @@ body.on-prog .top{display:none!important}
 
 /* player is scrollable by 1px so it can nudge iOS into re-tinting the status strip */
 .wp{overflow-y:auto!important;overscroll-behavior:none}.wp::after{content:'';position:absolute;left:0;top:100%;width:1px;height:2px;pointer-events:none}
+
+.wpnum{-webkit-tap-highlight-color:transparent}.wpnum:active{transform:none!important;opacity:1!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -5078,7 +5080,7 @@ $('#wp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t){
   if(id==='wpX'){wpExitAsk();return}if(id==='wpFin'){wpClose();go('today');return}if(id==='wpNext'){wpNext();return}if(id==='wpPrev'){wpPrev();return}
   if(id==='wpAddV'&&s){pickDemoVideo(s);return}if(id==='wpQ'){wpQueue();return}if(id==='wpQ2'){if(s)openExInfo(s);return}if(id==='wpNm'){if(s)openExDet(s);return}if(id==='wpSw'&&s&&s.x){if(WP.W.quick||(s.x.orig===s.x.id&&!altsFor(s.x.orig).some(q=>q.id!==s.x.id)))noAlt(s);else openSwap(s.x.orig,s.x.id);return}
   if(id==='wpRs'){clearInterval(WP.iv);WP.rest=0;wpRender();return}if(id==='wpR15'){WP.rest+=15;WP.rtot+=15;return}
-  if(id==='wpNum'&&s){const M=stepMeta(s);if(M.kind==='time'){if(WP.tiv){wpStopT();wpRender();return}WP.tl=WP.r||M.target;WP.tiv=setInterval(()=>{if(WP.paused)return;WP.tl--;const b=$('#wpNum b');if(b)b.textContent=WP.tl;if(WP.tl<=0){wpStopT();lkBeep();wpNext()}},1000);wpRender()}else if(M.kind!=='step')wpAdjust()}});
+  if(id==='wpNum'&&s){const M=stepMeta(s);if(M.kind==='time'){if(WP.tiv){wpStopT();wpRender();return}WP.tl=WP.r||M.target;WP.tiv=setInterval(()=>{if(WP.paused)return;WP.tl--;const b=$('#wpNum b');if(b)b.textContent=WP.tl;if(WP.tl<=0){wpStopT();lkBeep();wpNext()}},1000);wpRender()}}});
 /* closing a sheet over the player resumes its demo */
 
 /* coach marks */
