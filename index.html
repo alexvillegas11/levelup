@@ -1798,6 +1798,50 @@ html.wpon #slides,html.wpon header.top,html.wpon nav.tabbar{visibility:hidden!im
 
 /* Let's Start: sit above the hero caption so the whole button is tappable */
 .hgo{z-index:6!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s}.hgo:active{transform:translateX(-50%) scale(.96)!important}
+
+/* ===== workout queue sheet (Xeela) ===== */
+#qs{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,0);transition:background .28s}
+#qs.on{background:rgba(0,0,0,.45)}
+#qs .qsp{position:absolute;left:0;right:0;top:env(safe-area-inset-top);bottom:0;background:#fff;border-radius:24px 24px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);font-family:var(--f);color:#111;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#qs.on .qsp{transform:none}#qs.now .qsp{transition:none}
+.qsa{background:#eff4fb;border-radius:0 0 30px 30px;padding:13px 0 35px}
+.qsg{display:block;width:56px;height:4px;border-radius:2px;background:#c9c9c9;margin:0 auto}
+.qsa h3{display:flex;align-items:center;gap:12px;margin:39px 17px 21px;font:700 22.5px var(--f);letter-spacing:.01em}
+.qsa h3 i{width:11px;height:11px;border-radius:50%;background:#1a5cf0;box-shadow:0 0 0 2px rgba(26,92,240,.15),0 0 10px rgba(26,92,240,.65);margin-left:-1px}
+.qsr{display:flex;align-items:center;padding:17px 0 17px 21px;border-bottom:1px solid #e5e5e5;background:#fff;position:relative;touch-action:pan-y}
+.qsr.a{padding:0 17px;border:0;background:none}
+.qst{width:64px;height:100px;border-radius:14px;overflow:hidden;flex:none;background:#1b1b1b;display:grid;place-items:center;color:#fff}
+.qst img{width:100%;height:100%;object-fit:cover;display:block}.qst img.im{object-fit:contain;background:#2a2a2a}.qst svg{width:28px;height:28px}
+.qsn{flex:1;min-width:0;margin-left:16px;cursor:pointer}
+.qsn b{display:block;font:700 16.5px var(--f);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qsn>span{display:flex;align-items:center;gap:9px;margin-top:8px;font:400 15px var(--f);color:#777;letter-spacing:.03em}
+.qsd{display:inline-flex;gap:5px}.qsd i{width:7px;height:7px;border-radius:50%;border:1.4px solid #8a8a8a;box-sizing:border-box}.qsd i.on{border:0;background:#1a5cf0}
+.qsr.a .qsd i{width:7.5px;height:7.5px}
+.qsh{flex:none;width:56px;height:56px;margin-right:16px;border:0;background:none;color:#7a7a7a;display:grid;place-items:center;cursor:grab;touch-action:none}
+.qsr.drag{z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.qsh3{margin:55px 17px 19px;font:700 24.5px var(--f);letter-spacing:.01em;color:#111}
+.qsa+.qsh3{margin-top:44px}
+.qsj{display:inline-flex;align-items:center;gap:13px;height:32px;margin:17px 17px 0;padding:0 17px 0 16px;border-radius:999px;border:1px solid #cfd2d6;background:none;font:500 16px var(--f);letter-spacing:.03em;color:#111;cursor:pointer}
+.qsj[aria-pressed=true]{background:#1a5cf0;border-color:#1a5cf0;color:#fff}.qsj[aria-pressed=true] path{stroke:#fff}
+.qsth{display:grid;grid-template-columns:1fr 79px 79px;column-gap:44px;padding:0 34px 0 17px;margin:24px 0 18px;font:400 15px var(--f);color:#777;letter-spacing:.03em}
+.qsth span:nth-child(2),.qsth span:nth-child(3){text-align:center;white-space:nowrap}
+.qsrow{display:grid;grid-template-columns:1fr 79px 79px;column-gap:44px;align-items:center;height:56px;padding:0 34px 0 20px;position:relative}
+.qsrow.cur{background:#c3dcfb}.qsrow.cur::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#1a5cf0}
+.qsrow.jump{cursor:pointer}.qsrow.jump input{pointer-events:none}
+.qsc{width:26px;height:26px;border-radius:50%;border:2px solid #c4c8cf;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.qsc.ok{border:0;background:#1a5cf0}
+.qsrow input{width:79px;height:39px;border-radius:14px;border:1.5px solid #d6d6d6;background:#fff;text-align:center;font:700 19px var(--f);color:#111;outline:none;-moz-appearance:textfield;padding:0}
+.qsrow input::placeholder{color:#8a8a8a;font-weight:700}
+.qsrow input::-webkit-outer-spin-button,.qsrow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qsx{margin:16px 17px 0;color:#555;font:400 15px var(--f)}
+
+.qsa h3{font-size:19.8px!important;margin:37px 17px 21px!important}
+.qsn b{font-size:15px!important}
+.qsn>span{font-size:13px!important;letter-spacing:.02em!important;margin-top:7px!important;gap:8px!important}
+.qsh3{font-size:23.2px!important}
+.qsj{font-size:13.3px!important;gap:11px!important;height:31px!important;padding:0 18px 0 15px!important}.qsj svg{width:19px;height:19px}
+.qsth{font-size:12.8px!important;margin:22px 0 13px!important}
+.qsrow input{font-size:16.5px!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -5183,30 +5227,47 @@ function stepsFor(ds){const dow=dayIdx(ds),n=Math.max(1,dayNum(ds)||1),D=DAYS[do
 
 /* ===== queue sheet: active exercise sets + reorderable coming up ===== */
 let QJ=false;
-function openQueue(){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=stepMeta(s),done=new Set(WP.W.done||[]),sets=(WP.W.sets||{})[s.id]||[];
-  const dots=Array.from({length:M.sets},(_,k)=>`<i class="${sets[k]&&sets[k].r!=null?'on':''}"></i>`).join('');
-  const up=st.map((x,q)=>({x,q})).filter(o=>o.q!==WP.i&&!done.has(o.x.id));
-  openSheetHTML('Workout queue',`<div class="qact"><h4><i></i>Active exercise</h4><div class="qhd"><div class="qth"><svg viewBox="0 0 24 24">${icOf(s)}</svg></div><div><b>${esc(s.t)}</b><span class="qdots">${dots} ${M.sets} set${M.sets>1?'s':''}</span></div></div>
-   ${M.kind==='step'?`<p class="muted" style="margin:14px 0 6px">${esc(s.rx)}</p>`:`<button class="qjump" type="button" id="qJ" aria-pressed="${QJ}"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${QJ?'Tap a set to jump to it':'Jump set'}</button>
-   <div class="qtb${QJ?' jump':''}"><span>Set</span><span>${M.unit}</span><span>Weight (lbs)</span>${Array.from({length:M.sets},(_,k)=>{const v=sets[k]||{};return`<div class="qrow${k===WP.k?' cur':''}${v.r!=null?' ok':''}" data-qk="${k}"><div><span class="n">${v.r!=null?'✓':k+1}</span></div><div><input type="number" inputmode="numeric" data-qr="${k}" value="${v.r??(k===WP.k?WP.r:'')}" placeholder="${M.target??0}" ${QJ?'disabled':''}></div><div><input type="number" inputmode="decimal" step="2.5" data-qw="${k}" value="${M.w!=null?(v.w??(k===WP.k?WP.w??'':'')):''}" placeholder="--" ${M.w==null||QJ?'disabled':''}></div></div>`}).join('')}</div>`}</div>
-   ${up.length?`<div class="qup"><h4>Coming up</h4><div id="qUp">${up.map(o=>{const m=stepMeta(o.x);return`<div class="qli" data-qid="${o.x.id}"><div class="qth"><svg viewBox="0 0 24 24">${icOf(o.x)}</svg></div><div data-qgo="${o.q}" style="flex:1;cursor:pointer"><b>${esc(o.x.t)}</b><span>${m.kind==='step'?esc(o.x.rx):`<span class="qdots">${'<i></i>'.repeat(m.sets)}</span> ${m.sets} sets`}</span></div><button class="hd" type="button" aria-label="Drag to reorder"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`}).join('')}</div></div>`:''}`);
-  const body=$('#sheetBody');
-  body.oninput=e=>{const r=e.target.closest('[data-qr],[data-qw]');if(!r)return;const k=+(r.dataset.qr??r.dataset.qw),all=WP.W.sets=WP.W.sets||{},arr=all[s.id]=all[s.id]||[];arr[k]=arr[k]||{};
+function qThumb(x){const V=exVid(x),I=exImg(x);return V&&V.thumb?`<img src="${V.thumb}" alt="">`:I?`<img src="${I}" alt="" class="im">`:`<svg viewBox="0 0 24 24">${icOf(x)}</svg>`}
+function closeQueue(){const m=$('#qs');if(!m)return;m.classList.remove('on');QJ=false;setTimeout(()=>m.remove(),280)}
+function openQueue(keepScroll){const{st}=wfSteps(),s=st[WP.i];if(!s)return;const M=stepMeta(s),done=new Set(WP.W.done||[]),SETS=WP.W.sets||{},sets=SETS[s.id]||[];
+  const dn=x=>{const m=stepMeta(x),a=SETS[x.id]||[];return done.has(x.id)?m.sets:a.filter(v=>v&&v.r!=null).length};
+  const dots=(x,fill)=>{const m=stepMeta(x),n=fill??dn(x);return Array.from({length:m.sets},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')};
+  const setsTxt=x=>{const m=stepMeta(x);return m.kind==='step'?esc(x.rx||''):`${m.sets} set${m.sets===1?'':'s'}`};
+  const up=st.map((x,q)=>({x,q})).filter(o=>o.q!==WP.i&&!done.has(o.x.id)),cp=st.map((x,q)=>({x,q})).filter(o=>o.q!==WP.i&&done.has(o.x.id));
+  const row=(o,id)=>`<div class="qsr" data-qid="${o.x.id}"><span class="qst">${qThumb(o.x)}</span><div class="qsn" data-qgo="${o.q}"><b>${esc(o.x.t)}</b><span><span class="qsd">${stepMeta(o.x).kind==='step'?'':dots(o.x)}</span>${setsTxt(o.x)}</span></div><button class="qsh" type="button" aria-label="Drag to reorder"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`;
+  const tbl=M.kind==='step'?`<p class="qsx">${esc(s.rx||'')}</p>`:`<button class="qsj" type="button" id="qJ" aria-pressed="${QJ}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6.5 17.5 17 7M9 7h8v8" fill="none" stroke="#0b2a6b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>${QJ?'Tap a set':'Jump Set'}</button>
+   <div class="qsth"><span>Set</span><span>${M.unit}</span><span>Weight (lbs)</span></div>
+   ${Array.from({length:M.sets},(_,k)=>{const v=sets[k]||{},ok=v.r!=null;return`<div class="qsrow${k===WP.k?' cur':''}${QJ?' jump':''}" data-qk="${k}"><button class="qsc${ok?' ok':''}" type="button" data-qc="${k}" aria-label="Set ${k+1} ${ok?'done':'not done'}">${ok?'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</button><input type="number" inputmode="numeric" data-qr="${k}" value="${v.r??''}" placeholder="${k===WP.k?(WP.r??M.target??''):(M.target??'')}" ${QJ?'disabled':''}><input type="number" inputmode="decimal" step="any" data-qw="${k}" value="${v.w??''}" placeholder="--" ${QJ?'disabled':''}></div>`}).join('')}`;
+  let m=$('#qs');const sc=m?m.querySelector('.qsp').scrollTop:0;if(m)m.remove();m=document.createElement('div');m.id='qs';
+  m.innerHTML=`<div class="qsp" role="dialog" aria-label="Workout queue"><div class="qsa"><i class="qsg"></i><h3><i></i>Active Exercise</h3><div class="qsr a"><span class="qst">${qThumb(s)}</span><div class="qsn"><b>${esc(s.t)}</b><span><span class="qsd">${M.kind==='step'?'':dots(s)}</span>${setsTxt(s)}</span></div></div>${tbl}</div>
+   ${up.length?`<h3 class="qsh3">Coming up</h3><div id="qUp">${up.map(o=>row(o)).join('')}</div>`:''}
+   ${cp.length?`<h3 class="qsh3">Completed Exercises</h3><div>${cp.map(o=>row(o)).join('')}</div>`:''}</div>`;
+  document.body.appendChild(m);const P=m.querySelector('.qsp');if(keepScroll===true)P.scrollTop=sc;
+  if(keepScroll===true)m.classList.add('on','now');else requestAnimationFrame(()=>m.classList.add('on'));
+  m.addEventListener('click',e=>{if(e.target===m){closeQueue();return}
+    if(e.target.closest('#qJ')){QJ=!QJ;openQueue(true);return}
+    const c=e.target.closest('[data-qc]');if(c&&!QJ){const k=+c.dataset.qc,all=WP.W.sets=WP.W.sets||{},arr=all[s.id]=all[s.id]||[];arr[k]=arr[k]||{};if(arr[k].r!=null)delete arr[k].r;else arr[k].r=k===WP.k?(WP.r??M.target):(M.target??0);
+      wfSave({sets:all,...(WP.W.quick?{quick:true}:{})}).catch(()=>{});openQueue(true);return}
+    const r=e.target.closest('[data-qk]');if(r&&QJ){WP.k=+r.dataset.qk;const v=sets[WP.k]||{};WP.r=v.r??M.target;WP.w=v.w??WP.w;closeQueue();clearInterval(WP.iv);WP.rest=0;wpRender();return}
+    const g=e.target.closest('[data-qgo]');if(g){WP.i=+g.dataset.qgo;clearInterval(WP.iv);WP.rest=0;wpSetK();closeQueue();wpRender()}});
+  m.addEventListener('input',e=>{const r=e.target.closest('[data-qr],[data-qw]');if(!r)return;const k=+(r.dataset.qr??r.dataset.qw),all=WP.W.sets=WP.W.sets||{},arr=all[s.id]=all[s.id]||[];arr[k]=arr[k]||{};
     if(r.dataset.qr!=null){if(r.value==='')delete arr[k].r;else arr[k].r=+r.value;if(k===WP.k&&r.value!=='')WP.r=+r.value}else{if(r.value==='')delete arr[k].w;else arr[k].w=+r.value;if(k===WP.k&&r.value!=='')WP.w=+r.value}
-    clearTimeout(openQueue.t);openQueue.t=setTimeout(()=>wfSave({sets:all,...(WP.W.quick?{quick:true}:{})}).catch(()=>{}),500)};
-  body.onclick=e=>{if(e.target.closest('#qJ')){QJ=!QJ;openQueue();return}const row=e.target.closest('[data-qk]');if(row&&QJ){WP.k=+row.dataset.qk;const v=sets[WP.k]||{};WP.r=v.r??M.target;WP.w=v.w??WP.w;QJ=false;closeSheet();clearInterval(WP.iv);WP.rest=0;wpRender();return}
-    const g=e.target.closest('[data-qgo]');if(g){WP.i=+g.dataset.qgo;clearInterval(WP.iv);WP.rest=0;wpSetK();closeSheet();wpRender()}};
-  // drag to reorder coming up
+    clearTimeout(openQueue.t);openQueue.t=setTimeout(()=>wfSave({sets:all,...(WP.W.quick?{quick:true}:{})}).catch(()=>{}),500)});
+  /* swipe the sheet down to close */
+  let y0=null,dy=0;P.addEventListener('touchstart',e=>{if(P.scrollTop>0)return;y0=e.touches[0].clientY;dy=0},{passive:true});
+  P.addEventListener('touchmove',e=>{if(y0==null||e.target.closest('.qsh'))return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0&&P.scrollTop<=0){P.style.transition='none';P.style.transform=`translateY(${dy}px)`}},{passive:true});
+  P.addEventListener('touchend',()=>{if(y0==null)return;y0=null;P.style.transition='';P.style.transform='';if(dy>110)closeQueue()});
+  /* drag the handle to reorder "Coming up" */
   const list=$('#qUp');if(!list)return;let drag=null;
-  list.addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;const it=h.closest('.qli');e.preventDefault();h.setPointerCapture(e.pointerId);drag={it,y0:e.clientY,h};it.classList.add('drag')});
+  list.addEventListener('pointerdown',e=>{const h=e.target.closest('.qsh');if(!h)return;const it=h.closest('.qsr');e.preventDefault();h.setPointerCapture(e.pointerId);drag={it,y0:e.clientY};it.classList.add('drag')});
   list.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y0;drag.it.style.transform=`translateY(${dy}px)`;
     const sib=[...list.children].filter(x=>x!==drag.it),mid=drag.it.getBoundingClientRect().top+drag.it.offsetHeight/2;
-    for(const x of sib){const r=x.getBoundingClientRect(),m=r.top+r.height/2;if(mid<m&&x.compareDocumentPosition(drag.it)&Node.DOCUMENT_POSITION_FOLLOWING){list.insertBefore(drag.it,x);drag.y0=e.clientY;drag.it.style.transform='';break}
-      if(mid>m&&x.compareDocumentPosition(drag.it)&Node.DOCUMENT_POSITION_PRECEDING){list.insertBefore(drag.it,x.nextSibling);drag.y0=e.clientY;drag.it.style.transform='';break}}});
+    for(const x of sib){const r=x.getBoundingClientRect(),mm=r.top+r.height/2;if(mid<mm&&x.compareDocumentPosition(drag.it)&Node.DOCUMENT_POSITION_FOLLOWING){list.insertBefore(drag.it,x);drag.y0=e.clientY;drag.it.style.transform='';break}
+      if(mid>mm&&x.compareDocumentPosition(drag.it)&Node.DOCUMENT_POSITION_PRECEDING){list.insertBefore(drag.it,x.nextSibling);drag.y0=e.clientY;drag.it.style.transform='';break}}});
   const end=async()=>{if(!drag)return;drag.it.style.transform='';drag.it.classList.remove('drag');drag=null;
-    const ids=[...list.children].map(x=>x.dataset.qid),{st:s2}=wfSteps(),dn=s2.filter(x=>done.has(x.id)).map(x=>x.id),cur=s2[WP.i].id,order=[...dn,cur,...ids];
+    const ids=[...list.children].map(x=>x.dataset.qid),{st:s2}=wfSteps(),dn2=s2.filter(x=>done.has(x.id)).map(x=>x.id),cur=s2[WP.i].id,order=[...dn2,cur,...ids];
     WP.W.order=order;try{await wfSave({order,sets:WP.W.sets||{},done:WP.W.done||[],...(WP.W.quick?{quick:true}:{})})}catch(_){}
-    setTimeout(()=>{const{st:s3}=wfSteps();WP.i=Math.max(0,s3.findIndex(x=>x.id===cur));list.querySelectorAll('[data-qgo]').forEach(el=>{const id=el.closest('.qli').dataset.qid;el.dataset.qgo=s3.findIndex(x=>x.id===id)})},300)};
+    setTimeout(()=>{const{st:s3}=wfSteps();WP.i=Math.max(0,s3.findIndex(x=>x.id===cur));list.querySelectorAll('[data-qgo]').forEach(el=>{const id=el.closest('.qsr').dataset.qid;el.dataset.qgo=s3.findIndex(x=>x.id===id)})},300)};
   list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end)}
 
 /* ===== exercise details with muscles worked ===== */
