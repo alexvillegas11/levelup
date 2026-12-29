@@ -1,6 +1,6 @@
 {
-  "name": "Level Up Journal",
-  "short_name": "Level Up",
+  "name": "Valor",
+  "short_name": "Valor",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

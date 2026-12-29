@@ -1,4 +1,4 @@
-/* Level Up Journal — standalone platform layer.
+/* Valor — standalone platform layer.
    Replaces the claude.ai artifact services with on-phone storage (IndexedDB),
    an AI proxy on your own Cloudflare Worker, and cloud/file backups. */
 (() => {
@@ -67,7 +67,7 @@
   const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = no; r.readAsDataURL(blob); });
   async function sample(prompt, opts = {}) {
     const c = cfg();
-    if (!c.url || !c.key) { const e = new Error('Set up AI first: tap LEVEL UP at the top, then add your server address and passcode.'); e.code = 'not_granted'; throw e; }
+    if (!c.url || !c.key) { const e = new Error('Set up AI first: tap VALOR at the top, then add your server address and passcode.'); e.code = 'not_granted'; throw e; }
     const images = [];
     for (const im of (opts.images || [])) { const d = typeof im === 'string' ? im : await b64(im); const m = d.match(/^data:([^;]+);base64,(.*)$/); if (m) images.push({ type: m[1], data: m[2] }); }
     let r;
@@ -129,10 +129,10 @@
     return { n, v };
   }
   async function importData(o, replace = true) {
-    if (!o || typeof o !== 'object') throw new Error('That isn’t a Level Up backup.');
+    if (!o || typeof o !== 'object') throw new Error('That isn’t a Valor backup.');
     let d = o.docs;
     if (Array.isArray(o)) d = Object.fromEntries(o.map(x => [x.id, x.data || x]));
-    if (!d || typeof d !== 'object') throw new Error('That isn’t a Level Up backup.');
+    if (!d || typeof d !== 'object') throw new Error('That isn’t a Valor backup.');
     if (replace) { await req(tx('docs', 'readwrite').clear()); docs.clear(); }
     const st = tx('docs', 'readwrite');
     for (const [id, v] of Object.entries(d)) { docs.set(id, v); st.put(v, id); }
@@ -195,7 +195,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pullHealth(); pullQuick(); } });
   setInterval(() => { if (document.visibilityState === 'visible') { pullHealth(); pullQuick(); } }, 60000);
 
-  /* ---------- settings sheet (tap LEVEL UP at the top) ---------- */
+  /* ---------- settings sheet (tap VALOR at the top) ---------- */
   const css = `#luSet{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 #luSet.on{display:flex}#luSet .p{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#11141b;color:#f2f5f9;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));font:15px/1.5 Inter,system-ui,sans-serif;border-top:1px solid rgba(255,255,255,.1)}
 #luSet h3{letter-spacing:0;text-transform:none}#luSet .m:empty{display:none}#luSet .rem{display:grid;grid-template-columns:auto 124px minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}#luSet .rem input[type=checkbox]{width:22px;height:22px}#luSet .rem input[type=time]{padding:10px 6px}#luSet .rem .del{border:0;color:#8d96a5;padding:6px 8px;min-height:auto}#luSet #luMsg{color:#6fd8ff;font-weight:600}#luSet h2{font:700 22px Sora,Inter,sans-serif;margin:0 0 4px}#luSet h3{font:600 13px Inter,sans-serif;color:#8d96a5;margin:22px 0 8px}
@@ -264,14 +264,14 @@
     const L = rems(), esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     el.querySelector('#luRems').innerHTML = L.map((r, i) => `<div class="rem" data-ri="${i}"><input type="checkbox" data-rk="on" ${r.on ? 'checked' : ''} aria-label="Reminder on"><input type="time" step="300" data-rk="t" value="${esc(r.t)}" aria-label="Time"><input data-rk="title" value="${esc(r.title)}" aria-label="Reminder text"><button type="button" class="del" data-a="remdel" data-ri="${i}" aria-label="Delete reminder">✕</button></div>`).join('');
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-    el.querySelector('#luRemNote').textContent = !('PushManager' in window) || !standalone ? 'Reminders work when you open Level Up from its Home Screen icon (iPhone with iOS 16.4 or newer).' : (typeof Notification !== 'undefined' && Notification.permission === 'granted' && cfg().remOn ? 'On. Times are rounded to 5 minutes.' : 'Set your times, then tap Save reminders and allow notifications.');
+    el.querySelector('#luRemNote').textContent = !('PushManager' in window) || !standalone ? 'Reminders work when you open Valor from its Home Screen icon (iPhone with iOS 16.4 or newer).' : (typeof Notification !== 'undefined' && Notification.permission === 'granted' && cfg().remOn ? 'On. Times are rounded to 5 minutes.' : 'Set your times, then tap Save reminders and allow notifications.');
   }
-  function readRems(el) { return [...el.querySelectorAll('.rem')].map((row, i) => { const o = rems()[i] || {}; return { ...o, id: o.id || 'r' + Date.now().toString(36) + i, on: row.querySelector('[data-rk=on]').checked, t: r5(row.querySelector('[data-rk=t]').value), title: row.querySelector('[data-rk=title]').value.trim() || 'Level Up', body: o.body && o.title === row.querySelector('[data-rk=title]').value.trim() ? o.body : '' }; }); }
+  function readRems(el) { return [...el.querySelectorAll('.rem')].map((row, i) => { const o = rems()[i] || {}; return { ...o, id: o.id || 'r' + Date.now().toString(36) + i, on: row.querySelector('[data-rk=on]').checked, t: r5(row.querySelector('[data-rk=t]').value), title: row.querySelector('[data-rk=title]').value.trim() || 'Valor', body: o.body && o.title === row.querySelector('[data-rk=title]').value.trim() ? o.body : '' }; }); }
   async function saveRems(el) {
     const c = cfg(); if (!c.url || !c.key) throw new Error('Add your server address and passcode first.');
-    if (!('PushManager' in window) || !('serviceWorker' in navigator)) throw new Error('Open Level Up from its Home Screen icon to turn on reminders.');
+    if (!('PushManager' in window) || !('serviceWorker' in navigator)) throw new Error('Open Valor from its Home Screen icon to turn on reminders.');
     c.rem = readRems(el); setCfg(c);
-    const perm = await Notification.requestPermission(); if (perm !== 'granted') throw new Error('Notifications are off. Turn them on in iPhone Settings > Notifications > Level Up.');
+    const perm = await Notification.requestPermission(); if (perm !== 'granted') throw new Error('Notifications are off. Turn them on in iPhone Settings > Notifications > Valor.');
     const kr = await fetch(server() + '/push/key', { headers: { 'X-App-Key': c.key } }); const kj = await kr.json(); if (!kr.ok) throw new Error(kj.error || 'Server error');
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
