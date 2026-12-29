@@ -4641,7 +4641,39 @@ Reply with ONLY JSON: {"headline":"one sentence verdict","score":0-100 (share of
   catch(err){msg.textContent=aiErr(err)}e.target.disabled=false});
 
 /* ===== render ===== */
-function render(){
+
+/* ===== pink theme for women who sign up (Female) ===== */
+let FEMPREV=false;
+const FEM={bg:'#f5dde0',ink:'#5a2a35',line:'#c9707f',deep:'#4a2330'};
+function applyTheme(){const P=(typeof items!=='undefined'&&items.find(i=>i.id==='profile'))||{},on=FEMPREV||P.sex==='female';
+  if(on&&!document.getElementById('femCss'))buildFemCss();document.body.classList.toggle('fem',on)}
+function femCol(c,isBg){let r,g,b;const h=c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if(h){let x=h[1];if(x.length===3)x=x.replace(/./g,'$&$&');const n=parseInt(x,16);r=n>>16&255;g=n>>8&255;b=n&255}else{const m=c.match(/rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/i);if(!m)return null;r=+m[1];g=+m[2];b=+m[3]}
+  const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,d=mx-mn;if(d<.08)return null;const sat=d/(1-Math.abs(2*l-1));
+  let hu;const R=r/255,G=g/255,B=b/255;if(mx===R)hu=60*(((G-B)/d)%6);else if(mx===G)hu=60*((B-R)/d+2);else hu=60*((R-G)/d+4);if(hu<0)hu+=360;
+  if(hu<195||hu>250||sat<.3)return null;
+  if(l<.3)return FEM.deep;if(l>.86)return '#fdf1f3';if(l>.7)return isBg?'#fbe8eb':'#e3a3ae';return isBg?FEM.bg:FEM.line}
+const FEMRX=/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)/gi;
+function femVal(v,isBg){let ch=false;const o=v.replace(FEMRX,c=>{const n=femCol(c,isBg);if(n){ch=true;const a=c.match(/rgba\([^)]*,\s*([\d.]+)\s*\)$/i);return a&&+a[1]<1?n+Math.round(+a[1]*255).toString(16).padStart(2,'0'):n}return c});return ch?o:null}
+function buildFemCss(){const BGP=/^(background|background-color|background-image|border|border-color|border-top|border-bottom|border-left|border-right|border-top-color|border-bottom-color|border-left-color|border-right-color|box-shadow|outline|outline-color)$/,out=[];
+  const sel=t=>t.split(',').map(x=>{x=x.trim();return /^(html|:root)\b/.test(x)?x.replace(/^(html|:root)/,'$1:has(body.fem)'):/^body\b/.test(x)?'body.fem'+x.slice(4):'body.fem '+x}).join(',');
+  const walk=rules=>{for(const r of rules){if(r.cssRules&&!r.selectorText){if(r.media)continue;walk(r.cssRules);continue}if(!r.style||!r.selectorText)continue;
+    const st=r.style,dec=[];let pinkBg=false;
+    for(let i=0;i<st.length;i++){const p=st[i];let v=st.getPropertyValue(p);if(!v)continue;const bg=BGP.test(p);
+      if(/var\(--(ob|cy)\)/.test(v)){v=v.replace(/var\(--(ob|cy)\)/g,bg?FEM.bg:FEM.line);dec.push(`${p}:${v} !important`);if(/^background/.test(p))pinkBg=true;continue}
+      if(p==='--ob'){dec.push(`--ob:${FEM.bg} !important`);continue}if(p==='--cy'){dec.push(`--cy:${FEM.line} !important`);continue}const nv=femVal(v,bg);if(nv){dec.push(`${p}:${nv} !important`);if(/^background/.test(p)&&/f5dde0|fbe8eb/i.test(nv))pinkBg=true}}
+    if(/background[^;]*var\(--ob\)/.test(st.cssText))pinkBg=true;if(pinkBg){const c=st.getPropertyValue('color');if(!c||/#fff\b|#ffffff|255, 255, 255|white/i.test(c))dec.push(`color:${FEM.ink} !important`)}
+    if(dec.length)out.push(sel(r.selectorText)+'{'+dec.join(';')+'}')}};
+  for(const sh of document.styleSheets){if(sh.ownerNode&&sh.ownerNode.id==='femCss')continue;try{walk(sh.cssRules)}catch(_){}}
+  const el=document.createElement('style');el.id='femCss';el.textContent=`body.fem{--ob:${FEM.bg};--cy:${FEM.line}}`+out.join('\n')+`body.fem .obsxb:not(.female)[aria-pressed="true"],body.fem .obsxb:not(.female)[aria-pressed="true"] b,body.fem .obsxb:not(.female)[aria-pressed="true"] small{color:${FEM.ink}!important}`;document.head.appendChild(el);
+  // inline colours in generated HTML/SVG
+  const fix=n=>{if(!document.body.classList.contains('fem')||n.nodeType!==1)return;const els=[n,...n.querySelectorAll('[fill],[stroke],[stop-color],[style]')];
+    for(const e of els){for(const a of['fill','stroke','stop-color']){const v=e.getAttribute&&e.getAttribute(a);if(v){const nv=femVal(v,false);if(nv)e.setAttribute(a,nv)}}
+      const sv=e.getAttribute&&e.getAttribute('style');if(sv&&FEMRX.test(sv)){FEMRX.lastIndex=0;const nv=sv.replace(/(background(?:-color)?|border(?:-color)?)\s*:\s*([^;]+)/gi,(m,p,v)=>{const x=femVal(v,true);return x?`${p}:${x}`:m}).replace(/(^|;)\s*(color|fill|stroke)\s*:\s*([^;]+)/gi,(m,s0,p,v)=>{const x=femVal(v,false);return x?`${s0}${p}:${x}`:m});if(nv!==sv)e.setAttribute('style',nv)}FEMRX.lastIndex=0}};
+  fix(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(fix)}}).observe(document.body,{childList:true,subtree:true})}
+
+function render(){try{applyTheme()}catch(_){}
+
   BS=bodyStats();
   renderStats();applyShape();renderSession();renderC75();renderLifts();renderReady();renderBed();renderMileProj();renderRecovery();renderHealth();renderLoad();renderInjuries();renderWeek();renderMealPlan();
   renderFuel();renderWater();renderSaved();renderGroc();try{renderAvatar();if($('#prf')&&!$('#prf').hidden)prfRender()}catch(_){};try{if(document.body.classList.contains('on-store')||!$('#storeWrap').innerHTML)renderStore();else renderStore();seNotify()}catch(_){};if(!$('#grp').hidden&&GRP.q==null)grpRender();renderEq();renderToday();renderHome();renderBudget();renderPSum();renderCT();renderKick();renderCd();wpSync();maybeCI();moveToJan1();setTimeout(maybeOB,0);renderFolds();renderPlanWeek();renderWkUI();renderWF();renderReview();renderCheckpoints();renderMeasures();renderLook();renderMilestones();renderGal();applyView();
@@ -4961,7 +4993,7 @@ async function obSave(){if(!col){toast('Sign in to save.');return}const a=OB.a,b
 $('#ob').addEventListener('click',e=>{const t=e.target.closest('#obBack,#obNext,[data-ov],[data-unit]');if(!t)return;
   if(t.id==='obBack')obGo(-1);else if(t.id==='obNext'){if(obCanNext())obGo(1)}
   else if(t.dataset.unit){OB.a.unit=t.dataset.unit;obRender()}
-  else{const k=OBS[OB.i],key={sex:'sex',exp:'exp',act:'act',where:'where',diet:'diet',glp:'glp'}[k];if(key){OB.a[key]=t.dataset.ov;obRender()}}});
+  else{const k=OBS[OB.i],key={sex:'sex',exp:'exp',act:'act',where:'where',diet:'diet',glp:'glp'}[k];if(key){OB.a[key]=t.dataset.ov;if(OB.preview&&key==='sex'){FEMPREV=OB.a.sex==='female';applyTheme()}obRender()}}});
 function maybeOB(){if(OB.open||maybeOB.done||!col||!window.__snapOK)return;const P=items.find(i=>i.id==='profile');if(P&&P.onboarded){maybeOB.done=true;return}maybeOB.done=true;openOB(true)}
 document.addEventListener('click',e=>{if(e.target.closest('#pRedo'))openOB(false)});
 
