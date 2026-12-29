@@ -101,20 +101,27 @@
   }
   // backup file: data + demo videos in one file. Layout: "LUBK2" + 10-digit header length + header JSON + data JSON + video bytes
   const enc = new TextEncoder();
-  async function backupFile() {
+  const PART_MAX = 45e6; let PARTS = [];
+  async function backupParts() {
     const data = enc.encode(JSON.stringify(await exportData()));
     let vids = [];
     try { vids = window.luVidList ? await window.luVidList() : []; } catch (_) { vids = []; }
-    const hdr = enc.encode(JSON.stringify({ app: 'levelup', v: 2, at: new Date().toISOString(), dataLen: data.length, vids: vids.map(x => ({ key: x.key, size: x.blob.size, type: x.blob.type || 'video/mp4', meta: x.meta })) }));
-    const name = 'levelup-backup-' + new Date().toISOString().slice(0, 10) + (vids.length ? '-with-videos' : '') + '.lubk';
-    return new File([enc.encode('LUBK2'), enc.encode(String(hdr.length).padStart(10, '0')), hdr, data, ...vids.map(x => x.blob)], name, { type: 'application/octet-stream' });
+    const groups = [[]]; let sz = 0;
+    for (const x of vids) { const g = groups[groups.length - 1]; if (g.length && sz + x.blob.size > PART_MAX) { groups.push([x]); sz = x.blob.size; } else { g.push(x); sz += x.blob.size; } }
+    const day = new Date().toISOString().slice(0, 10), N = groups.length;
+    return groups.map((g, i) => {
+      const d = i === 0 ? data : new Uint8Array(0);
+      const hdr = enc.encode(JSON.stringify({ app: 'levelup', v: 2, part: i + 1, of: N, at: new Date().toISOString(), dataLen: d.length, vids: g.map(x => ({ key: x.key, size: x.blob.size, type: x.blob.type || 'video/mp4', meta: x.meta })) }));
+      const bytes = d.length + g.reduce((a, x) => a + x.blob.size, 0);
+      return { n: g.length, bytes, make: () => new File([enc.encode('LUBK2'), enc.encode(String(hdr.length).padStart(10, '0')), hdr, d, ...g.map(x => x.blob)], 'levelup-backup-' + day + (N > 1 ? '-part' + (i + 1) + 'of' + N : '') + '.lubk', { type: 'application/octet-stream' }) };
+    });
   }
   async function restoreFile(f) {
     const head = await f.slice(0, 15).text();
     if (!head.startsWith('LUBK2')) return { n: await importData(JSON.parse(await f.text())), v: 0 };
     const hl = parseInt(head.slice(5, 15), 10); let pos = 15;
     const H = JSON.parse(await f.slice(pos, pos + hl).text()); pos += hl;
-    const n = await importData(JSON.parse(await f.slice(pos, pos + H.dataLen).text())); pos += H.dataLen;
+    const n = H.dataLen ? await importData(JSON.parse(await f.slice(pos, pos + H.dataLen).text())) : 0; pos += H.dataLen;
     let v = 0;
     const all = H.vids || [];
     for (const x of all) { const b = f.slice(pos, pos + x.size, x.type); pos += x.size; if (!window.luVidPut) break; if (window.__luMsg) window.__luMsg('Restoring video ' + (v + 1) + ' of ' + all.length + '…'); try { await window.luVidPut(x.key, b, x.meta || {}); v++; } catch (_) {} await new Promise(r => setTimeout(r, 50)); }
@@ -205,9 +212,9 @@
 <label for="luKey">Passcode</label><input id="luKey" type="password" autocapitalize="off" autocorrect="off"><div class="r"><button class="pr" type="button" data-a="save">Save</button><button type="button" data-a="test">Test AI</button></div>
 <h3>Reminders</h3><p class="m" id="luRemNote" style="margin-top:0"></p><div id="luRems"></div><div class="r"><button type="button" data-a="remadd">+ Add reminder</button><button class="pr" type="button" data-a="remon">Save reminders</button><button type="button" data-a="remtest">Send test</button></div>
 <h3>Backups</h3><p class="m" id="luLast" style="margin-top:0"></p><div class="r"><button type="button" data-a="bk">Back up now</button><button type="button" data-a="rs">Restore from cloud</button></div>
-<div class="r"><button type="button" data-a="file">Save backup file</button><button type="button" data-a="open">Restore from file</button></div>
+<div class="r"><button type="button" data-a="file">Save backup file</button><button type="button" data-a="open">Restore from file</button></div><div id="luParts"></div>
 <h3>Move data from the claude.ai version</h3><label for="luPaste">Paste the data you copied there</label><textarea id="luPaste" placeholder="Paste here"></textarea><div class="r"><button type="button" data-a="paste">Import pasted data</button></div>
-<input type="file" id="luFile" hidden></div>`;
+<input type="file" id="luFile" multiple hidden></div>`;
     document.body.appendChild(el);
     const msg = t => { el.querySelector('#luMsg').textContent = t; };
     const fill = () => { const c = cfg(); el.querySelector('#luUrl').value = c.url || ''; el.querySelector('#luKey').value = c.key || ''; el.querySelector('#luLast').textContent = c.lastBackup ? 'Last cloud backup: ' + c.lastBackup : 'No cloud backup yet. It runs by itself once a day when you open the app.'; };
@@ -226,15 +233,21 @@
         if (k === 'bk') { msg('Backing up…'); await cloudBackup(); fill(); msg('Backed up to your Cloudflare account.'); }
         if (k === 'rs') { msg('Restoring…'); const n = await cloudRestore(); msg('Restored ' + n + ' items.'); }
         if (k === 'file') {
-          msg('Preparing backup…'); const f = await backupFile();
-          if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); msg('Saved. Pick "Save to Files" if you haven’t.'); }
-          else { const u = URL.createObjectURL(f), l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); msg('Downloaded.'); }
+          msg('Preparing backup…'); PARTS = await backupParts(); const box = el.querySelector('#luParts');
+          const mb = b => b > 1e6 ? (b / 1e6).toFixed(0) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+          box.innerHTML = PARTS.map((p, i) => `<div class="r"><button type="button" class="pr" data-a="part" data-pi="${i}">Save ${PARTS.length > 1 ? 'part ' + (i + 1) + ' of ' + PARTS.length : 'backup'} (${i === 0 ? 'your data' + (p.n ? ' + ' : '') : ''}${p.n ? p.n + ' video' + (p.n === 1 ? '' : 's') : ''}, ${mb(p.bytes)})</button></div>`).join('');
+          msg(PARTS.length > 1 ? 'Your videos are split into ' + PARTS.length + ' files so the phone doesn’t run out of memory. Tap each one and pick "Save to Files".' : 'Tap Save backup, then pick "Save to Files".');
+        }
+        if (k === 'part') {
+          const i = +a.dataset.pi, f = PARTS[i].make();
+          if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); a.textContent = '✓ Saved ' + f.name; a.classList.remove('pr'); }
+          else { const u = URL.createObjectURL(f), l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); a.textContent = '✓ Downloaded ' + f.name; }
         }
         if (k === 'open') el.querySelector('#luFile').click();
         if (k === 'paste') { const t = el.querySelector('#luPaste').value.trim(); if (!t) { msg('Paste the data first.'); return; } const n = await importData(JSON.parse(t)); el.querySelector('#luPaste').value = ''; msg('Imported ' + n + ' items. You’re all set.'); }
       } catch (err) { if (err && err.name === 'AbortError') return; msg(err && err.message ? err.message : String(err)); }
     });
-    el.querySelector('#luFile').onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; try { msg('Restoring…'); window.__luMsg = msg; const r = await restoreFile(f); msg('Restored ' + r.n + ' items' + (r.v ? ' and ' + r.v + ' demo video' + (r.v === 1 ? '' : 's') : '') + '.'); } catch (err) { msg(err.message || String(err)); } };
+    el.querySelector('#luFile').onchange = async ev => { const fs = [...ev.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); ev.target.value = ''; if (!fs.length) return; let n = 0, v = 0; try { window.__luMsg = msg; for (const f of fs) { msg('Restoring ' + f.name + '…'); const r = await restoreFile(f); n += r.n; v += r.v; } msg('Restored ' + n + ' items' + (v ? ' and ' + v + ' demo video' + (v === 1 ? '' : 's') : '') + '.'); } catch (err) { msg(err.message || String(err)); } };
     return el;
   }
   /* ---------- reminders (Web Push from your Cloudflare server) ---------- */
