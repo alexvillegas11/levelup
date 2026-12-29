@@ -1972,6 +1972,14 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .prc.d75{background:linear-gradient(180deg,rgba(5,10,26,0) 35%,rgba(5,10,26,.92) 100%),url(hero.jpg) center 18%/cover}
 .prc.ign{background:radial-gradient(ellipse 85% 70% at 50% 25%,#ff7a59 0%,#e0457b 45%,#3a0f2e 100%)}
 .prc.ign .flm{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:120px;height:120px;color:rgba(255,255,255,.9)}
+.rules{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -24px 0;padding:0 24px 4px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rules::-webkit-scrollbar{display:none}
+.rules .rule{flex:0 0 136px;scroll-snap-align:start;margin:0;padding:16px 10px 14px;border-radius:18px;background:#f5f7fc;box-sizing:border-box}
+.rules .rule .ri{width:52px;height:52px;margin:0 auto 10px}
+.rules .rule .ri svg{width:26px;height:26px}
+.rules .rule small{font:700 10.5px var(--f)}
+.rules .rule b{font:700 15px/1.2 var(--f);margin:3px 0 4px;letter-spacing:-.01em}
+.rules .rule span{display:block;font:400 11.5px/1.35 var(--f);color:#4b5563}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4899,7 +4907,7 @@ function obPlanHTML(){const a=OB.a,nm=a.name.trim().split(' ')[0]||'you',lvl={be
    <h4 style="font-size:17px;color:#4b5563;font-weight:600;margin-top:22px">Workout location</h4><span class="loc"><svg viewBox="0 0 24 24">${locIc}</svg>${loc}</span>
    ${a.where==='home'?'<div class="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>You’re training at home, so lifts that need gym machines are swapped for versions you can do with your equipment. You can change this anytime from the workout card.</span></div>':''}
    <h4 style="margin-top:34px">Rules</h4>
-   ${RULES.map((r,q)=>`<div class="rule"><div class="ri"><svg viewBox="0 0 24 24">${r[2]}</svg></div><small>RULE ${q+1}</small><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
+   <div class="rules">${RULES.map((r,q)=>`<div class="rule"><div class="ri"><svg viewBox="0 0 24 24">${r[2]}</svg></div><small>RULE ${q+1}</small><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
    <div class="imp"><h5>Important to remember</h5>
     <div><i>💪</i><p style="margin:0"><b>Every task, every day</b><span>Miss any of the four and the challenge resets to Day 1. The app tells you what you missed.</span></p></div>
     <div><i>🛟</i><p style="margin:0"><b>Override if it wasn’t your fault</b><span>Watch didn’t sync, logged it late, sick or injured: tap Override and pick a reason.</span></p></div>
