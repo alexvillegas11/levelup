@@ -2043,6 +2043,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .myrh{margin:16px 0 6px;font:700 16px var(--f)}
 .myri,.myrs{margin:0;padding-left:20px;font:400 14px/1.5 var(--f)}
 .myrs li{margin-bottom:6px}
+.myrtap{position:absolute;inset:0;border:0;background:transparent;display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent;z-index:2}
+.myrtap i{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;transition:opacity .2s}
+.myrv.on .myrtap i{opacity:0}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -3988,8 +3991,9 @@ Return JSON only: {"name":"short dish name","servings":number,"time":"e.g. 25 mi
   const doc={...base,...meta,status:'ready',name:R.name||meta.title.slice(0,60)||'Saved recipe',servings:R.servings||1,time:R.time||'',ingredients:R.ingredients||[],steps:R.steps||[],per:R.per&&R.per.kcal?R.per:null,note:R.err?('Could not write the recipe: '+R.err):(R.note||''),ts:base.ts};
   try{await col.doc(id).set(doc)}catch(_){}
   setTimeout(()=>{if(!$('#rcp').hidden)rcpRender()},400);toast(doc.ingredients.length?'Recipe ready.':'Link saved. Open it to add details.')}
-function myEmbed(r){if(r.provider==='TikTok'&&r.videoId)return`<div class="myrv tt"><iframe src="https://www.tiktok.com/embed/v2/${esc(r.videoId)}" allow="encrypted-media;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
-  if(r.provider==='YouTube'&&r.videoId)return`<div class="myrv yt"><iframe src="https://www.youtube.com/embed/${esc(r.videoId)}" allow="encrypted-media;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+const MYPLAY='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
+function myEmbed(r){if(r.provider==='TikTok'&&r.videoId)return`<div class="myrv tt" data-pl="tt"><iframe src="https://www.tiktok.com/player/v1/${esc(r.videoId)}?autoplay=0&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0" allow="autoplay;encrypted-media;fullscreen" loading="lazy"></iframe><button type="button" class="myrtap" aria-label="Play or pause"><i>${MYPLAY}</i></button></div>`;
+  if(r.provider==='YouTube'&&r.videoId)return`<div class="myrv yt" data-pl="yt"><iframe src="https://www.youtube.com/embed/${esc(r.videoId)}?enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${esc(r.videoId)}" allow="autoplay;encrypted-media" loading="lazy"></iframe><button type="button" class="myrtap" aria-label="Play or pause"><i>${MYPLAY}</i></button></div>`;
   return r.thumb?`<img class="myrimg" src="${esc(r.thumb)}" alt="">`:''}
 function openMyRecipe(id){const r=items.find(i=>i.id===id);if(!r)return;
   openSheetHTML(esc(r.name||'Recipe'),`${myEmbed(r)}<a class="myrlink" href="${esc(r.full||r.url)}" target="_blank" rel="noopener">Open on ${esc(r.provider||'the web')}${r.author?' · '+esc(r.author):''} ↗</a>
@@ -4000,6 +4004,14 @@ function openMyRecipe(id){const r=items.find(i=>i.id===id);if(!r)return;
    ${r.note?`<p class="muted" style="font-size:12.5px">${esc(r.note)}</p>`:''}
    ${r.per?'<button class="btn" id="myrLog" type="button" style="width:100%;margin-top:14px">Log 1 serving</button>':''}
    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="myrRe" type="button" style="flex:1">Rewrite</button><button class="btn ghost" id="myrDel" type="button" style="flex:1;color:#e11d48">Delete</button></div>`);
+  {const box=document.querySelector('#sheetBody .myrv[data-pl]');if(box){const fr=box.querySelector('iframe'),tap=box.querySelector('.myrtap'),yt=box.dataset.pl==='yt';let playing=false;
+    const send=cmd=>{try{fr.contentWindow.postMessage(yt?JSON.stringify({event:'command',func:cmd==='play'?'playVideo':'pauseVideo',args:[]}):{type:cmd,'x-tiktok-player':true},'*')}catch(_){}};
+    const set=p=>{playing=p;box.classList.toggle('on',p)};
+    const onMsg=e=>{if(e.source!==fr.contentWindow)return;let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(_){}if(!d)return;
+      if(d.type==='onStateChange')set(d.value===1);if(d.event==='onStateChange'||d.event==='infoDelivery'){const st=d.info&&(typeof d.info==='object'?d.info.playerState:d.info);if(st===1)set(true);else if(st===2||st===0)set(false)}};
+    window.addEventListener('message',onMsg);fr.addEventListener('load',()=>{if(yt)try{fr.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*')}catch(_){}});
+    tap.onclick=()=>{const p=!playing;send(p?'play':'pause');if(p&&!yt)send('unMute');set(p)};
+    const obs=new MutationObserver(()=>{if(!document.body.contains(box)){window.removeEventListener('message',onMsg);obs.disconnect()}});obs.observe(document.body,{childList:true,subtree:true})}}
   const lg=$('#myrLog');if(lg)lg.onclick=()=>{closeSheet();if(window.luAddPending)window.luAddPending({name:r.name+' (1 serving)',kcal:r.per.kcal,p:r.per.p,c:r.per.c,f:r.per.f})};
   $('#myrRe').onclick=async()=>{closeSheet();try{await col.doc(id).delete()}catch(_){}saveLinkRecipe(r.url)};
   $('#myrDel').onclick=async()=>{if(!confirm('Delete this recipe?'))return;try{await col.doc(id).delete();closeSheet();rcpRender()}catch(_){toast('Could not delete.')}}}
