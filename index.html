@@ -1980,6 +1980,15 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .rules .rule small{font:700 10.5px var(--f)}
 .rules .rule b{font:700 15px/1.2 var(--f);margin:3px 0 4px;letter-spacing:-.01em}
 .rules .rule span{display:block;font:400 11.5px/1.35 var(--f);color:#4b5563}
+.imp{background:none;padding:0;border-radius:0;margin-top:30px}
+.imp h5{font:800 22px var(--f);letter-spacing:-.01em;margin:0 0 12px}
+.hsc,.hl{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -24px 0!important;padding:0 24px 4px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hsc::-webkit-scrollbar,.hl::-webkit-scrollbar{display:none}
+.imp .hsc>div,.hl>div{flex:0 0 150px!important;display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:8px!important;margin:0!important;padding:16px 12px 14px;border-radius:18px;background:#f5f7fc;box-sizing:border-box;scroll-snap-align:start}
+.imp .hsc i,.hl i{width:48px!important;height:48px!important;border-radius:14px!important;background:#fff!important;display:flex!important;align-items:center;justify-content:center;font-size:22px!important;line-height:1!important;padding:0}
+.imp .hsc b{font:700 14px/1.25 var(--f)!important}
+.imp .hsc span{font:400 11.5px/1.35 var(--f)!important;color:#4b5563!important;margin-top:4px!important}
+.hl span{font:500 13px/1.35 var(--f)!important}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4908,11 +4917,11 @@ function obPlanHTML(){const a=OB.a,nm=a.name.trim().split(' ')[0]||'you',lvl={be
    ${a.where==='home'?'<div class="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>You’re training at home, so lifts that need gym machines are swapped for versions you can do with your equipment. You can change this anytime from the workout card.</span></div>':''}
    <h4 style="margin-top:34px">Rules</h4>
    <div class="rules">${RULES.map((r,q)=>`<div class="rule"><div class="ri"><svg viewBox="0 0 24 24">${r[2]}</svg></div><small>RULE ${q+1}</small><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
-   <div class="imp"><h5>Important to remember</h5>
+   <div class="imp"><h5>Important to remember</h5><div class="hsc">
     <div><i>💪</i><p style="margin:0"><b>Every task, every day</b><span>Miss any of the four and the challenge resets to Day 1. The app tells you what you missed.</span></p></div>
     <div><i>🛟</i><p style="margin:0"><b>Override if it wasn’t your fault</b><span>Watch didn’t sync, logged it late, sick or injured: tap Override and pick a reason.</span></p></div>
     <div><i>🍽️</i><p style="margin:0"><b>Stay on your calories</b><span>Log what you eat. Your targets update as your weight and activity change.</span></p></div>
-    <div><i>📸</i><p style="margin:0"><b>Track your progress</b><span>Take a progress photo every week. You’ll want to see the difference.</span></p></div></div>
+    <div><i>📸</i><p style="margin:0"><b>Track your progress</b><span>Take a progress photo every week. You’ll want to see the difference.</span></p></div></div></div>
    <h4 style="font-size:25px;margin-top:36px">Your potential weight journey</h4><div class="jr" id="obJr"></div><div class="jrl"><span>Today</span><span>${esc(fmt2(end))}</span></div>
    <h4 style="font-size:25px;margin-top:34px">Journey highlights</h4>
    <div class="hl"><div><i>🚀</i><span>${Math.abs(a.w-a.gw)<2?'Hold your weight while you get stronger':a.gw<a.w?'Lose the weight, then focus on keeping it off':'Build up, then hold your new weight'}</span></div><div><i>🎯</i><span>Reach ${gwTxt} by ${esc(fmt2(end))}</span></div><div><i>💪</i><span>Build habits that last past day 75</span></div><div><i>✅</i><span>Set to your schedule, equipment and food</span></div></div>
