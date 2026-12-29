@@ -2090,6 +2090,13 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .myrvid{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:1.5px dashed #c9ced8;background:#fff;text-align:left;color:#0e1525;font-family:var(--f)}
 .myrvid span{display:flex;flex-direction:column}.myrvid b{font:600 14px var(--f)}.myrvid small{font:400 12px var(--f);color:#6b7280}
 .myrvid.on{border-style:solid;border-color:#22c55e;background:#f0fdf4}
+.tkp.inl{position:absolute;inset:0;z-index:3;border-radius:14px;overflow:hidden}
+.tkp.inl video{object-fit:cover}
+.tkp.inl .tkpz{bottom:44px}
+.tkp.inl .tkpbar{height:44px;padding:0 12px}
+.tkp.inl .tkp2x{top:12px}
+.tkp.inl .tkpt{bottom:34px;font-size:18px}
+.rvown:disabled{opacity:1}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4068,14 +4075,14 @@ async function rvSave(id,f){let thumb='';try{const u=URL.createObjectURL(f),v=do
   await rvPut(id,{blob:new Blob([await f.arrayBuffer()],{type:f.type||'video/mp4'}),thumb,ts:Date.now()});return thumb}
 function rvPick(id,done){const i=document.createElement('input');i.type='file';i.accept='video/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;toast('Saving video…');
   try{const th=await rvSave(id,f);const d=items.find(x=>x.id===id);if(d&&th&&col){const{id:_,...b}=d;await col.doc(id).set({...b,cover:th})}toast('Video added.');done&&done()}catch(_){toast('Could not save the video.')}};i.click()}
-function tkPlayer(blob){const url=URL.createObjectURL(blob),ov=document.createElement('div');ov.className='tkp';
+function tkPlayer(blob,host){const url=URL.createObjectURL(blob),ov=document.createElement('div');ov.className='tkp'+(host?' inl':'');
   ov.innerHTML=`<video playsinline loop preload="auto" src="${url}"></video><div class="tkpz"></div><span class="tkp2x">2x ▸▸</span><i class="tkpic"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></i><button type="button" class="tkpx" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="tkpbar"><i><b></b><em></em></i><span class="tkpt"></span></div>`;
-  document.body.appendChild(ov);const v=ov.querySelector('video'),z=ov.querySelector('.tkpz'),bar=ov.querySelector('.tkpbar'),fill=bar.querySelector('b'),knob=bar.querySelector('em'),tt=ov.querySelector('.tkpt');
+  (host||document.body).appendChild(ov);if(host){const x=ov.querySelector('.tkpx');x.remove();const mo=new MutationObserver(()=>{if(!document.body.contains(ov)){v.pause();URL.revokeObjectURL(url);mo.disconnect()}});mo.observe(document.body,{childList:true,subtree:true})}const v=ov.querySelector('video'),z=ov.querySelector('.tkpz'),bar=ov.querySelector('.tkpbar'),fill=bar.querySelector('b'),knob=bar.querySelector('em'),tt=ov.querySelector('.tkpt');
   const mm=x=>{x=Math.max(0,x|0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
   const paint=()=>{const p=v.duration?v.currentTime/v.duration:0;fill.style.width=p*100+'%';knob.style.left=p*100+'%'};
   let raf=0;const loop=()=>{paint();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
   const setPlay=()=>ov.classList.toggle('paused',v.paused);v.onplay=v.onpause=setPlay;v.play().catch(()=>setPlay());
-  const close=()=>{cancelAnimationFrame(raf);v.pause();URL.revokeObjectURL(url);ov.remove()};ov.querySelector('.tkpx').onclick=close;
+  const close=()=>{cancelAnimationFrame(raf);v.pause();URL.revokeObjectURL(url);ov.remove()};const xb=ov.querySelector('.tkpx');if(xb)xb.onclick=close;
   let hold=0,held=false,sx=0,sy=0,moved=false;
   z.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;moved=false;held=false;clearTimeout(hold);const side=e.clientX<innerWidth*.35||e.clientX>innerWidth*.65;hold=setTimeout(()=>{if(moved)return;held=true;v.playbackRate=2;if(v.paused)v.play();ov.classList.add('fast');try{HAPT()}catch(_){}},side?280:420)});
   z.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>12)moved=true});
@@ -4104,7 +4111,7 @@ async function openMyRecipe(id){const r=items.find(i=>i.id===id);if(!r)return;co
     tap.onclick=()=>{const p=!playing;send(p?'play':'pause');if(p&&!yt)send('unMute');set(p)};
     const obs=new MutationObserver(()=>{if(!document.body.contains(box)){window.removeEventListener('message',onMsg);obs.disconnect()}});obs.observe(document.body,{childList:true,subtree:true})}}
   {const re=()=>{closeSheet();setTimeout(()=>openMyRecipe(id),250)};const a=$('#rvAdd');if(a)a.onclick=()=>rvPick(id,re);const rp=$('#rvRep');if(rp)rp.onclick=()=>rvPick(id,re);
-   const rm=$('#rvRm');if(rm)rm.onclick=async()=>{if(!confirm('Remove this video from the recipe?'))return;await rvPut(id,null);re()};const pl=$('#rvPlay');if(pl)pl.onclick=async()=>{const x=await rvGet(id);if(x&&x.blob)tkPlayer(x.blob)}}
+   const rm=$('#rvRm');if(rm)rm.onclick=async()=>{if(!confirm('Remove this video from the recipe?'))return;await rvPut(id,null);re()};const pl=$('#rvPlay');if(pl)pl.onclick=async()=>{const x=await rvGet(id);if(x&&x.blob){pl.disabled=true;tkPlayer(x.blob,pl)}}}
   const lg=$('#myrLog');if(lg)lg.onclick=()=>{closeSheet();if(window.luAddPending)window.luAddPending({name:r.name+' (1 serving)',kcal:r.per.kcal,p:r.per.p,c:r.per.c,f:r.per.f})};
   $('#myrRe').onclick=async()=>{closeSheet();try{await col.doc(id).delete()}catch(_){}saveLinkRecipe(r.url)};
   $('#myrDel').onclick=async()=>{if(!confirm('Delete this recipe?'))return;try{await col.doc(id).delete();closeSheet();rcpRender()}catch(_){toast('Could not delete.')}}}
