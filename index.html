@@ -5430,7 +5430,7 @@ const exGroup=id=>{const D=exDet({id,t:EX[id].n,x:{id}}),r=(D.r&&D.r[0])||'';ret
 let EXL={q:'',g:'all',p:'m'};
 const exHome=id=>{const E=EX[id],e=E.eq||[];if(['bar','cable','machine'].includes(E.k))return false;return e.every(q=>['db','bands','band','bench','mat'].includes(q))};
 const exlKey=id=>EXL.p==='w'?'w:'+id:id;
-function exlItems(){return Object.keys(EX).filter(id=>EX[id].g&&EX[id].m&&(EXL.p==='m'||exHome(id))).sort((a,b)=>EX[a].n.localeCompare(EX[b].n))}
+function exlItems(){return(EXL.p==='m'?Object.keys(PLANUSE).filter(id=>EX[id]):Object.keys(EX).filter(id=>EX[id].g&&EX[id].m&&exHome(id))).sort((a,b)=>EX[a].n.localeCompare(EX[b].n))}
 function exlRender(){const el=$('#exl');if(!el)return;const L=exlItems(),q=EXL.q.toLowerCase();
   el.querySelectorAll('[data-xp]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.xp===EXL.p));
   const rows=(EXL.g==='need'?Object.keys(PLANUSE).filter(id=>EX[id]&&!VMAP[exlKey(id)]).sort((a,b)=>PLANUSE[b].length-PLANUSE[a].length||EX[a].n.localeCompare(EX[b].n)):L).filter(id=>{if(q&&!EX[id].n.toLowerCase().includes(q))return false;if(EXL.g==='video')return!!VMAP[exlKey(id)];if(EXL.g!=='all'&&EXL.g!=='need')return exGroup(id)===EXL.g;return true});
