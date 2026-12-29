@@ -2061,7 +2061,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .rvc b{display:block;margin-top:6px;font:600 13.5px/1.25 var(--f);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .rvc small{display:block;font:400 11.5px var(--f);color:#6b7280;margin-top:2px}
 .rvadd{aspect-ratio:3/4;border-radius:16px;border:1.5px dashed #c9ced8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 12px;box-sizing:border-box}
-.rvadd i{width:42px;height:42px;border-radius:50%;background:#2457e6;color:#fff;font:400 28px/42px var(--f);font-style:normal}
+.rvadd i{width:42px;height:42px;border-radius:50%;background:#2457e6;display:flex;align-items:center;justify-content:center}
 .rvadd b{font:600 14px var(--f)}.rvadd small{font:400 11px/1.3 var(--f);color:#6b7280}
 .rfopts{display:grid;gap:8px}
 .rfopts button{height:46px;border-radius:12px;border:1px solid #e3e5ea;background:#fff;font:500 15px var(--f);color:#0e1525;text-align:left;padding:0 16px}
@@ -4005,7 +4005,7 @@ function rcpRender(){const el=$('#rcp'),V=RCP;V.f=V.f||{};
   const card=r=>`<button type="button" class="rvc" data-myr="${r.id}"><div class="cv">${r.cover?`<img src="${r.cover}" alt="">`:r.thumb?`<img src="${esc(r.thumb)}" alt="" onerror="this.remove()">`:'<span>🍽️</span>'}${r.provider?`<em>${esc(r.provider)}</em>`:''}${r.status==='reading'?'<i class="rvload">Reading…</i>':''}</div><b>${esc(r.name||r.title||'Saved recipe')}</b><small>${r.per?`${fmt(r.per.kcal)} Cal · ${fmt(r.per.p)}g protein`:r.status==='reading'?'Writing out the recipe…':'Tap to view'}</small></button>`;
   const body=`<h1>Recipes</h1><input class="pgsrch rsrch" id="rcpQ" placeholder="Search your recipes" value="${esc(V.q||'')}" enterkeyhint="search">
    <div class="rfrow">${Object.values(F).some(Boolean)?'<button type="button" class="rfc clr" data-rfclr>Clear</button>':''}${chip('meal','Meal time')}${chip('diff','Difficulty')}${chip('cu','Cuisine')}</div>
-   <div class="rvg"><button type="button" class="rvadd" id="myrAdd"><i>+</i><b>Add from link</b><small>TikTok, Instagram, YouTube or a recipe site</small></button>${L.map(card).join('')}</div>
+   <div class="rvg"><button type="button" class="rvadd" id="myrAdd"><i><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>Add from link</b><small>TikTok, Instagram, YouTube or a recipe site</small></button>${L.map(card).join('')}</div>
    ${all.length&&!L.length?'<p class="empty">No saved recipes match.</p>':''}`;
   el.innerHTML=`<div class="pghd"><button type="button" id="rcpB" aria-label="Back">${PGB}</button><h2></h2><span></span></div><div class="pgb">${body}</div>`;
   const qi=$('#rcpQ');qi.oninput=()=>{RCP.q=qi.value;const pos=qi.selectionStart;rcpRender();const n=$('#rcpQ');n.focus();n.setSelectionRange(pos,pos)};
@@ -4030,7 +4030,7 @@ $('#rcp').addEventListener('click',e=>{if(e.target.closest('#rcpB')){$('#rcp').h
   if(e.target.closest('#myrAdd')){openAddLink();return}const my=e.target.closest('[data-myr]');if(my){openMyRecipe(my.dataset.myr)}});
 
 /* ===== My recipes from links (TikTok etc.): saves the link + caption, AI writes ingredients, steps and macros ===== */
-const myRecipes=()=>items.filter(i=>i.kind==='myrecipe').sort((a,b)=>(b.ts||0)-(a.ts||0));
+const MYDEL=new Set();const myRecipes=()=>items.filter(i=>i.kind==='myrecipe'&&!MYDEL.has(i.id)).sort((a,b)=>(b.ts||0)-(a.ts||0));
 const MYTHUMB=r=>r.thumb?`<img src="${esc(r.thumb)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍽️'}))">`:'<span>🍽️</span>';
 function myRecipesHTML(){const L=myRecipes();
   return `<h3>My Recipes</h3><div class="myrr"><button type="button" class="myradd" id="myrAdd"><i>+</i><b>Add from link</b><small>TikTok, Instagram, YouTube or a recipe site</small></button>${L.map(r=>`<button type="button" class="myrc" data-myr="${r.id}"><div class="th">${MYTHUMB(r)}${r.provider?`<em>${esc(r.provider)}</em>`:''}</div><b>${esc(r.name||r.title||'Saved recipe')}</b><small>${r.status==='reading'?'Reading the recipe…':r.per?`${fmt(r.per.kcal)} Cal · ${fmt(r.per.p)}g protein`:'Tap to view'}</small></button>`).join('')}</div>`}
@@ -4114,7 +4114,7 @@ async function openMyRecipe(id){const r=items.find(i=>i.id===id);if(!r)return;co
    const rm=$('#rvRm');if(rm)rm.onclick=async()=>{if(!confirm('Remove this video from the recipe?'))return;await rvPut(id,null);re()};const pl=$('#rvPlay');if(pl)pl.onclick=async()=>{const x=await rvGet(id);if(x&&x.blob){pl.disabled=true;tkPlayer(x.blob,pl)}}}
   const lg=$('#myrLog');if(lg)lg.onclick=()=>{closeSheet();if(window.luAddPending)window.luAddPending({name:r.name+' (1 serving)',kcal:r.per.kcal,p:r.per.p,c:r.per.c,f:r.per.f})};
   $('#myrRe').onclick=async()=>{closeSheet();try{await col.doc(id).delete()}catch(_){}saveLinkRecipe(r.url)};
-  $('#myrDel').onclick=async()=>{if(!confirm('Delete this recipe?'))return;try{await col.doc(id).delete();closeSheet();rcpRender()}catch(_){toast('Could not delete.')}}}
+  $('#myrDel').onclick=async()=>{if(!confirm('Delete this recipe?'))return;MYDEL.add(id);closeSheet();rcpRender();try{await col.doc(id).delete();rvPut(id,null).catch(()=>{})}catch(_){MYDEL.delete(id);rcpRender();toast('Could not delete.')}}}
 
 
 /* ===== GROCERY PAGE ===== */
