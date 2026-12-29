@@ -124,7 +124,7 @@
     const n = H.dataLen ? await importData(JSON.parse(await f.slice(pos, pos + H.dataLen).text())) : 0; pos += H.dataLen;
     let v = 0;
     const all = H.vids || [];
-    for (const x of all) { const b = f.slice(pos, pos + x.size, x.type); pos += x.size; if (!window.luVidPut) break; if (window.__luMsg) window.__luMsg('Restoring video ' + (v + 1) + ' of ' + all.length + '…'); try { await window.luVidPut(x.key, b, x.meta || {}); v++; } catch (_) {} await new Promise(r => setTimeout(r, 50)); }
+    for (const x of all) { const b = f.slice(pos, pos + x.size, x.type); pos += x.size; if (!window.luVidPut) break; if (window.__luMsg) window.__luMsg('Restoring video ' + (v + 1) + ' of ' + all.length + '…'); try { const copy = new Blob([await b.arrayBuffer()], { type: x.type }); await window.luVidPut(x.key, copy, x.meta || {}); v++; } catch (_) {} await new Promise(r => setTimeout(r, 50)); }
     if (v && window.luVidReload) await window.luVidReload();
     return { n, v };
   }
