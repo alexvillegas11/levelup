@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Valor">
 <meta name="theme-color" content="#061a3f">
 <link rel="manifest" href="manifest.json">
@@ -5713,19 +5713,6 @@ render();
 }
 </script>
 <script>
-/* bottom strip: iOS sometimes leaves a gap under the tab bar (home-indicator area) painted with the page background.
-   Fill it with whatever colour sits at the very bottom of the screen. */
-(()=>{const f=document.createElement('div');f.id='sbBot';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:0;right:0;top:100%;height:400px;pointer-events:none;z-index:2147483000;background:#fff';document.body.appendChild(f);
-  const rgb=str=>{const m=str&&str.match(/rgba?\([^)]*\)/);if(!m)return null;const n=m[0].match(/[\d.]+/g).map(Number);return{c:m[0],a:n.length>3?n[3]:1}};
-  const seen=el=>{for(let p=el;p&&p.nodeType===1;p=p.parentElement){const c=getComputedStyle(p);if(c.visibility==='hidden'||c.display==='none'||+c.opacity<.5)return false}return true};
-  const col=()=>{for(const el of document.elementsFromPoint(innerWidth/2,innerHeight-2)){if(el===f||!seen(el))continue;const cs=getComputedStyle(el);
-      if(cs.backgroundImage&&cs.backgroundImage.includes('gradient')){const all=cs.backgroundImage.match(/rgba?\([^)]*\)/g)||[],g=rgb(all[all.length-1]);if(g&&g.a>.5)return g.c.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]*\)/,'rgb($1,$2,$3)')}
-      const b=rgb(cs.backgroundColor);if(b&&b.a>.5)return b.c.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]*\)/,'rgb($1,$2,$3)')}
-    return 'rgb(255,255,255)'};
-  let last='';const run=()=>{const c=col();if(c!==last){last=c;f.style.background=c;document.body.style.setProperty('background-color',c,'important')}};
-  setInterval(run,200);['click','touchend','transitionend','animationend','scroll'].forEach(e=>addEventListener(e,()=>requestAnimationFrame(run),true));run()})();
-</script>
-<script>
 /* status strip: match the colour of whatever page content sits just below it */
 (()=>{const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';document.body.appendChild(pr);
   const rgbOf=str=>{const m=str&&str.match(/rgba?\([^)]*\)/);if(!m)return null;const n=m[0].match(/[\d.]+/g).map(Number);return{c:m[0],a:n.length>3?n[3]:1}};
@@ -5738,7 +5725,7 @@ render();
   let last='',busy=0;const sp=document.createElement('div');sp.style.cssText='position:absolute;left:0;top:100%;width:1px;height:2px;pointer-events:none;visibility:hidden';document.body.appendChild(sp);
   const nudge=()=>{try{const se=document.scrollingElement||document.documentElement;se.scrollTop=1;window.scrollTo(0,1);requestAnimationFrame(()=>{se.scrollTop=0;window.scrollTo(0,0)})}catch(_){}};const run=()=>{busy=0;const h=pr.offsetHeight;let bar=document.getElementById('sbBar');if(!bar)return;if(!bar.dataset.sz){bar.dataset.sz='1';bar.style.setProperty('height','max(8px, env(safe-area-inset-top))','important')}
     const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden&&getComputedStyle(e).display!=='none'},onTopOf=id=>{const e=document.getElementById(id),z=+getComputedStyle(e).zIndex||0;return !document.elementsFromPoint(innerWidth/2,Math.max(8,h)+2).some(x=>x!==e&&!e.contains(x)&&x.id!=='sbBar'&&(+getComputedStyle(x).zIndex||0)>z&&getComputedStyle(x).position!=='static'&&!x.contains(e))};
-    const c=vis('wp')?'rgb(14, 14, 14)':colAt(Math.max(8,h)+2);if(c==null)return;if(bar.style.getPropertyValue('display')!=='block')bar.style.setProperty('display','block','important');if(c!==last){last=c;nudge();{const nb=bar.cloneNode(false);nb.removeAttribute('data-sz');nb.dataset.sz='1';bar.replaceWith(nb);bar=nb}bar.style.setProperty('background',c,'important');document.documentElement.style.setProperty('background-color',c,'important');document.body.style.setProperty('background-image','linear-gradient('+c+','+c+')','important');document.body.style.setProperty('background-size','100% 50%','important');document.body.style.setProperty('background-repeat','no-repeat','important');try{const n=c.match(/[\d.]+/g).slice(0,3).map(x=>(+x|0).toString(16).padStart(2,'0')).join(''),hex='#'+n,old=document.querySelector('meta[name=theme-color]');if(!old||old.content!==hex){const m=document.createElement('meta');m.name='theme-color';m.content=hex;if(old)old.replaceWith(m);else document.head.appendChild(m)}}catch(_){}}};
+    const c=vis('wp')?'rgb(14, 14, 14)':colAt(Math.max(8,h)+2);if(c==null)return;if(bar.style.getPropertyValue('display')!=='block')bar.style.setProperty('display','block','important');if(c!==last){last=c;nudge();{const nb=bar.cloneNode(false);nb.removeAttribute('data-sz');nb.dataset.sz='1';bar.replaceWith(nb);bar=nb}bar.style.setProperty('background',c,'important');document.body.style.setProperty('background-color',c,'important');document.documentElement.style.setProperty('background-color',c,'important');try{const n=c.match(/[\d.]+/g).slice(0,3).map(x=>(+x|0).toString(16).padStart(2,'0')).join(''),hex='#'+n,old=document.querySelector('meta[name=theme-color]');if(!old||old.content!==hex){const m=document.createElement('meta');m.name='theme-color';m.content=hex;if(old)old.replaceWith(m);else document.head.appendChild(m)}}catch(_){}}};
   const q=()=>{if(!busy){busy=1;requestAnimationFrame(run)}};
   addEventListener('scroll',q,{capture:true,passive:true});addEventListener('click',()=>setTimeout(q,60),true);addEventListener('touchend',()=>setTimeout(q,350),true);addEventListener('resize',q);setInterval(q,150);try{new MutationObserver(q).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class','style','aria-current'],childList:true})}catch(_){}addEventListener('transitionend',q,true);addEventListener('animationend',q,true);q()})();
 </script>
