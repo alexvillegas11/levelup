@@ -4084,8 +4084,12 @@ function tkPlayer(blob,host){const url=URL.createObjectURL(blob),ov=document.cre
   const setPlay=()=>ov.classList.toggle('paused',v.paused);v.onplay=v.onpause=setPlay;v.play().catch(()=>setPlay());
   const close=()=>{cancelAnimationFrame(raf);v.pause();URL.revokeObjectURL(url);ov.remove()};const xb=ov.querySelector('.tkpx');if(xb)xb.onclick=close;
   let hold=0,held=false,sx=0,sy=0,moved=false,down=false;
-  const fastOn=()=>{held=true;v.playbackRate=2;if(v.paused)v.play();ov.classList.add('fast');try{HAPT()}catch(_){}};
-  const fastOff=()=>{held=false;v.playbackRate=1;ov.classList.remove('fast')};
+  // iPhone sometimes jumps to a nearby keyframe when the speed changes; put the playhead back where it should be
+  const rate=r=>{const t0=v.currentTime,w0=performance.now();v.playbackRate=r;v.defaultPlaybackRate=r;
+    const fix=()=>{if(v.paused||!v.duration)return;const exp=t0+(performance.now()-w0)/1000*r,d=v.currentTime-exp;if(Math.abs(d)>.12&&Math.abs(d)<v.duration/2){v.currentTime=exp}};
+    requestAnimationFrame(fix);setTimeout(fix,90);setTimeout(fix,250)};
+  const fastOn=()=>{held=true;rate(2);if(v.paused)v.play();ov.classList.add('fast');try{HAPT()}catch(_){}};
+  const fastOff=()=>{held=false;rate(1);ov.classList.remove('fast')};
   const start=(x,y)=>{if(down)return;down=true;sx=x;sy=y;moved=false;held=false;clearTimeout(hold);const side=x<innerWidth*.4||x>innerWidth*.6;hold=setTimeout(()=>{if(!moved&&down)fastOn()},side?160:300)};
   const move=(x,y)=>{if(down&&!held&&Math.hypot(x-sx,y-sy)>14)moved=true};
   const finish=cancel=>{if(!down)return;down=false;clearTimeout(hold);if(held){fastOff();return}if(!moved&&!cancel){v.paused?v.play():v.pause()}};
