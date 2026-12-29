@@ -116,7 +116,8 @@
     const H = JSON.parse(await f.slice(pos, pos + hl).text()); pos += hl;
     const n = await importData(JSON.parse(await f.slice(pos, pos + H.dataLen).text())); pos += H.dataLen;
     let v = 0;
-    for (const x of H.vids || []) { const b = f.slice(pos, pos + x.size, x.type); pos += x.size; try { if (window.luVidPut) { await window.luVidPut(x.key, new Blob([await b.arrayBuffer()], { type: x.type }), x.meta || {}); v++; } } catch (_) {} }
+    const all = H.vids || [];
+    for (const x of all) { const b = f.slice(pos, pos + x.size, x.type); pos += x.size; if (!window.luVidPut) break; if (window.__luMsg) window.__luMsg('Restoring video ' + (v + 1) + ' of ' + all.length + '…'); try { await window.luVidPut(x.key, b, x.meta || {}); v++; } catch (_) {} await new Promise(r => setTimeout(r, 50)); }
     if (v && window.luVidReload) await window.luVidReload();
     return { n, v };
   }
@@ -233,7 +234,7 @@
         if (k === 'paste') { const t = el.querySelector('#luPaste').value.trim(); if (!t) { msg('Paste the data first.'); return; } const n = await importData(JSON.parse(t)); el.querySelector('#luPaste').value = ''; msg('Imported ' + n + ' items. You’re all set.'); }
       } catch (err) { if (err && err.name === 'AbortError') return; msg(err && err.message ? err.message : String(err)); }
     });
-    el.querySelector('#luFile').onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; try { msg('Restoring…'); const r = await restoreFile(f); msg('Restored ' + r.n + ' items' + (r.v ? ' and ' + r.v + ' demo video' + (r.v === 1 ? '' : 's') : '') + '.'); } catch (err) { msg(err.message || String(err)); } };
+    el.querySelector('#luFile').onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; try { msg('Restoring…'); window.__luMsg = msg; const r = await restoreFile(f); msg('Restored ' + r.n + ' items' + (r.v ? ' and ' + r.v + ' demo video' + (r.v === 1 ? '' : 's') : '') + '.'); } catch (err) { msg(err.message || String(err)); } };
     return el;
   }
   /* ---------- reminders (Web Push from your Cloudflare server) ---------- */
