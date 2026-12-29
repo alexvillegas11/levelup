@@ -4971,7 +4971,7 @@ function obWelcome(){const el=$('#ob'),a=OB.a,raw=a.name.trim().split(' ')[0]||'
   el.innerHTML=`<div class="hexbg"></div><div class="wlw"><h2>Welcome to your<br>${prog}</h2><div class="party">🎉</div><p class="for">A message just for you${nm?', '+esc(nm):''}</p>
    <div class="msgc"><p>Congratulations${nm?', '+esc(nm):''}! You just took the hardest step there is: you started.</p>
     <p>Most people think about changing for months and never begin. You didn’t wait. That already says a lot about you.</p>
-    <p>${ign?'':st<=today()?'Day 1 is today. ':`Day 1 is ${esc(fmtD(st))}. `}Every day it’s your workout, 10,000 steps, your diet and a gallon of water${T?`, with about ${fmt(T.kcal)} calories and ${fmt(T.p)} g of protein`:''}. Some days will be easy and some won’t. Keep showing up on both.</p>
+    <p>${ign?'':st<=today()?'Day 1 is today. ':`Day 1 is ${esc(fmtD(st))}. `}Each day you’ll train, walk 10,000 steps, stick to your diet and drink a gallon of water. Some days will be easy and some won’t. Keep showing up on both.</p>
     <p>We’re proud of you, and we’ll be with you the whole way.</p></div></div>
    <div class="obbot"><button class="obnext" type="button" id="wlGo">Let’s go!!!</button></div>`;
   confetti();
