@@ -2001,6 +2001,18 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 #hWork.ign .hflm{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:110px;height:110px;color:rgba(255,255,255,.9)}
 #hWork.ign .hign{margin:10px 6px 0;font:500 13px/1.45 var(--f);color:rgba(255,255,255,.88);text-align:center}
 #hWork.ign .hcap{padding-bottom:22px}
+.lsc{position:fixed;inset:0;z-index:2147483600;background:#000}
+.lsc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lscmask{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.lscbox{width:78%;height:150px;border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.5);position:relative;border:2px solid rgba(255,255,255,.9)}
+.lscbox b{position:absolute;left:8%;right:8%;top:50%;height:2px;background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:lscl 1.6s ease-in-out infinite}
+@keyframes lscl{0%,100%{transform:translateY(-55px)}50%{transform:translateY(55px)}}
+.lsc.hit .lscbox{border-color:#22c55e;box-shadow:0 0 0 2000px rgba(0,0,0,.5),0 0 0 4px rgba(34,197,94,.4)}
+.lsctop{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;display:flex;align-items:center;justify-content:space-between;color:#fff;font:600 16px var(--f)}
+.lsctop i{width:40px}
+.lscx{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+.lschint{position:absolute;left:0;right:0;top:calc(50% + 95px);text-align:center;color:#fff;font:500 14px var(--f);margin:0}
+.lscph{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%);border:0;border-radius:999px;padding:12px 20px;background:rgba(255,255,255,.16);color:#fff;font:600 14px var(--f)}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -2109,7 +2121,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn" id="fEst" type="button">Count it</button>
       <label class="btn ghost" style="margin-top:12px;position:relative;overflow:hidden">Photo of meal<input type="file" id="fPhoto" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
-      <label class="btn ghost" style="margin-top:12px;position:relative;overflow:hidden">Scan barcode<input type="file" id="fScan" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Take a photo of the barcode"></label>
+      <button class="btn ghost" type="button" style="margin-top:12px" onclick="openLiveScan()">Scan barcode</button><input type="file" id="fScan" accept="image/*" capture="environment" hidden>
       <button class="btn ghost" id="fManual" type="button">Enter by hand</button>
     </div>
     <div class="msg" id="fMsg" role="status"></div>
@@ -3281,7 +3293,7 @@ $('#openCheck').onclick=()=>{
 /* ===== FUEL ===== */
 /* ===== barcode scanner: photo -> ZXing -> Open Food Facts (AI label read as fallback) ===== */
 let ZX=null;
-function loadZX(){return ZX||(ZX=new Promise((ok,no)=>{if(window.ZXing)return ok(window.ZXing);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=()=>ok(window.ZXing);sc.onerror=()=>{ZX=null;no(new Error('Couldn’t load the scanner. Check your connection.'))};document.head.appendChild(sc)}))}
+function loadZX(){return ZX||(ZX=new Promise((ok,no)=>{if(window.ZXing)return ok(window.ZXing);const sc=document.createElement('script');const tryLoad=(src,next)=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>window.ZXing?ok(window.ZXing):next();sc.onerror=next;document.head.appendChild(sc)};tryLoad('zxing.min.js',()=>tryLoad('https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js',()=>{ZX=null;no(new Error('Couldn’t load the scanner. Check your connection.'))}))}))}
 async function decodeBarcode(file){
   const Z=await loadZX(),img=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(file)});
   const hints=new Map();hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_E]);hints.set(Z.DecodeHintType.TRY_HARDER,true);
@@ -3308,12 +3320,37 @@ $('#fScan').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
   msg.textContent='Reading the barcode…';
   let code=null;try{code=await decodeBarcode(f)}catch(err){msg.textContent=err.message||'Couldn’t read it.';return}
   if(!code){msg.textContent='Couldn’t find a barcode. Get closer, fill the frame with the bars and avoid glare.';return}
+  useBarcode(code,f)};
+async function useBarcode(code,f){const msg=$('#fMsg');
   msg.textContent=`Barcode ${code}. Looking it up…`;
   let it=null;try{it=await lookupBarcode(code)}catch(_){it=undefined}
   if(it){pending.push(it);renderEst();msg.textContent='Found it. Set how many servings, then add.';return}
   if(sample){msg.textContent=it===undefined?'Barcode lookup isn’t available here. Reading the package instead…':'Not in the food database. Reading the package instead…';
     try{const blob=await shrink(f,1200);const r=await askJSON(foodPrompt(`the packaged product in this photo (barcode ${code}). If a Nutrition Facts label is visible, use its per-serving numbers exactly`)+' Name it with brand and "1 serving".',{images:[blob]});const L=(r.items||[]).map(x=>({...x,base:{...x,size:''},sv:1}));if(L.length){pending.push(...L);renderEst();msg.textContent='Check the numbers. For exact numbers, take a photo of the Nutrition Facts label with "Photo of meal".';return}}catch(_){}}
-  msg.textContent=`Barcode ${code} isn’t in the food database. Take a photo of the Nutrition Facts label with "Photo of meal" instead.`};
+  msg.textContent=`Barcode ${code} isn’t in the food database. Take a photo of the Nutrition Facts label with "Photo of meal" instead.`}
+
+/* live in-app barcode scanner */
+window.openLiveScan=()=>openLiveScan();
+async function openLiveScan(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('#fScan').click();return}
+  const ov=document.createElement('div');ov.className='lsc';ov.innerHTML=`<video playsinline muted autoplay></video><div class="lscmask"><i class="lscbox"><b></b></i></div><div class="lsctop"><button type="button" class="lscx" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><span>Scan barcode</span><i></i></div><p class="lschint">Line up the barcode inside the box</p><button type="button" class="lscph">Take a photo instead</button>`;
+  document.body.appendChild(ov);const v=ov.querySelector('video');let stream=null,done=false,raf=0,rd=null;
+  const stop=()=>{done=true;cancelAnimationFrame(raf);try{rd&&rd.reset()}catch(_){}if(stream)stream.getTracks().forEach(t=>t.stop());ov.remove()};
+  ov.querySelector('.lscx').onclick=stop;ov.querySelector('.lscph').onclick=()=>{stop();$('#fScan').click()};
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})}catch(err){stop();toast('Camera access is off. Allow it in Settings, or take a photo instead.');$('#fScan').click();return}
+  v.srcObject=stream;try{await v.play()}catch(_){}
+  let Z;try{Z=await loadZX()}catch(err){stop();toast(err.message);return}
+  const hints=new Map();hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.CODE_128]);hints.set(Z.DecodeHintType.TRY_HARDER,true);
+  rd=new Z.MultiFormatReader();rd.setHints(hints);
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let last=0;
+  const tick=t=>{if(done)return;raf=requestAnimationFrame(tick);if(t-last<120||!v.videoWidth)return;last=t;
+    const W=v.videoWidth,H=v.videoHeight,cw=Math.round(W*.86),ch=Math.round(H*.5);c.width=cw;c.height=ch;x.drawImage(v,(W-cw)/2,(H-ch)/2,cw,ch,0,0,cw,ch);
+    let code=null;try{code=rd.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText()}catch(_){}
+    if(code){done=true;try{HAPT()}catch(_){}ov.classList.add('hit');
+      const fc=document.createElement('canvas');fc.width=W;fc.height=H;fc.getContext('2d').drawImage(v,0,0);
+      fc.toBlob(b=>{setTimeout(()=>{stop();openFoodSheet(true);useBarcode(code,b?new File([b],'scan.jpg',{type:'image/jpeg'}):null)},250)},'image/jpeg',.85)}};
+  raf=requestAnimationFrame(tick)}
+
 
 
 $('#fDay').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(!b)return;const k=+b.dataset.fd,cur=fday();
@@ -3434,7 +3471,7 @@ function openTool(id,title){const el=$('#'+id);if(!el)return;const parent=el.par
 document.querySelector('.ftools').addEventListener('click',e=>{const b=e.target.closest('[data-ftool]');if(!b)return;const T={eatOut:'Eating out',mpCard:'Meal plan',grocCard:'Grocery list'};if(b.dataset.ftool==='grocCard')renderGroc();openTool(b.dataset.ftool,T[b.dataset.ftool])});
 document.querySelector('.flog').addEventListener('click',e=>{const b=e.target.closest('[data-flog]');if(!b)return;const k=b.dataset.flog;
   openFoodSheet(true);
-  if(k==='scan')$('#fScan').click();
+  if(k==='scan')openLiveScan();
   else if(k==='photo')$('#fPhoto').click();
   else if(k==='saved'){const sv=$('#savedMeals');if(sv&&sv.textContent.trim())setTimeout(()=>sv.scrollIntoView({block:'center'}),60);else $('#fMsg').textContent='No saved meals yet. Log a meal, then tap ★ Save meal in Today’s food.'}
   else setTimeout(()=>$('#fText').focus(),80)});
