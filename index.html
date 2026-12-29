@@ -4031,7 +4031,7 @@ function openMyRecipe(id){const r=items.find(i=>i.id===id);if(!r)return;
    ${r.note?`<p class="muted" style="font-size:12.5px">${esc(r.note)}</p>`:''}
    ${r.per?'<button class="btn" id="myrLog" type="button" style="width:100%;margin-top:14px">Log 1 serving</button>':''}
    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="myrRe" type="button" style="flex:1">Rewrite</button><button class="btn ghost" id="myrDel" type="button" style="flex:1;color:#e11d48">Delete</button></div>`);
-  {const box=document.querySelector('#sheetBody .myrv[data-pl]');if(box){const fr=box.querySelector('iframe'),tap=box.querySelector('.myrtap'),yt=box.dataset.pl==='yt';let playing=false;
+  {const box=document.querySelector('#sheetBody .myrv[data-pl]');if(box&&box.querySelector('.myrtap')){const fr=box.querySelector('iframe'),tap=box.querySelector('.myrtap'),yt=box.dataset.pl==='yt';let playing=false;
     const send=cmd=>{try{fr.contentWindow.postMessage(yt?JSON.stringify({event:'command',func:cmd==='play'?'playVideo':'pauseVideo',args:[]}):{type:cmd,'x-tiktok-player':true},'*')}catch(_){}};
     const set=p=>{playing=p;box.classList.toggle('on',p)};
     const onMsg=e=>{if(e.source!==fr.contentWindow)return;let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(_){}if(!d)return;
