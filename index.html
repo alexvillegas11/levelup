@@ -3708,7 +3708,7 @@ $('#mpGo').onclick=async()=>{
   try{const r=await askJSON(`Plan the rest of today's meals for a ${BS.age}-year-old ${BS.male?'man':'woman'} losing fat while training (today: ${PLAN[dayIdx()].name}).
 Remaining for today: ${Math.round(left.kcal)} kcal, protein ${Math.round(left.p)} g, carbs ${Math.round(left.c)} g, fat ${Math.round(left.f)} g.
 Already eaten: ${F.map(x=>x.meal+': '+x.name).join('; ')||'nothing yet'}. Skip meals already eaten (${had.join(', ')||'none'}).
-Use simple, affordable US grocery-store foods that are quick to make, high in protein, and filling.${(()=>{const PF=items.find(i=>i.id==='profile')||{};return ({pesc:' Pescatarian: fish and seafood OK, no other meat.',veg:' Vegetarian: no meat or fish.',vegan:' Vegan: no animal products at all.'}[PF.diet]||'')+(PF.glp1?' Appetite may be low (GLP-1 medication): smaller, protein-dense portions.':'')})()} Totals should land close to the remaining numbers.
+Use simple, affordable US grocery-store foods that are quick to make, high in protein, and filling.${(()=>{const PF=items.find(i=>i.id==='profile')||{};return ({pesc:' Pescatarian: fish and seafood OK, no other meat.',veg:' Vegetarian: no meat or fish.',vegan:' Vegan: no animal products at all.'}[PF.diet]||'')})()} Totals should land close to the remaining numbers.
 Reply with ONLY JSON: {"meals":[{"meal":"Breakfast|Lunch|Dinner|Snack","name":"short dish name","how":"one short line on making it","kcal":0,"p":0,"c":0,"f":0,"fiber":0,"sugar":0,"sodium":0}],"shopping":["item with amount"]}`,{modelTier:'default'});
     await col.doc('mealplan_'+today()).set({kind:'mealplan',date:today(),ts:Date.now(),meals:(r.meals||[]).slice(0,5),shopping:(r.shopping||[]).slice(0,25)});msg.textContent=''}
   catch(e){msg.textContent=aiErr(e)}$('#mpGo').disabled=false;
@@ -4803,12 +4803,12 @@ async function moveToJan1(){if(MOVED_JAN||!col)return;const p=prog();if(!p||!p.s
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 
 /* ===== setup flow (first run, or "Redo setup") ===== */
-const OBS=['name','sex','dob','exp','height','act','weight','goal','pace','where','diet','glp','plan'];
+const OBS=['name','sex','dob','exp','height','act','weight','goal','pace','where','diet','plan'];
 const OBT={
  name:['Let’s get you set up.','What should we call you?'],sex:['So your numbers come out right.','What’s your sex?'],dob:['Age changes your calorie math.','What’s your date of birth?'],
  exp:['We’ll match the weights to you.','How experienced are you with weight training?'],height:['Almost through the basics.','How tall are you?'],act:['Outside of your workouts.','How active is a typical day?'],
  weight:['This is your starting point.','What do you weigh right now?'],goal:['Where you want to end up.','What’s your goal weight?'],pace:['Pick a pace you can keep.','Your projected progress'],
- where:['So every exercise fits your equipment.','Where do you work out?'],diet:['Meal ideas will follow this.','Any diet preference?'],glp:['Last question.','Are you taking a GLP-1 or weight loss medication?']};
+ where:['So every exercise fits your equipment.','Where do you work out?'],diet:['Last one. Meal ideas follow this.','Any diet preference?'],glp:['Last question.','Are you taking a GLP-1 or weight loss medication?']};
 const ACTL=[{k:'sed',t:'Sedentary',d:'Desk job, little movement',m:1.2,ic:'<circle cx="10.5" cy="4.5" r="2" fill="currentColor"/><path d="M10 8v5h5v6M10 9.5l3.5 2.5M7 9v10M7 14h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'},
  {k:'light',t:'Lightly active',d:'Some walking each day',m:1.375,ic:'<circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M12 7.5l-.5 5.5-2.5 7M11.5 13l3 7M12 8.5l-2.5 3.5M12 8.5l2.5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'},
  {k:'act',t:'Active',d:'On your feet all day',m:1.55,ic:'<circle cx="15" cy="4" r="2" fill="currentColor"/><path d="M14 7.5 11 13l4 2.5-1 4.5M11 13l-3 3-4-1M13.5 8.5l3.5 1.5 1-2.5M13.5 8.5 10 9.5 8.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'},
@@ -4844,7 +4844,7 @@ function obRender(){const el=$('#ob'),k=OBS[OB.i],a=OB.a;el.classList.remove('cg
   if(k==='glp')mid=opt('yes','Yes','<svg viewBox="0 0 24 24" width="28" height="28"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',a.glp)+opt('no','No','<svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',a.glp);
   if(k==='plan')mid=obPlanHTML();
   const head=k==='plan'?'':`<div class="obsub">${SPARK}<span>${OBT[k][0]}</span></div><h2 class="obh">${OBT[k][1]}</h2>`;
-  el.innerHTML=top+`<div class="obmid" id="obMid">${head}${mid}</div><div class="obbot">${k==='plan'?'':'<p class="obnote">Used only to work out your calories, macros and plan. It stays in your app.</p>'}<button class="obnext" type="button" id="obNext" ${obCanNext()?'':'disabled'}>${k==='plan'?'Get started':k==='glp'?'Done':'Next'}</button></div>`;
+  el.innerHTML=top+`<div class="obmid" id="obMid">${head}${mid}</div><div class="obbot">${k==='plan'?'':'<p class="obnote">Used only to work out your calories, macros and plan. It stays in your app.</p>'}<button class="obnext" type="button" id="obNext" ${obCanNext()?'':'disabled'}>${k==='plan'?'Get started':k==='diet'?'Done':'Next'}</button></div>`;
   if(k==='dob')obDobWheel();if(k==='height')obHWheel();if(k==='act')obAct();if(k==='weight'||k==='goal')obRuler(k);if(k==='pace')obPace();if(k==='plan')obJourney();
   if(k==='name'){const n=$('#obName');n.oninput=()=>{a.name=n.value;$('#obNext').disabled=!obCanNext()};n.onkeydown=e=>{if(e.key==='Enter'&&obCanNext())obGo(1)};if(!a.name)setTimeout(()=>n.focus(),150)}}
 const HAPT=(()=>{let l=null;return()=>{try{if(navigator.vibrate){navigator.vibrate(8);return}if(!l){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapSw';i.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';l=document.createElement('label');l.htmlFor='hapSw';l.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';document.body.append(i,l)}l.click()}catch(_){}}})();
