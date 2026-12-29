@@ -4886,7 +4886,8 @@ function obJourney(){const a=OB.a,W=340,H=220,diff=a.w-a.gw,y0=diff>=0?50:170,y1
    <path d="${d} L ${x1} ${H-10} L ${x0} ${H-10} Z" fill="url(#jg)"/><rect x="${x1}" y="${y1}" width="${W-6-x1}" height="44" fill="url(#mg)"/><line x1="${x1}" x2="${W-6}" y1="${y1}" y2="${y1}" stroke="#e2f45a" stroke-width="4"/><text x="${(x1+W)/2}" y="${y1+28}" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="14" font-weight="600" fill="#5b6b00">Maintain goal</text>
    <path d="${d}" fill="none" stroke="#2457e6" stroke-width="3.5"/><circle cx="${x0}" cy="${y0}" r="8" fill="#fff" stroke="#2457e6" stroke-width="3.5"/><circle cx="${x1}" cy="${y1}" r="8" fill="#fff" stroke="#2457e6" stroke-width="3.5"/>
    <g font-family="Plus Jakarta Sans,sans-serif" font-size="18" font-weight="600"><rect x="${x0-14}" y="${y0-48}" width="104" height="36" rx="18" fill="#2457e6"/><text x="${x0+38}" y="${y0-24}" fill="#fff" text-anchor="middle">${Math.round(a.w)} lbs</text><rect x="${x1-52}" y="${y1-52}" width="104" height="36" rx="18" fill="#2457e6"/><text x="${x1}" y="${y1-28}" fill="#fff" text-anchor="middle">${Math.round(a.gw)} lbs</text></g></svg>`}
-function obGo(dir){const n=OB.i+dir;if(n<0){if(!OB.auto){$('#ob').hidden=true;OB.open=false}return}if(n>=OBS.length){obSave();return}OB.i=n;obRender();$('#obMid').scrollTop=0}
+function openOBPreview(){OB={i:0,open:true,auto:false,preview:true,a:{name:'',sex:null,dob:`${new Date().getFullYear()-25}-01-01`,exp:null,hIn:70,unit:'ft',act:null,w:200,gw:180,weeks:null,where:null,diet:null,glp:null}};$('#ob').hidden=false;obRender();toast('Preview: nothing you enter here is saved.')}
+function obGo(dir){const n=OB.i+dir;if(n<0){if(!OB.auto){$('#ob').hidden=true;OB.open=false}return}if(n>=OBS.length){if(OB.preview){obCelebrate();return}obSave();return}OB.i=n;obRender();$('#obMid').scrollTop=0}
 async function obSave(){if(!col){toast('Sign in to save.');return}const a=OB.a,b=$('#obNext');b.disabled=true;b.textContent='Setting up…';
   const P=items.find(i=>i.id==='profile')||{};const{id:_,...pb}=P;
   try{await col.doc('profile').set({...pb,kind:'profile',name:a.name.trim(),sexPick:a.sex,sex:a.sex==='female'?'female':'male',dob:a.dob,age:obAge(a.dob),exp:a.exp,heightIn:a.hIn,activity:a.act,weight:a.w,goalWeight:a.gw,weeks:a.weeks,where:a.where,diet:a.diet,glp1:a.glp==='yes',onboarded:true,ts:Date.now()});
@@ -5162,7 +5163,7 @@ function prfRender(){const el=$('#prf');if(!el)return;const PF=items.find(i=>i.i
    <div class="phd"><button class="pav" type="button" data-pk="photo" aria-label="Change profile photo">${a?`<img src="${a}" alt="">`:AVDEF}</button><div><h1>${esc(PF.name||'Your name')}</h1><p>Valor member since ${esc(memberSince())}</p></div></div>
    ${notif?`<div class="pnot" role="button" tabindex="0" data-pk="notif"><span class="pnb">${PIC(PI.bell,'#d4a20b')}</span><div><b>Turn on Notifications</b><p>Don't miss any update on your fitness journey.</p></div><button type="button" data-pk="notifx" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 6l12 12M18 6 6 18" stroke="#3a3f4a" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`:''}
    <div class="ptiles"><button type="button" data-pk="profile">${PIC(PI.user)}<b>Profile</b></button><button type="button" data-pk="settings">${PIC(PI.gear)}<b>Settings</b></button></div>
-   <h3>Workout Settings</h3>${row('plan','plan','Change Workout Plan')}${row('restart','restart','Restart Workout Plan')}${row('goal','goal','Change Goal')}${row('rest','rest','Change Rest Days')}
+   <h3>Workout Settings</h3>${row('plan','plan','Change Workout Plan')}${row('restart','restart','Restart Workout Plan')}${row('goal','goal','Change Goal')}${row('rest','rest','Change Rest Days')}${row('obprev','restart','Preview Get Started')}
    <hr><h3>Nutrition settings</h3>${row('cal','cal','Adjust calories')}
    <hr><h3>More</h3>${row('ex','plan','Exercises')}${row('store','store','Rewards Store',false)}${row('help','help','Help &amp; Support',false)}${row('about','about','About Valor',false)}${row('share','share','Share with Friends',false)}
    <p class="pver">Version ${PRV}</p></div>`}
@@ -5175,7 +5176,7 @@ async function prfClick(e){const b=e.target.closest('[data-pk]');if(!b)return;co
     $('#pfPh').onclick=$('#pfPh2').onclick=()=>{closeSheet();openAvMenu()};
     $('#pfS').onclick=async()=>{const n=$('#pfN').value.trim();if(!n||!col)return;const{id:_,...x}=items.find(i=>i.id==='profile')||{kind:'profile'};try{await col.doc('profile').set({...x,name:n});closeSheet();setTimeout(prfRender,200)}catch(_){toast('Could not save.')}};
     $('#pfR').onclick=()=>{closeSheet();close();openOB(false)};return}
-  if(k==='plan'){close();go('plan');return}
+  if(k==='obprev'){close();openOBPreview();return}if(k==='plan'){close();go('plan');return}
   if(k==='restart'){openMoveStart();return}
   if(k==='goal'){close();openOB(false);OB.i=OBS.indexOf('goal');obRender();return}
   if(k==='rest'){openSheetHTML('Rest days',`<p style="margin-top:0">David's 75 Day Challenge has <b>no rest days</b>. You train every day for 75 days. That's the challenge.</p><p class="muted">On a day you need it easier, swap to a lighter workout (like Abs and Cardio) or do the 20-minute home workout. Both still count.</p><button class="btn" type="button" id="rdS">Swap today's workout</button>`);$('#rdS').onclick=()=>openDaySwap(today());return}
