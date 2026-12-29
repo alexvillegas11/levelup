@@ -608,13 +608,13 @@ html,body,button,a,input,select,textarea,label,.slide,.card{touch-action:manipul
 .obin{width:100%;height:64px;border-radius:22px;border:0;background:#262626;color:#fff;font:600 22px var(--f);text-align:center;padding:0 16px}
 .obin:focus{outline:2px solid var(--ob);background:#262626}
 /* wheel */
-.whl{position:relative;height:310px;display:flex;margin:10px 0 0}
-.whlband{position:absolute;left:0;right:0;top:124px;height:62px;border-radius:22px;background:var(--ob)}
+.whl{position:relative;height:220px;flex:none;display:flex;margin:14px 0 0}
+.whlband{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:14px;background:var(--ob)}
 .whlc{position:relative;z-index:1;flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .whlc::-webkit-scrollbar{display:none}
-.whlpad{height:124px}
-.whli{height:62px;line-height:62px;text-align:center;font:600 30px var(--f);color:#4a4a4a;scroll-snap-align:center;cursor:pointer;transition:color .12s,font-size .12s}
-.whli.on{color:#fff;font-size:38px}
+.whlpad{height:88px;scroll-snap-align:none}
+.whli{height:44px;text-align:center;font:500 19px/44px var(--f);color:#4a4a4a;scroll-snap-align:center;cursor:pointer;transition:color .12s,font-size .12s}
+.whli.on{color:#fff;font-size:22px;font-weight:600;line-height:44px}
 .whlsep{position:relative;z-index:1;width:1px;background:linear-gradient(transparent,rgba(255,255,255,.35),transparent)}
 .unit{display:flex;justify-content:center;gap:6px;margin:-14px 0 6px}
 .unit button{padding:7px 18px;border-radius:999px;border:1px solid #3a3a3a;background:none;color:#8b8b8b;font:600 14px var(--f)}
@@ -4825,11 +4825,12 @@ function obRender(){const el=$('#ob'),k=OBS[OB.i],a=OB.a;el.classList.remove('cg
   el.innerHTML=top+`<div class="obmid" id="obMid">${head}${mid}</div><div class="obbot">${k==='plan'?'':'<p class="obnote">Used only to work out your calories, macros and plan. It stays in your app.</p>'}<button class="obnext" type="button" id="obNext" ${obCanNext()?'':'disabled'}>${k==='plan'?'Get started':k==='glp'?'Done':'Next'}</button></div>`;
   if(k==='dob')obDobWheel();if(k==='height')obHWheel();if(k==='act')obAct();if(k==='weight'||k==='goal')obRuler(k);if(k==='pace')obPace();if(k==='plan')obJourney();
   if(k==='name'){const n=$('#obName');n.oninput=()=>{a.name=n.value;$('#obNext').disabled=!obCanNext()};n.onkeydown=e=>{if(e.key==='Enter'&&obCanNext())obGo(1)};if(!a.name)setTimeout(()=>n.focus(),150)}}
-function obWheel(host,cols,onChange){const W=$('#'+host),H=62;W.insertAdjacentHTML('beforeend',cols.map((c,q)=>`${q?'<div class="whlsep"></div>':''}<div class="whlc" data-c="${q}" style="${c.flex?'flex:'+c.flex:''}"><div class="whlpad"></div>${c.labels.map((l,j)=>`<div class="whli" data-j="${j}">${l}</div>`).join('')}<div class="whlpad"></div></div>`).join(''));
+const HAPT=(()=>{let l=null;return()=>{try{if(navigator.vibrate){navigator.vibrate(8);return}if(!l){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapSw';i.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';l=document.createElement('label');l.htmlFor='hapSw';l.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';document.body.append(i,l)}l.click()}catch(_){}}})();
+function obWheel(host,cols,onChange){const W=$('#'+host),H=44;W.insertAdjacentHTML('beforeend',cols.map((c,q)=>`${q?'<div class="whlsep"></div>':''}<div class="whlc" data-c="${q}" style="${c.flex?'flex:'+c.flex:''}"><div class="whlpad"></div>${c.labels.map((l,j)=>`<div class="whli" data-j="${j}">${l}</div>`).join('')}<div class="whlpad"></div></div>`).join(''));
   W.querySelectorAll('.whlc').forEach((col,q)=>{const c=cols[q];col.scrollTop=c.sel*H;let raf=0;
-    const upd=()=>{const j=cl(Math.round(col.scrollTop/H),0,c.labels.length-1);col.querySelectorAll('.whli').forEach((e,x)=>e.classList.toggle('on',x===j));if(c.sel!==j){c.sel=j;onChange(q,j)}};
+    const upd=()=>{const j=cl(Math.round(col.scrollTop/H),0,c.labels.length-1);col.querySelectorAll('.whli').forEach((e,x)=>e.classList.toggle('on',x===j));if(c.sel!==j){c.sel=j;onChange(q,j);if(col.__ready)HAPT()}};
     col.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
-    col.addEventListener('click',e=>{const it=e.target.closest('.whli');if(it)col.scrollTo({top:+it.dataset.j*H,behavior:'smooth'})});upd()})}
+    col.addEventListener('click',e=>{const it=e.target.closest('.whli');if(it)col.scrollTo({top:+it.dataset.j*H,behavior:'smooth'})});upd();setTimeout(()=>{col.__ready=1},300)})}
 function obDobWheel(){const a=OB.a,b=parseD(a.dob),ny=new Date().getFullYear(),years=[];for(let y=ny-80;y<=ny-13;y++)years.push(y);
   const cols=[{labels:MON,sel:b.getMonth(),flex:1.1},{labels:Array.from({length:31},(_,q)=>q+1),sel:b.getDate()-1,flex:.8},{labels:years,sel:Math.max(0,years.indexOf(b.getFullYear())),flex:1.2}];
   obWheel('whDob',cols,()=>{const y=years[cols[2].sel],m=cols[0].sel,dim=new Date(y,m+1,0).getDate(),d=Math.min(cols[1].sel+1,dim);a.dob=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`})}
