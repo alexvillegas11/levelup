@@ -5713,6 +5713,19 @@ render();
 }
 </script>
 <script>
+/* bottom strip: iOS sometimes leaves a gap under the tab bar (home-indicator area) painted with the page background.
+   Fill it with whatever colour sits at the very bottom of the screen. */
+(()=>{const f=document.createElement('div');f.id='sbBot';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:0;right:0;top:100%;height:400px;pointer-events:none;z-index:2147483000;background:#fff';document.body.appendChild(f);
+  const rgb=str=>{const m=str&&str.match(/rgba?\([^)]*\)/);if(!m)return null;const n=m[0].match(/[\d.]+/g).map(Number);return{c:m[0],a:n.length>3?n[3]:1}};
+  const seen=el=>{for(let p=el;p&&p.nodeType===1;p=p.parentElement){const c=getComputedStyle(p);if(c.visibility==='hidden'||c.display==='none'||+c.opacity<.5)return false}return true};
+  const col=()=>{for(const el of document.elementsFromPoint(innerWidth/2,innerHeight-2)){if(el===f||!seen(el))continue;const cs=getComputedStyle(el);
+      if(cs.backgroundImage&&cs.backgroundImage.includes('gradient')){const all=cs.backgroundImage.match(/rgba?\([^)]*\)/g)||[],g=rgb(all[all.length-1]);if(g&&g.a>.5)return g.c.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]*\)/,'rgb($1,$2,$3)')}
+      const b=rgb(cs.backgroundColor);if(b&&b.a>.5)return b.c.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]*\)/,'rgb($1,$2,$3)')}
+    return 'rgb(255,255,255)'};
+  let last='';const run=()=>{const c=col();if(c!==last){last=c;f.style.background=c}};
+  setInterval(run,200);['click','touchend','transitionend','animationend','scroll'].forEach(e=>addEventListener(e,()=>requestAnimationFrame(run),true));run()})();
+</script>
+<script>
 /* status strip: match the colour of whatever page content sits just below it */
 (()=>{const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';document.body.appendChild(pr);
   const rgbOf=str=>{const m=str&&str.match(/rgba?\([^)]*\)/);if(!m)return null;const n=m[0].match(/[\d.]+/g).map(Number);return{c:m[0],a:n.length>3?n[3]:1}};
