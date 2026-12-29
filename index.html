@@ -5313,6 +5313,9 @@ async function vTx(mode,fn){const db=await vdb();return new Promise((res,rej)=>{
 async function vLoad(){try{const db=await vdb();await new Promise(res=>{const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res();return}const v=k.value;if(v&&v.blob&&!VMAP[k.key])VMAP[k.key]={url:URL.createObjectURL(v.blob),thumb:v.thumb||'',loop:FULLVID.has(String(k.key).replace(/^w:/,''))?{a:0,b:1e9,full:1}:(v.loop||null)};k.continue()};c.onerror=()=>res()});
   if(Object.keys(VMAP).length){(async()=>{for(const id of Object.keys(VMAP))await vEnsureLoop(id)})();if(!$('#wo').hidden)openWO(WODS);if(!$('#wp').hidden)wpRender()}}catch(_){}}
 const exVid=x=>x&&(x.vk?VMAP[x.vk]:(VMAP[x.id]||VMAP[x.demo]));
+window.luVidList=async()=>{const db=await vdb();return new Promise(res=>{const out=[];const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res(out);return}const v=k.value;if(v&&v.blob){const{blob,...meta}=v;out.push({key:k.key,blob,meta})}k.continue()};c.onerror=()=>res(out)})};
+window.luVidPut=(key,blob,meta)=>vTx('readwrite',st=>st.put({...(meta||{}),blob},key));
+window.luVidReload=async()=>{for(const k of Object.keys(VMAP)){try{URL.revokeObjectURL(VMAP[k].url)}catch(_){}delete VMAP[k]}await vLoad();try{if($('#exl')&&!$('#exl').hidden)exlRender()}catch(_){}};
 function vThumb(url){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;let done=false;const fin=d=>{if(done)return;done=true;res(d)};
   v.onloadeddata=()=>{try{v.currentTime=Math.min(.5,(v.duration||1)/3)}catch(_){fin('')}};
   v.onseeked=()=>{try{const W=210,H=324,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),r=Math.max(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*r,h=v.videoHeight*r;g.drawImage(v,(W-w)/2,(H-h)/2,w,h);fin(c.toDataURL('image/jpeg',.8))}catch(_){fin('')}};

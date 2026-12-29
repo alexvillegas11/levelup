@@ -99,6 +99,27 @@
     for (const [id, b] of blobs) photos[id] = await b64(b);
     return { app: 'levelup', v: 1, at: new Date().toISOString(), docs: Object.fromEntries(docs), photos };
   }
+  // backup file: data + demo videos in one file. Layout: "LUBK2" + 10-digit header length + header JSON + data JSON + video bytes
+  const enc = new TextEncoder();
+  async function backupFile() {
+    const data = enc.encode(JSON.stringify(await exportData()));
+    let vids = [];
+    try { vids = window.luVidList ? await window.luVidList() : []; } catch (_) { vids = []; }
+    const hdr = enc.encode(JSON.stringify({ app: 'levelup', v: 2, at: new Date().toISOString(), dataLen: data.length, vids: vids.map(x => ({ key: x.key, size: x.blob.size, type: x.blob.type || 'video/mp4', meta: x.meta })) }));
+    const name = 'levelup-backup-' + new Date().toISOString().slice(0, 10) + (vids.length ? '-with-videos' : '') + '.lubk';
+    return new File([enc.encode('LUBK2'), enc.encode(String(hdr.length).padStart(10, '0')), hdr, data, ...vids.map(x => x.blob)], name, { type: 'application/octet-stream' });
+  }
+  async function restoreFile(f) {
+    const head = await f.slice(0, 15).text();
+    if (!head.startsWith('LUBK2')) return { n: await importData(JSON.parse(await f.text())), v: 0 };
+    const hl = parseInt(head.slice(5, 15), 10); let pos = 15;
+    const H = JSON.parse(await f.slice(pos, pos + hl).text()); pos += hl;
+    const n = await importData(JSON.parse(await f.slice(pos, pos + H.dataLen).text())); pos += H.dataLen;
+    let v = 0;
+    for (const x of H.vids || []) { const b = f.slice(pos, pos + x.size, x.type); pos += x.size; try { if (window.luVidPut) { await window.luVidPut(x.key, new Blob([await b.arrayBuffer()], { type: x.type }), x.meta || {}); v++; } } catch (_) {} }
+    if (v && window.luVidReload) await window.luVidReload();
+    return { n, v };
+  }
   async function importData(o, replace = true) {
     if (!o || typeof o !== 'object') throw new Error('That isn’t a Level Up backup.');
     let d = o.docs;
@@ -185,7 +206,7 @@
 <h3>Backups</h3><p class="m" id="luLast" style="margin-top:0"></p><div class="r"><button type="button" data-a="bk">Back up now</button><button type="button" data-a="rs">Restore from cloud</button></div>
 <div class="r"><button type="button" data-a="file">Save backup file</button><button type="button" data-a="open">Restore from file</button></div>
 <h3>Move data from the claude.ai version</h3><label for="luPaste">Paste the data you copied there</label><textarea id="luPaste" placeholder="Paste here"></textarea><div class="r"><button type="button" data-a="paste">Import pasted data</button></div>
-<input type="file" id="luFile" accept="application/json,.json" hidden></div>`;
+<input type="file" id="luFile" hidden></div>`;
     document.body.appendChild(el);
     const msg = t => { el.querySelector('#luMsg').textContent = t; };
     const fill = () => { const c = cfg(); el.querySelector('#luUrl').value = c.url || ''; el.querySelector('#luKey').value = c.key || ''; el.querySelector('#luLast').textContent = c.lastBackup ? 'Last cloud backup: ' + c.lastBackup : 'No cloud backup yet. It runs by itself once a day when you open the app.'; };
@@ -204,7 +225,7 @@
         if (k === 'bk') { msg('Backing up…'); await cloudBackup(); fill(); msg('Backed up to your Cloudflare account.'); }
         if (k === 'rs') { msg('Restoring…'); const n = await cloudRestore(); msg('Restored ' + n + ' items.'); }
         if (k === 'file') {
-          const data = JSON.stringify(await exportData()); const f = new File([data], 'levelup-backup-' + new Date().toISOString().slice(0, 10) + '.json', { type: 'application/json' });
+          msg('Preparing backup…'); const f = await backupFile();
           if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); msg('Saved. Pick "Save to Files" if you haven’t.'); }
           else { const u = URL.createObjectURL(f), l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); msg('Downloaded.'); }
         }
@@ -212,7 +233,7 @@
         if (k === 'paste') { const t = el.querySelector('#luPaste').value.trim(); if (!t) { msg('Paste the data first.'); return; } const n = await importData(JSON.parse(t)); el.querySelector('#luPaste').value = ''; msg('Imported ' + n + ' items. You’re all set.'); }
       } catch (err) { if (err && err.name === 'AbortError') return; msg(err && err.message ? err.message : String(err)); }
     });
-    el.querySelector('#luFile').onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; try { msg('Restoring…'); const n = await importData(JSON.parse(await f.text())); msg('Restored ' + n + ' items.'); } catch (err) { msg(err.message || String(err)); } };
+    el.querySelector('#luFile').onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; try { msg('Restoring…'); const r = await restoreFile(f); msg('Restored ' + r.n + ' items' + (r.v ? ' and ' + r.v + ' demo video' + (r.v === 1 ? '' : 's') : '') + '.'); } catch (err) { msg(err.message || String(err)); } };
     return el;
   }
   /* ---------- reminders (Web Push from your Cloudflare server) ---------- */
