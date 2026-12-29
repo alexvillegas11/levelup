@@ -2021,6 +2021,28 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .mcshut:active i{transform:scale(.9)}
 .mcam.flash::after{content:'';position:absolute;inset:0;background:#fff;animation:mcf .25s ease-out forwards}
 @keyframes mcf{from{opacity:.85}to{opacity:0}}
+.myrr{display:flex;gap:10px;overflow-x:auto;margin:8px -20px 6px;padding:2px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.myrr::-webkit-scrollbar{display:none}
+.myradd,.myrc{flex:0 0 138px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;font-family:var(--f);color:inherit}
+.myradd{height:200px;border-radius:16px;border:1.5px dashed #c9ced8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 10px;box-sizing:border-box}
+.myradd i{width:40px;height:40px;border-radius:50%;background:#2457e6;color:#fff;font:400 26px/40px var(--f);font-style:normal}
+.myradd b{font:600 14px var(--f)}.myradd small{font:400 11px/1.3 var(--f);color:#6b7280}
+.myrc .th{position:relative;height:150px;border-radius:16px;overflow:hidden;background:#f1f3f7;display:grid;place-items:center;font-size:40px}
+.myrc .th img{width:100%;height:100%;object-fit:cover}
+.myrc .th em{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 10px var(--f);font-style:normal}
+.myrc b{display:block;margin-top:6px;font:600 13px/1.25 var(--f);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.myrc small{display:block;font:400 11px var(--f);color:#6b7280;margin-top:2px}
+.myrv{position:relative;border-radius:14px;overflow:hidden;background:#000;margin:0 auto 8px}
+.myrv.tt{width:100%;max-width:325px;height:578px}.myrv.yt{width:100%;aspect-ratio:16/9}
+.myrv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.myrimg{width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin-bottom:8px}
+.myrlink{display:block;text-align:center;font:600 13px var(--f);color:#2457e6;margin:2px 0 12px;text-decoration:none}
+.myrmac{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.myrmac div{background:#f4f6fb;border-radius:12px;padding:10px 4px;text-align:center}
+.myrmac b{display:block;font:700 16px var(--f)}.myrmac span{font:500 11px var(--f);color:#6b7280}
+.myrh{margin:16px 0 6px;font:700 16px var(--f)}
+.myri,.myrs{margin:0;padding-left:20px;font:400 14px/1.5 var(--f)}
+.myrs li{margin-bottom:6px}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -3678,6 +3700,7 @@ async function openMealCam(){
   ov.querySelector('.mcshut').onclick=()=>{if(!v.videoWidth)return;try{HAPT()}catch(_){}ov.classList.add('flash');const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
     c.toBlob(b=>{stop();if(!b)return;openFoodSheet(true);mealPhoto(new File([b],'meal.jpg',{type:'image/jpeg'}))},'image/jpeg',.9)}}
 $('#fPhoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;mealPhoto(f)};
+window.luAddPending=it=>{openFoodSheet(true);pending.push({...it,base:{...it,size:''},sv:1});renderEst();$('#fMsg').textContent='Check the numbers, then add.'};
 async function mealPhoto(f){
   if(!sample){$('#fMsg').textContent='Photo counting needs Claude on this page.';return}
   $('#fMsg').textContent='Looking at your meal…';
@@ -3925,7 +3948,7 @@ function rcpRender(){const el=$('#rcp'),V=RCP,diet=rcpDiet(),all=RECIPES.filter(
   const row=r=>{const k=rcpTg(r.meal);return`<button class="rlst" type="button" data-rid="${r.id}">${thumb(r)}<div><b>${esc(r.n)}</b><small>${esc(r.meal)} · ${fmt(rMac(r,k).kcal)} Cal · ${esc(r.diff)} · ${esc(r.cu)}</small></div></button>`};
   let title='',body='';
   if(V.v==='home'){const df=['Easy','Moderate','Hard'].filter(d=>all.some(r=>r.diff===d)),cus=Object.keys(CUD).filter(c=>all.some(r=>r.cu===c));
-    body=`<h1>Recipes</h1><h3>Meal Times</h3><div class="rrow">${MEALS5.map(m=>`<button class="rmt" type="button" data-rf="meal|${m}"><span>${MEALE[m]}</span>${m}</button>`).join('')}</div>
+    body=`<h1>Recipes</h1>${myRecipesHTML()}<h3>Meal Times</h3><div class="rrow">${MEALS5.map(m=>`<button class="rmt" type="button" data-rf="meal|${m}"><span>${MEALE[m]}</span>${m}</button>`).join('')}</div>
      <h3>Difficulty</h3><div class="rrow">${df.map(d=>{const r=all.find(x=>x.diff===d&&x.meal!=='Snack');return`<button class="rdf" type="button" data-rf="diff|${d}"><span style="background:${r.bg}">${r.em}</span>${d}</button>`}).join('')}</div>
      <h3>Cuisine</h3><div class="rrow">${cus.map(c=>`<button class="rcu" type="button" data-rf="cu|${c}"><div class="im" style="background:${CUD[c][1]}">${CUD[c][0]}</div><div><b>${c}</b><p>${CUD[c][2]}</p><small>${all.filter(r=>r.cu===c).length} recipes</small></div></button>`).join('')}</div>
      <p class="muted" style="margin:22px 0 0;font-size:14px">${all.length} recipes fit your diet. Portions adjust to your calorie target.</p>`}
@@ -3937,7 +3960,50 @@ function rcpRender(){const el=$('#rcp'),V=RCP,diet=rcpDiet(),all=RECIPES.filter(
 $('#rcp').addEventListener('click',e=>{if(e.target.closest('#rcpB')){if(RCP.v==='home'){$('#rcp').hidden=true;return}RCP={v:'home'};rcpRender();return}
   if(e.target.closest('#rcpS')){RCP={v:'search',q:''};rcpRender();return}
   const f=e.target.closest('[data-rf]');if(f){RCP={v:'list',f:f.dataset.rf};rcpRender();$('#rcp .pgb').scrollTop=0;return}
+  if(e.target.closest('#myrAdd')){openAddLink();return}const my=e.target.closest('[data-myr]');if(my){openMyRecipe(my.dataset.myr);return}
   const r=e.target.closest('[data-rid]');if(r){const R=RX(r.dataset.rid);openRecipe(R.id,rcpTg(R.meal),R.meal,fday())}});
+
+/* ===== My recipes from links (TikTok etc.): saves the link + caption, AI writes ingredients, steps and macros ===== */
+const myRecipes=()=>items.filter(i=>i.kind==='myrecipe').sort((a,b)=>(b.ts||0)-(a.ts||0));
+const MYTHUMB=r=>r.thumb?`<img src="${esc(r.thumb)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🍽️'}))">`:'<span>🍽️</span>';
+function myRecipesHTML(){const L=myRecipes();
+  return `<h3>My Recipes</h3><div class="myrr"><button type="button" class="myradd" id="myrAdd"><i>+</i><b>Add from link</b><small>TikTok, Instagram, YouTube or a recipe site</small></button>${L.map(r=>`<button type="button" class="myrc" data-myr="${r.id}"><div class="th">${MYTHUMB(r)}${r.provider?`<em>${esc(r.provider)}</em>`:''}</div><b>${esc(r.name||r.title||'Saved recipe')}</b><small>${r.status==='reading'?'Reading the recipe…':r.per?`${fmt(r.per.kcal)} Cal · ${fmt(r.per.p)}g protein`:'Tap to view'}</small></button>`).join('')}</div>`}
+function openAddLink(pre){openSheetHTML('Add a recipe',`<p class="muted" style="margin-top:0">Paste a link to a recipe video or page. Valor saves the link and writes out the ingredients, steps, calories and macros for you.</p><input class="pgsrch" id="myrUrl" type="url" inputmode="url" placeholder="https://www.tiktok.com/…" value="${esc(pre||'')}" autocomplete="off"><button class="btn" id="myrGo" type="button" style="width:100%;margin-top:12px">Save recipe</button><button class="btn ghost" id="myrPaste" type="button" style="width:100%;margin-top:8px">Paste from clipboard</button>`);
+  const I=$('#myrUrl');setTimeout(()=>I.focus(),80);
+  $('#myrPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t)I.value=t.trim()}catch(_){toast('Long-press the box and tap Paste.')}};
+  $('#myrGo').onclick=()=>{const m=(I.value||'').match(/https?:\/\/\S+/);if(!m){toast('Paste a link that starts with https://');return}closeSheet();saveLinkRecipe(m[0])}}
+async function saveLinkRecipe(url){if(!col){toast('Sign in to save.');return}
+  const id='myr_'+Date.now().toString(36);const base={kind:'myrecipe',url,status:'reading',ts:Date.now()};
+  try{await col.doc(id).set(base)}catch(_){toast('Could not save.');return}
+  setTimeout(()=>{if(!$('#rcp').hidden)rcpRender()},300);toast('Saved. Writing out the recipe…');
+  let info=null;try{info=window.luLink?await window.luLink(url):null}catch(_){}
+  const meta={provider:info?.provider||(/tiktok/i.test(url)?'TikTok':''),title:info?.title||'',author:info?.author||'',thumb:info?.thumb||'',videoId:info?.videoId||'',full:info?.full||url};
+  const src=[meta.title&&`Title/caption: ${meta.title}`,info?.desc&&info.desc!==meta.title&&`Description: ${info.desc}`,info?.schema&&`Recipe data from the page: ${JSON.stringify(info.schema).slice(0,5000)}`].filter(Boolean).join('\n');
+  let R={};
+  if(typeof sample==='function'){try{R=await askJSON(`You turn a recipe post into a clean recipe card. Source link: ${url}${meta.author?' by '+meta.author:''}.
+${src||'No caption could be read. Infer the dish from the link only if it is obvious; otherwise give your best simple version and say so in note.'}
+Use the creator's ingredients, amounts and steps when the text gives them. Fill gaps with sensible, standard amounts. Write every step as one short clear instruction.
+Calories and macros are PER SERVING, estimated from standard US nutrition data for the listed amounts.
+Return JSON only: {"name":"short dish name","servings":number,"time":"e.g. 25 min","ingredients":["2 chicken breasts (about 1 lb)", ...],"steps":["...", ...],"per":{"kcal":n,"p":n,"c":n,"f":n},"note":"one short line if anything was estimated or missing, else empty"}`)}catch(e){R={err:aiErr(e)}}}
+  const doc={...base,...meta,status:'ready',name:R.name||meta.title.slice(0,60)||'Saved recipe',servings:R.servings||1,time:R.time||'',ingredients:R.ingredients||[],steps:R.steps||[],per:R.per&&R.per.kcal?R.per:null,note:R.err?('Could not write the recipe: '+R.err):(R.note||''),ts:base.ts};
+  try{await col.doc(id).set(doc)}catch(_){}
+  setTimeout(()=>{if(!$('#rcp').hidden)rcpRender()},400);toast(doc.ingredients.length?'Recipe ready.':'Link saved. Open it to add details.')}
+function myEmbed(r){if(r.provider==='TikTok'&&r.videoId)return`<div class="myrv tt"><iframe src="https://www.tiktok.com/embed/v2/${esc(r.videoId)}" allow="encrypted-media;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  if(r.provider==='YouTube'&&r.videoId)return`<div class="myrv yt"><iframe src="https://www.youtube.com/embed/${esc(r.videoId)}" allow="encrypted-media;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  return r.thumb?`<img class="myrimg" src="${esc(r.thumb)}" alt="">`:''}
+function openMyRecipe(id){const r=items.find(i=>i.id===id);if(!r)return;
+  openSheetHTML(esc(r.name||'Recipe'),`${myEmbed(r)}<a class="myrlink" href="${esc(r.full||r.url)}" target="_blank" rel="noopener">Open on ${esc(r.provider||'the web')}${r.author?' · '+esc(r.author):''} ↗</a>
+   ${r.status==='reading'?'<p class="muted">Still writing out this recipe…</p>':''}
+   ${r.per?`<div class="myrmac"><div><b>${fmt(r.per.kcal)}</b><span>Cal</span></div><div><b>${fmt(r.per.p)}g</b><span>Protein</span></div><div><b>${fmt(r.per.c)}g</b><span>Carbs</span></div><div><b>${fmt(r.per.f)}g</b><span>Fat</span></div></div><p class="muted" style="margin:6px 0 0;font-size:12px">Per serving · makes ${r.servings||1}${r.time?' · '+esc(r.time):''}</p>`:''}
+   ${(r.ingredients||[]).length?`<h4 class="myrh">Ingredients</h4><ul class="myri">${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   ${(r.steps||[]).length?`<h4 class="myrh">Steps</h4><ol class="myrs">${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+   ${r.note?`<p class="muted" style="font-size:12.5px">${esc(r.note)}</p>`:''}
+   ${r.per?'<button class="btn" id="myrLog" type="button" style="width:100%;margin-top:14px">Log 1 serving</button>':''}
+   <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="myrRe" type="button" style="flex:1">Rewrite</button><button class="btn ghost" id="myrDel" type="button" style="flex:1;color:#e11d48">Delete</button></div>`);
+  const lg=$('#myrLog');if(lg)lg.onclick=()=>{closeSheet();if(window.luAddPending)window.luAddPending({name:r.name+' (1 serving)',kcal:r.per.kcal,p:r.per.p,c:r.per.c,f:r.per.f})};
+  $('#myrRe').onclick=async()=>{closeSheet();try{await col.doc(id).delete()}catch(_){}saveLinkRecipe(r.url)};
+  $('#myrDel').onclick=async()=>{if(!confirm('Delete this recipe?'))return;try{await col.doc(id).delete();closeSheet();rcpRender()}catch(_){toast('Could not delete.')}}}
+
 
 /* ===== GROCERY PAGE ===== */
 let GRP={t:'plan',f:'all',q:null};
