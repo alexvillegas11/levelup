@@ -1931,6 +1931,10 @@ body:not(.on-friends) #friends .wph{position:relative!important}
 .kb{gap:14px!important;margin:0 0 14px!important}
 .kb i{width:44px!important;height:44px!important;border-radius:12px!important}.kb i svg{width:20px!important;height:20px!important}
 .kb b{font:600 15.5px var(--f)!important}.kb span{font:400 13.5px/1.4 var(--f)!important;margin-top:2px!important}
+
+/* no press-and-hold text selection / callout */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
