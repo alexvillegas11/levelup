@@ -4893,7 +4893,7 @@ function obPlanHTML(){const a=OB.a,nm=a.name.trim().split(' ')[0]||'you',lvl={be
   const loc=a.where==='home'?'At home':'At gym',locIc=a.where==='home'?'<path d="M4 11 12 4l8 7v9h-5.5v-5h-5v5H4z" fill="currentColor"/>':'<path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>';
   const end=obEnd(),gwTxt=`${Math.round(a.gw)} lbs`,fmt2=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
   return `<div class="pr"><small class="k">Presenting</small><h2>The program built for you, ${esc(nm)}!</h2>
-   ${a.sex==='female'?`<div class="prc ign"><svg class="flm" viewBox="0 0 24 24"><path d="M12 2.5c.6 3.2 3.9 4.9 3.9 9.2a3.9 3.9 0 0 1-7.8 0c0-1.7.8-2.9 1.7-3.8.2 1.5 1 2.4 2 2.6-.7-2.7-.3-5.4.2-8Z" fill="currentColor"/><path d="M8 14.5a4 4 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><em>${esc(lvl)}</em><h3>Kimya's Ignite at Home</h3><div class="m"><span>Home workouts</span><i></i><span>Coming soon</span></div></div>`
+   ${a.sex==='female'?`<div class="prc ign"><svg class="flm" viewBox="0 0 24 24"><path d="M12 2.5c.6 3.2 3.9 4.9 3.9 9.2a3.9 3.9 0 0 1-7.8 0c0-1.7.8-2.9 1.7-3.8.2 1.5 1 2.4 2 2.6-.7-2.7-.3-5.4.2-8Z" fill="currentColor"/><path d="M8 14.5a4 4 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><em>${esc(lvl)}</em><h3>Kimya's Ignite Challenge</h3><div class="m"><span>Home workouts</span><i></i><span>Coming soon</span></div></div>`
    :`<div class="prc d75"><em>${esc(lvl)}</em><h3>David's 75 Day Challenge</h3><div class="m"><span>11 weeks</span><i></i><span>~60 mins a day</span><i></i><span>Starts ${esc(fmtD(st))}</span></div></div>`}
    <h4>About your plan</h4>${a.sex==='female'?`<p class="ab">Ignite is a home workout program. Its workouts are still being added, so for now your calories, macros and meal plan are set up and ready. Food targets are set to reach ${gwTxt} by ${esc(fmt2(end))}.</p>`:`<p class="ab">75 days of guided training, five workouts on repeat: legs and abs, chest and shoulders, back, abs and cardio, and arms. Your weights start where you are and go up as you get stronger. Your food targets are set to get you to ${gwTxt} by ${esc(fmt2(end))}.</p>`}
    <h4 style="font-size:17px;color:#4b5563;font-weight:600;margin-top:22px">Workout location</h4><span class="loc"><svg viewBox="0 0 24 24">${locIc}</svg>${loc}</span>
@@ -5467,7 +5467,7 @@ function openExDet(x,lib){const D=exDet(x),V=exVid(x),I=exImg(x),back=D.r.some(k
 /* ===== Exercise library (More > Exercises) ===== */
 const EXG=[['all','All'],['abs','Abs'],['chest','Chest'],['shoulders','Shoulders'],['back','Back'],['arms','Arms'],['legs','Legs'],['glutes','Glutes'],['video','With video'],['need','Needs video']];
 const PLANUSE=(()=>{const m={};DAYS.forEach((D,k)=>D.ex.forEach(e=>{(m[e]=m[e]||[]).push(k+1)}));return m})();
-const EXPROG=[['m',"David's 75 Hard"],['w',"Kimya's Ignite at Home"]];
+const EXPROG=[['m',"David's 75 Hard"],['w',"Kimya's Ignite Challenge"]];
 const exGroup=id=>{const D=exDet({id,t:EX[id].n,x:{id}}),r=(D.r&&D.r[0])||'';return r==='abs'||r==='obl'?'abs':r==='chest'?'chest':r==='delt'?'shoulders':['lat','trap','lowback'].includes(r)?'back':['bicep','tricep','forearm'].includes(r)?'arms':r==='glute'?'glutes':['quad','ham','calf','calfF'].includes(r)?'legs':''};
 let EXL={q:'',g:'all',p:'m'};
 const exHome=id=>{const E=EX[id],e=E.eq||[];if(['bar','cable','machine'].includes(E.k))return false;return e.every(q=>['db','bands','band','bench','mat'].includes(q))};
