@@ -1561,7 +1561,7 @@ html.blk body{background:#0e0e0e!important}#sbBar{background:#0e0e0e!important}
 .exvb{position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:rgba(13,99,243,.92);display:grid;place-items:center}
 .exrt{flex:1;min-width:0}.exrt b{display:block;font:600 15px/1.25 var(--f)}.exrt small{display:block;margin-top:3px;color:#6b6b6b;font:500 12.5px var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exlempty{color:#8a8a8a;text-align:center;margin-top:40px}
-.xdv{border-radius:20px;overflow:hidden;background:#111;height:300px;margin-bottom:24px}.xdv video{width:100%;height:100%;object-fit:cover;display:block}
+.xdv{border-radius:20px;overflow:hidden;background:#111;margin-bottom:24px;display:flex;justify-content:center}.xdv video{width:100%;height:auto;max-height:72vh;object-fit:contain;display:block}
 .xdadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:120px;margin-bottom:24px;border-radius:20px;border:1.5px dashed #c9cdd6;background:#fafafa;color:#2b64f1;font:600 15px var(--f);cursor:pointer}
 
 .exlp{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#f1f2f4;margin:4px 0 12px}
@@ -5432,7 +5432,13 @@ function exlRender(){const el=$('#exl');if(!el)return;const L=exlItems(),q=EXL.q
   const nv=L.filter(id=>VMAP[exlKey(id)]).length;
   el.querySelector('.exlmeta').textContent=`${rows.length} exercise${rows.length===1?'':'s'} · ${nv} with video`;
   el.querySelector('.exlist').innerHTML=rows.map(id=>{const V=VMAP[exlKey(id)],I=EXIMG[id];
-    return`<button type="button" class="exg" data-exl="${id}"><span class="exgt${V&&V.thumb?' v':I?' im':''}">${V&&V.thumb?`<img src="${V.thumb}" alt="">`:I?`<img src="${I}" alt="">`:`<svg viewBox="0 0 24 24">${icOf({id,x:{id}})}</svg>`}</span><span class="exgn">${esc(EX[id].n)}</span></button>`}).join('')||'<p class="exlempty">No exercises match.</p>'}
+    return`<button type="button" class="exg" data-exl="${id}"><span class="exgt${V?' v':I?' im':''}">${V?(V.thumb?`<img src="${V.thumb}" alt="">`:`<img alt="" data-vth="${esc(exlKey(id))}">`):I?`<img src="${I}" alt="">`:`<svg viewBox="0 0 24 24">${icOf({id,x:{id}})}</svg>`}</span><span class="exgn">${esc(EX[id].n)}</span></button>`}).join('')||'<p class="exlempty">No exercises match.</p>';exlFillThumbs()}
+let EXL_TQ=Promise.resolve();
+function vidThumb(url,at){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;let done=false;const fin=x=>{if(done)return;done=true;v.removeAttribute('src');v.load();res(x)};
+  v.onloadeddata=()=>{try{v.currentTime=Math.min(at,(v.duration||1)*.3)}catch(_){fin('')}};
+  v.onseeked=()=>{try{const W=240,H=Math.round(W*(v.videoHeight||16)/(v.videoWidth||9)),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(v,0,0,W,H);fin(c.toDataURL('image/jpeg',.75))}catch(_){fin('')}};
+  v.onerror=()=>fin('');setTimeout(()=>fin(''),8000)})}
+function exlFillThumbs(){document.querySelectorAll('#exl img[data-vth]:not([src])').forEach(img=>{const k=img.dataset.vth;EXL_TQ=EXL_TQ.then(async()=>{const V=VMAP[k];if(!V)return;if(!V.thumb)V.thumb=await vidThumb(V.url,.6);if(V.thumb)document.querySelectorAll(`#exl img[data-vth="${CSS.escape(k)}"]`).forEach(x=>x.src=V.thumb)})})}
 function openExLib(){let el=$('#exl');if(!el){el=document.createElement('div');el.id='exl';el.className='pg';document.body.appendChild(el);
   el.innerHTML=`<div class="pghd"><button type="button" data-xl="back" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Exercises</h2><span></span></div>
    <div class="pgb"><div class="exlp">${EXPROG.map(([k,t])=>`<button type="button" data-xp="${k}">${t}</button>`).join('')}</div><input class="pgsrch" id="exlQ" placeholder="Search exercises" autocomplete="off"><div class="exlch">${EXG.map(([k,t])=>`<button type="button" data-xg="${k}">${t}</button>`).join('')}</div><p class="exlmeta"></p><div class="exlist"></div></div>`;
