@@ -4833,9 +4833,12 @@ function obRender(){const el=$('#ob'),k=OBS[OB.i],a=OB.a;el.classList.remove('cg
 const HAPT=(()=>{let l=null;return()=>{try{if(navigator.vibrate){navigator.vibrate(8);return}if(!l){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapSw';i.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';l=document.createElement('label');l.htmlFor='hapSw';l.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';document.body.append(i,l)}l.click()}catch(_){}}})();
 function obWheel(host,cols,onChange){const W=$('#'+host),H=44;W.insertAdjacentHTML('beforeend',cols.map((c,q)=>`${q?'<div class="whlsep"></div>':''}<div class="whlc" data-c="${q}" style="${c.flex?'flex:'+c.flex:''}"><div class="whlpad"></div>${c.labels.map((l,j)=>`<div class="whli" data-j="${j}">${l}</div>`).join('')}<div class="whlpad"></div></div>`).join(''));
   W.querySelectorAll('.whlc').forEach((col,q)=>{const c=cols[q];col.scrollTop=c.sel*H;let raf=0;
-    const upd=()=>{const j=cl(Math.round(col.scrollTop/H),0,c.labels.length-1);col.querySelectorAll('.whli').forEach((e,x)=>e.classList.toggle('on',x===j));if(c.sel!==j){c.sel=j;onChange(q,j);if(col.__ready)HAPT()}};
+    const upd=()=>{const j=cl(Math.round(col.scrollTop/H),0,c.labels.length-1);col.querySelectorAll('.whli').forEach((e,x)=>e.classList.toggle('on',x===j));if(c.sel!==j){c.sel=j;onChange(q,j)}};
     col.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
-    col.addEventListener('click',e=>{const it=e.target.closest('.whli');if(it)col.scrollTo({top:+it.dataset.j*H,behavior:'smooth'})});upd();setTimeout(()=>{col.__ready=1},300)})}
+    let hj=-1;const tick=()=>{const j=cl(Math.round(col.scrollTop/H),0,c.labels.length-1);if(j!==hj){if(hj!==-1)HAPT();hj=j}};
+    col.addEventListener('touchstart',()=>{hj=cl(Math.round(col.scrollTop/H),0,c.labels.length-1)},{passive:true});
+    col.addEventListener('touchmove',tick,{passive:true});col.addEventListener('touchend',tick,{passive:true});
+    col.addEventListener('click',e=>{const it=e.target.closest('.whli');if(it){HAPT();col.scrollTo({top:+it.dataset.j*H,behavior:'smooth'})}});upd()})}
 function obDobWheel(){const a=OB.a,b=parseD(a.dob),ny=new Date().getFullYear(),years=[];for(let y=ny-80;y<=ny-13;y++)years.push(y);
   const cols=[{labels:MON,sel:b.getMonth(),flex:1.1},{labels:Array.from({length:31},(_,q)=>q+1),sel:b.getDate()-1,flex:.8},{labels:years,sel:Math.max(0,years.indexOf(b.getFullYear())),flex:1.2}];
   obWheel('whDob',cols,()=>{const y=years[cols[2].sel],m=cols[0].sel,dim=new Date(y,m+1,0).getDate(),d=Math.min(cols[1].sel+1,dim);a.dob=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`})}
