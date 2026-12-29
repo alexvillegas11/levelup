@@ -2169,7 +2169,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
     <article class="sec" data-view="c75">
       <p class="eyebrow">01 · 75 DAYS</p>
       <h2 id="c75Head">75 days.</h2>
-      <p class="lead">10,000 steps and a mile run every day, jump rope, and a strict lean-athlete plan. Weights rise with progressive overload, paces step down toward a 7-minute mile, and plyometrics build your vertical.</p>
+      <p class="lead">10,000 steps, your diet and a gallon of water every day, and a strict lean-athlete plan. Weights rise with progressive overload, paces step down toward a 7-minute mile, and plyometrics build your vertical.</p>
       <div class="card" id="c75"></div>
     </article>
     <article class="sec" data-view="recovery">
@@ -2747,14 +2747,14 @@ function dayData(ds){
   const runMi=Math.max(c.runMi||0,ws.filter(w=>/run|jog/i.test(w.type+' '+w.name)).reduce((a,w)=>a+(w.dist||0),0));
   const steps=Math.max(c.steps||0,hk.steps||0),dow=dayIdx(ds);
   const lifted=!!items.find(i=>i.id==='lift_'+ds)||ws.some(w=>w.plan),workout=DAYS[dow].type==='Walk'?steps>=10000:(lifted||!!c.workout);
-  const res={steps,runMi,workout,rope:!!c.rope};res.n=(steps>=10000)+(runMi>=1)+res.workout+res.rope;return res;
+  const waterOz=waterOn(ds),res={steps,runMi,workout,waterOz,water:waterOz>=128,rope:waterOz>=128,diet:!!c.diet};res.n=(steps>=10000)+res.diet+res.workout+res.water;return res;
 }
 async function setC75(ds,patch){if(!col)return;const cur=items.find(i=>i.id==='c75_'+ds);const{id:_,...b}=cur||{kind:'c75',date:ds};try{await col.doc('c75_'+ds).set({...b,...patch,kind:'c75',date:ds,ts:Date.now()})}catch(e){toast('Could not save.')}}
 
 function renderC75(){
   const p=prog(),box=$('#c75');
   if(!p||!p.start){$('#c75Head').textContent='75 days. Starts when you say.';
-    box.innerHTML=`<p class="muted" style="margin-top:0">Every day: 10,000+ steps with at least 1 mile of it running, jump rope, and the day's workout. Three phases: Foundation (days 1–28), Build (29–56), Peak (57–75).</p>
+    box.innerHTML=`<p class="muted" style="margin-top:0">Every day: 10,000+ steps, following your diet, 1 gallon of water, and the day's workout. Three phases: Foundation (days 1–28), Build (29–56), Peak (57–75).</p>
      <div class="row"><div><label for="pStart">Start date</label><input type="date" id="pStart" value="${today()<'2027-01-01'?'2027-01-01':today()}"></div><div><label for="pMileM">Current mile time</label>${mileIn('pMile','')}</div><div><label for="pVert">Vertical jump (in)</label><input id="pVert" type="number" step="0.5" inputmode="decimal" placeholder="optional"></div><div><label for="pW">Weight today (lb)</label><input id="pW" type="number" step="0.1" inputmode="decimal" value="${BS&&!BS.missing?Math.round(BS.w*10)/10:''}"></div><div><label for="pBf">Body fat %</label><input id="pBf" type="number" step="0.1" inputmode="decimal" placeholder="optional" value="${BS&&!BS.missing&&!BS.est?+BS.bf.toFixed(1):''}"></div></div>
      <p class="muted" style="font-size:13px;margin:10px 0 0">These numbers are your benchmark. Every 7 days the app locks in a checkpoint, and it only moves when you beat it.</p>
      <div class="acts"><button class="btn" id="pGo" type="button">Start 75 days</button><button class="btn ghost" id="pCap" type="button">Set starting numbers</button></div>`;return}
@@ -2772,9 +2772,9 @@ function renderC75(){
    <div class="grid75">${cells}</div>
    ${n>=1&&n<=75?`<p class="eyebrow" style="margin:18px 0 6px">Today</p>
    ${chk('steps',td.steps>=10000,'10,000 steps',`${fmt(td.steps)} / 10,000`,`<button class="btn sm ghost" data-edit="steps" type="button">Edit</button>`)}
-   ${chk('run',td.runMi>=1,'1 mile run',`${td.runMi.toFixed(2)} mi · ${esc(rp.daily)}`,`<button class="btn sm ghost" data-edit="run" type="button">Edit</button>`)}
+   ${chk('diet',td.diet,'Follow your diet','Stayed on your meals and calories')}
    ${chk('workout',td.workout,DAYS[dow].type==='Walk'?'Recovery: steps + mobility':esc(DAYS[dow].name),td.workout?'done':'log it in Today above')}
-   ${chk('rope',td.rope,'Jump rope',esc(ropePlan(n,dow)))}`:''}
+   ${chk('water',td.water,'1 gallon of water',`${Math.round(td.waterOz)} / 128 oz`)}`:''}
    <div class="sgrid" style="margin-top:16px">
     <div class="hc"><span>Mile now</span><b>${mile?mmss(mile):'–'}</b></div>
     <div class="hc"><span>This week's target</span><b>${rp.G?mmss(rp.G):'–'}</b></div>
@@ -2798,7 +2798,7 @@ $('#c75').addEventListener('click',async e=>{
   if(e.target.closest('#pTT')){openSheetHTML('Log mile time',`<label for="ttTM">Mile time (m:ss)</label>${mileIn('ttT','')}<button class="btn" id="ttSave" type="button">Save</button>`);$('#ttSave').onclick=async()=>{const s=mileVal('ttT');if(!s){toast('Enter minutes and seconds, like 9 and 45.');return}await col.doc().set({kind:'mile',date:today(),sec:s,ts:Date.now()});closeSheet();toast(s<=420?'Sub-7. You did it.':`Logged ${mmss(s)}. ${mmss(s-420)} to go.`)};return}
   if(e.target.closest('#pVT')){openSheetHTML('Log vertical jump',`<p class="muted">Stand by a wall, reach high and mark it. Jump and mark the top. The gap is your vertical.</p><label for="vtI">Vertical (inches)</label><input id="vtI" type="number" step="0.5" inputmode="decimal"><button class="btn" id="vtSave" type="button">Save</button>`);$('#vtSave').onclick=async()=>{const v=+$('#vtI').value;if(!v)return;await col.doc().set({kind:'vert',date:today(),inch:v,ts:Date.now()});closeSheet()};return}
   const ck=e.target.closest('[data-ck]');if(ck){const k=ck.dataset.ck,td=dayData(today());
-    if(k==='rope')return setC75(today(),{rope:!td.rope});
+    if(k==='rope')return setC75(today(),{rope:!td.rope});if(k==='diet')return setC75(today(),{diet:!td.diet});if(k==='water'){go('fuel');setTimeout(()=>{const w=$('#waterCard');if(w)w.scrollIntoView({block:'center',behavior:'smooth'})},350);return}
     if(k==='workout')return setC75(today(),{workout:!td.workout});
     if(k==='steps')return setC75(today(),{steps:td.steps>=10000?0:10000});
     if(k==='run')return setC75(today(),{runMi:td.runMi>=1?0:1});}
@@ -2833,7 +2833,6 @@ function renderSession(){
    <div class="exr"><span>Daily mile</span><b class="sm2">${esc(rp.daily)}</b></div>
    ${rp.main?`<div class="exr"><span>Run</span><b class="sm2">${esc(rp.main)}</b></div>`:''}
    ${L.map(x=>`<div class="exr"><span>${esc(EX[x.id].n)}${x.note&&x.kind==='load'?`<small class="muted" style="display:block">${esc(x.note)}</small>`:''}</span><b>${esc(x.txt)}</b></div>`).join('')}
-   <div class="exr"><span>Jump rope</span><b class="sm2">${esc(ropePlan(n,dow).replace('Jump rope · ',''))}</b></div>
    ${D.type==='Walk'?'<div class="exr"><span>Mobility</span><b class="sm2">15 min: hips, hamstrings, shoulders</b></div>':''}
    ${L.length?`<button class="btn" id="logBtn" type="button">${lg?'Edit logged workout':'Log workout'}</button>`:''}`;
 }
@@ -2843,12 +2842,11 @@ function openLogger(ds){ds=ds||today();
   const rows=L.map(x=>{const e=EX[x.id],P=prev?.ex?.[x.id]||[];let sets='';
     for(let s=0;s<(x.sets||3);s++){const v=P[s]||{};sets+=`<div class="setrow"><span>Set ${s+1}</span>${x.kind==='load'?`<input data-w="${x.id}" data-s="${s}" type="number" step="2.5" inputmode="decimal" value="${v.w??x.w??''}" placeholder="lb" aria-label="${esc(e.n)} set ${s+1} weight">`:''}<input data-r="${x.id}" data-s="${s}" type="number" inputmode="numeric" value="${v.r??''}" placeholder="${x.kind==='time'?'sec':x.kind==='plyo'?'reps':(x.hi||'')}" aria-label="${esc(e.n)} set ${s+1} ${x.kind==='time'?'seconds':'reps'}"></div>`}
     return `<div class="lgex"><b>${esc(e.n)}</b><span class="muted">${esc(x.txt)}</span>${sets}</div>`}).join('');
-  openSheetHTML(`Log · ${DAYS[dow].name}${ds!==today()?' · '+dayLbl(ds):''}`,`<p class="muted">Enter what you actually did. Hit the top of the range on every set and the weight goes up next time.</p>${rows}<label class="ckl"><input type="checkbox" id="lgRope" ${dayData(ds).rope?'checked':''}> Jump rope done</label><button class="btn" id="lgSave" type="button">Save workout</button>`);
+  openSheetHTML(`Log · ${DAYS[dow].name}${ds!==today()?' · '+dayLbl(ds):''}`,`<p class="muted">Enter what you actually did. Hit the top of the range on every set and the weight goes up next time.</p>${rows}<button class="btn" id="lgSave" type="button">Save workout</button>`);
   $('#lgSave').onclick=async()=>{if(!col){toast('Sign in to save.');return}
     const ex={};L.forEach(x=>{const sets=[];for(let s=0;s<(x.sets||3);s++){const r=document.querySelector(`[data-r="${x.id}"][data-s="${s}"]`).value,w=document.querySelector(`[data-w="${x.id}"][data-s="${s}"]`)?.value;if(r!=='')sets.push({r:+r,...(w?{w:+w}:{}),t:x.hi||null,...(/negatives/.test(x.txt)?{neg:1}:{})})}if(sets.length)ex[x.id]=sets});
     try{await col.doc('lift_'+ds).set({kind:'lift',date:ds,dow,day:dayNum(ds),phase:phaseOf(n),name:DAYS[dow].name,ex,ts:ds===today()?Date.now():parseD(ds).getTime()+18*36e5});
       if(!of('workout').some(w=>w.date===ds&&w.source==='plan'))await col.doc().set({kind:'workout',source:'plan',date:ds,ts:Date.now(),type:DAYS[dow].type,min:DAYS[dow].min,name:DAYS[dow].name});
-      if($('#lgRope').checked!==dayData(ds).rope)await setC75(ds,{rope:$('#lgRope').checked});
       closeSheet();toast('Logged. Next session\'s weights are updated.')}catch(err){toast('Could not save: '+(err.message||err.code))}};
 }
 function renderLifts(){
@@ -3363,8 +3361,8 @@ $('#grocCard').addEventListener('click',async e=>{if(!col)return;const L=JSON.pa
 
 
 /* ===== 75 Hard strict mode: miss a task → back to Day 1 (with override) ===== */
-const C75LBL={steps:'10,000 steps',run:'1-mile run',workout:"the day's workout",rope:'jump rope'};
-function missedOn(ds){const d=dayData(ds),m=[];if(!(d.steps>=10000))m.push(`${C75LBL.steps} (${fmt(d.steps||0)})`);if(!(d.runMi>=1))m.push(`${C75LBL.run} (${(d.runMi||0).toFixed(2)} mi)`);if(!d.workout)m.push(DAYS[dayIdx(ds)].type==='Walk'?'recovery steps + mobility':C75LBL.workout);if(!d.rope)m.push(C75LBL.rope);const CC=chCfg();if(CC.strict)CC.extras.forEach(k=>{if(!extraDone(k,ds))m.push((CHX.find(c=>c[0]===k)||[,k])[1].toLowerCase())});return m}
+const C75LBL={steps:'10,000 steps',run:'1-mile run',workout:"the day's workout",rope:'1 gallon of water',water:'1 gallon of water',diet:'follow your diet'};
+function missedOn(ds){const d=dayData(ds),m=[];if(!(d.steps>=10000))m.push(`${C75LBL.steps} (${fmt(d.steps||0)})`);if(!d.diet)m.push(C75LBL.diet);if(!d.workout)m.push(DAYS[dayIdx(ds)].type==='Walk'?'recovery steps + mobility':C75LBL.workout);if(!d.water)m.push(`${C75LBL.water} (${Math.round(d.waterOz||0)} oz)`);const CC=chCfg();if(CC.strict)CC.extras.forEach(k=>{if(!extraDone(k,ds))m.push((CHX.find(c=>c[0]===k)||[,k])[1].toLowerCase())});return m}
 let JUDGING=false;
 async function judge75(){
   const p=prog();if(!col||JUDGING||!p||!p.start||p.strict===false)return;if(p.origStart==='2026-12-07'&&!p.movedJan1)return;
@@ -3431,14 +3429,14 @@ function renderToday(){try{cirPush()}catch(_){}const el=$('#todayCard');if(!el)r
   if(r&&am)rows.push({k:'am',t:'Morning routine',v:`${amD}/${am}`,f:amD/am});
   rows.push({k:'wk',t:D.type==='Walk'?'Recovery walk':D.name,v:D.type==='Walk'?(dd.steps>=10000?'done':'10k steps'):`${Math.min(wD,wn)}/${wn}`,f:D.type==='Walk'?Math.min(1,dd.steps/10000):Math.min(1,wD/wn)});
   rows.push({k:'steps',t:'Steps',v:`${fmt(dd.steps||0)} / 10k`,f:Math.min(1,(dd.steps||0)/10000)});
-  rows.push({k:'mile',t:'1-mile run',v:dd.runMi>=1?'done':(dd.runMi?`${dd.runMi.toFixed(2)} mi`:'not yet'),f:Math.min(1,dd.runMi||0)});
+  rows.push({k:'diet',t:'Follow your diet',v:dd.diet?'done':'tap when done',f:dd.diet?1:0});
   rows.push({k:'water',t:'Water',v:`${Math.round(W.oz)} / ${wg} oz`,f:Math.min(1,W.oz/wg)});
   if(T)rows.push({k:'prot',t:'Protein',v:`${prot} / ${T.p} g`,f:Math.min(1,prot/T.p)});
   if(r&&pm)rows.push({k:'pm',t:'Evening routine',v:`${pmD}/${pm}`,f:pmD/pm});
   const done=rows.filter(x=>x.f>=1).length;
   el.innerHTML=`<div class="chead"><h3>Today</h3><span class="muted" style="font-size:13px">${done} of ${rows.length} done</span></div><div class="tdyl">${rows.map(x=>`<button type="button" class="tdyi${x.f>=1?' ok':x.f>0?' part':''}" data-td="${x.k}" style="--pc:${Math.round(x.f*100)}%"><i>${x.f>=1?'✓':''}</i><b>${esc(x.t)}</b><span>${esc(x.v)}</span><em aria-hidden="true">›</em></button>`).join('')}</div>`}
 $('#todayCard').addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;const k=b.dataset.td;
-  if(k==='wk'||k==='mile'){go('plan');return}
+  if(k==='diet'){setC75(today(),{diet:!dayData(today()).diet});return}if(k==='wk'||k==='mile'){go('plan');return}
   if(k==='water'||k==='prot'){FD=null;go('fuel');if(k==='water')setTimeout(()=>$('#waterCard').scrollIntoView({block:'center',behavior:'smooth'}),350);return}
   if(k==='am'||k==='pm'){LKS.sess=k==='am'?'a':'p';LKS.idx=null;FOLD.add('look');renderFolds();renderLook();const sec=document.querySelector('[data-view="look"]');if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(k==='steps')go('fuel')});
@@ -3556,11 +3554,12 @@ function friendsShown(){renderFriends();if(cirGet()){cirPush(true);cirLoad();cle
 
 /* ===== water ===== */
 const waterDoc=d=>items.find(i=>i.id==='water_'+d);
-function waterGoal(){const w=(typeof BS!=='undefined'&&BS&&BS.w)||+(items.find(i=>i.id==='profile')||{}).weight||180;return Math.max(64,Math.min(140,Math.round(w*.5/8)*8))}
+function waterGoal(){return 128}
+function waterOn(ds){const app=(waterDoc(ds)||{}).oz||0,hk=(hkDay(ds)||{}).water||0;return Math.max(app,hk)}
 function waterToday(){const d=fday(),app=(waterDoc(d)||{}).oz||0,hk=(hkDay(d)||{}).water||0;return{oz:Math.max(app,hk),app,hk}}
 function renderWater(){
   const el=$('#waterCard');if(!el)return;const g=waterGoal(),W=waterToday(),cups=Math.round(g/8),full=Math.min(cups,Math.floor(W.oz/8)),pct=Math.min(100,Math.round(W.oz/g*100));
-  el.innerHTML=`<div class="chead"><h3>Water${fday()!==today()?' · '+esc(dayLbl(fday())):''}</h3><span class="muted" style="font-size:13px">Goal ${g} oz · about half your weight in ounces</span></div>
+  el.innerHTML=`<div class="chead"><h3>Water${fday()!==today()?' · '+esc(dayLbl(fday())):''}</h3><span class="muted" style="font-size:13px">Goal ${g} oz · 1 gallon a day</span></div>
    <div class="wtop"><b class="wbig">${Math.round(W.oz)}<small> / ${g} oz</small></b><span class="${pct>=100?'gr':'muted'}">${pct>=100?'✓ Goal hit':`${Math.max(0,Math.round(g-W.oz))} oz to go`}</span></div>
    <div class="wcups" style="grid-template-columns:repeat(${cups},minmax(0,1fr))" aria-label="${full} of ${cups} glasses">${Array.from({length:cups},(_,i)=>`<i class="${i<full?'on':''}"></i>`).join('')}</div>
    <div class="wbtns"><button class="btn ghost sm" data-wadd="8" type="button">+ Glass 8 oz</button><button class="btn ghost sm" data-wadd="16.9" type="button">+ Bottle 16.9 oz</button><button class="btn ghost sm" data-wadd="32" type="button">+ 32 oz</button><button class="btn ghost sm" data-wadd="undo" type="button" ${W.app?'':'disabled'}>Undo</button></div>
@@ -4114,7 +4113,6 @@ function renderPlanWeek(){
       <div class="exr demo" data-demo="run" data-rx="${esc(rp.daily)}" role="button" tabindex="0"><span><i class="play"></i>Daily mile</span><b class="sm2">${esc(rp.daily)}</b></div>
       ${rp.main?`<div class="exr demo" data-demo="run" data-rx="${esc(rp.main)}" role="button" tabindex="0"><span><i class="play"></i>Run</span><b class="sm2">${esc(rp.main)}</b></div>`:''}
       ${L.map(x=>`<div class="exr demo" data-demo="${x.id}" data-rx="${esc(x.txt)}" role="button" tabindex="0"><span><i class="play"></i>${esc(EX[x.id].n)}${lg&&lg.ex&&lg.ex[x.id]?`<small class="gr" style="display:block">done: ${lg.ex[x.id].map(s=>(s.w?s.w+'×':'')+s.r).join(', ')}</small>`:''}</span><b>${esc(x.txt)}</b></div>`).join('')}
-      <div class="exr demo" data-demo="rope" data-rx="${esc(ropePlan(nn,K).replace('Jump rope · ',''))}" role="button" tabindex="0"><span><i class="play"></i>Jump rope</span><b class="sm2">${esc(ropePlan(nn,K).replace('Jump rope · ',''))}</b></div>
       <div class="exr demo" data-demo="walk" data-rx="10,000+ steps" role="button" tabindex="0"><span><i class="play"></i>Steps</span><b class="sm2">10,000+${dd?` · ${fmt(dd.steps)} so far`:''}</b></div>
       ${D.type==='Walk'?'<div class="exr"><span>Mobility</span><b class="sm2">15 min: hips, hamstrings, shoulders</b></div>':''}
       ${(isT||(past&&ds>=daysAgo(14)))&&L.length?`<button class="btn${isT?'':' ghost'}" data-logday="${ds}" type="button">${lg?'Edit logged workout':isT?'Log workout':'Log this day'}</button>`:''}
@@ -4132,7 +4130,7 @@ function aiContext(){
   if(BS&&!BS.missing)bits.push(`${BS.male?'Male':'Female'}, age ${BS.age}, ${Math.floor(BS.hIn/12)}'${Math.round(BS.hIn%12)}", ${Math.round(BS.w)} lb, about ${BS.bf.toFixed(0)}% body fat${BS.est?' (estimated)':''}.`);
   if(inj.length)bits.push('Reported injuries: '+inj.map(i=>`${i.region}${i.level?' pain '+i.level+'/10':''} since ${i.date}${i.note?' ('+i.note+')':''}`).join('; ')+'.');
   if(R)bits.push(`Latest data: sleep ${R.sl?Math.round(R.sl.v/6)/10+' h':'n/a'}, HRV ${R.hv?Math.round(R.hv.v)+' ms':'n/a'}, resting HR ${R.rh?Math.round(R.rh.v)+' bpm':'n/a'}.`);
-  const p=PLAN[dayIdx()];bits.push(`Training: 75-day plan (10k steps with a 1-mile run daily, jump rope, strength/plyo). Today: ${p.name}.`);
+  const p=PLAN[dayIdx()];bits.push(`Training: 75-day plan (10k steps daily, follow a diet, 1 gallon of water, strength/plyo). Today: ${p.name}.`);
   return bits.join(' ');
 }
 const aiPrompt=(hist,q,hasImg)=>`You are a careful, knowledgeable personal health assistant inside a fitness app, thinking like a sports-medicine physician and primary-care doctor. The user describes a symptom, injury or health question${hasImg?' and attached a photo (look at it closely and describe what you see that matters)':''}.
@@ -4382,7 +4380,7 @@ function openLookQuiz(){
 async function lkPart1(A,photos){
   photos=photos||{};const keys=Object.keys(photos),imgs=keys.map(k=>photos[k]);
   const sl=hkRange(14).map(d=>d.sleep).filter(Boolean),F=of('food').filter(f=>f.date>=daysAgo(14)),sug=F.length?Math.round(F.reduce((a,f)=>a+(+f.sugar||0),0)/Math.max(1,new Set(F.map(f=>f.date)).size)):null;
-  const ctx={age:BS?.age,sex:BS?.male?'male':'female',season:new Date().toLocaleString('en-US',{month:'long'})+' (Northern Hemisphere)',trainingDaily:'runs, jump rope and lifts daily on a 75-day plan, sweats a lot',avgSleepH:sl.length?+(sl.reduce((a,b)=>a+b,0)/sl.length/60).toFixed(1):null,avgSugarG:sug,proteinTarget:targets()?.p};
+  const ctx={age:BS?.age,sex:BS?.male?'male':'female',season:new Date().toLocaleString('en-US',{month:'long'})+' (Northern Hemisphere)',trainingDaily:'runs and lifts daily on a 75-day plan, drinks a gallon of water a day, sweats a lot',avgSleepH:sl.length?+(sl.reduce((a,b)=>a+b,0)/sl.length/60).toFixed(1):null,avgSugarG:sug,proteinTarget:targets()?.p};
   const r=await askJSON(`You are a board-certified-dermatologist-level skin and hair advisor and an experienced barber/hair stylist. Build a personal routine for this person.
 Quiz answers: ${JSON.stringify(A)}
 Context: ${JSON.stringify(ctx)}
@@ -4624,11 +4622,11 @@ function renderReview(){
 $('#revCard').addEventListener('click',async e=>{if(!e.target.closest('#revGo'))return;const msg=$('#revMsg');
   if(!sample){msg.textContent='The review needs Claude on this page.';return}if(!col){msg.textContent='Sign in to save.';return}
   const mon=weekMon(),days=[];for(let i=0;i<7;i++){const d=parseD(mon);d.setDate(d.getDate()+i);const ds=ymd(d);if(ds>today())break;const dd=dayData(ds),hk=hkDay(ds)||{},lg=items.find(x=>x.id==='lift_'+ds);
-    days.push({date:ds,session:DAYS[dayIdx(ds)].name,stepsOk:dd.steps>=10000,steps:dd.steps,runMi:+dd.runMi.toFixed(2),workoutDone:dd.workout,jumpRope:dd.rope,sleepH:hk.sleep?+(hk.sleep/60).toFixed(1):null,lifts:lg?Object.fromEntries(Object.entries(lg.ex||{}).map(([k,v])=>[EX[k]?.n||k,v.map(s=>(s.w?s.w+'x':'')+s.r).join(', ')])):null})}
+    days.push({date:ds,session:DAYS[dayIdx(ds)].name,stepsOk:dd.steps>=10000,steps:dd.steps,runMi:+dd.runMi.toFixed(2),workoutDone:dd.workout,waterOz:Math.round(dd.waterOz),sleepH:hk.sleep?+(hk.sleep/60).toFixed(1):null,lifts:lg?Object.fromEntries(Object.entries(lg.ex||{}).map(([k,v])=>[EX[k]?.n||k,v.map(s=>(s.w?s.w+'x':'')+s.r).join(', ')])):null})}
   const big=['squat','dbbench','rdl','trapdl','row','ohp'].map(id=>{const c=prog()?.cap?.[id];return{lift:EX[id].n,startMax:c&&c.w&&c.r?Math.round(epley(c.w,c.r)):null,nowMax:Math.round(e1rmFor(id))||null}});
   const data={checkpoints:['weight','bf','mile','vert'].map(checkpoint).filter(Boolean).map(c=>({metric:CK[c.field].n,benchmark:c.bench,checkpoint:c.ck,now:c.cur,status:ckLine(c)})),weekOf:mon,dayOf75:dayNum(),phase:PHASE[phaseOf(Math.max(1,dayNum()))],days,mileNow:mileNow()?mmss(mileNow()):null,mileTargetThisWeek:mileTarget(Math.max(1,dayNum()))?mmss(mileTarget(Math.max(1,dayNum()))):null,lifts:big,weightNow:BS&&!BS.missing?Math.round(BS.w):null,goalWeight:BS&&!BS.missing?BS.gW:null,injuries:injuries().map(i=>i.region),milestones:milestones().filter(m=>m.ok).map(m=>m.t)};
   e.target.disabled=true;msg.textContent='Reading your week…';
-  try{const v=await askJSON(`You are a direct, encouraging strength and conditioning coach reviewing one week of a 75-day plan (daily 10k steps incl. a 1-mile run, jump rope, strict strength plan; goals: lean athletic physique, higher vertical, 7:00 mile).
+  try{const v=await askJSON(`You are a direct, encouraging strength and conditioning coach reviewing one week of a 75-day plan (daily 10k steps, follow a diet, 1 gallon of water, strict strength plan; goals: lean athletic physique, higher vertical, 7:00 mile).
 Week data (JSON): ${JSON.stringify(data)}
 Be specific to the numbers. Judge progress against the locked checkpoints (they only move when beaten), not the raw start. No medical claims.
 Reply with ONLY JSON: {"headline":"one sentence verdict","score":0-100 (share of daily tasks done, adjusted for effort),"wins":["2-3 specific wins"],"watch":["1-2 specific things slipping"],"focus":"one concrete action for next week"}`,{modelTier:'complex'});
@@ -4903,8 +4901,8 @@ function obPace(){const a=OB.a,diff=a.w-a.gw,lo=Math.max(2,Math.ceil(Math.abs(di
   $('#pjM').onclick=()=>{a.weeks--;obPace()};$('#pjP').onclick=()=>{a.weeks++;obPace()}}
 const RULES=[['Workout daily','Finish the day’s workout in the Train tab.','<path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'],
  ['10,000 steps','Hit 10k steps. Your Apple Watch counts them for you.','<g transform="translate(0 -1) rotate(-14 13 15)"><path d="M5 17.5v-6.2l3.6-1.3 2 2.6 3 .2 5.6 2.3c1.1.4 1.8 1.4 1.8 2.6v.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 19.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11.3 12.3l1.3-1.2M13.6 12.5l1.2-1.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g><path d="M1.6 10.6h2.4M1 13.4h2.6M1.8 16.2h1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>'],
- ['Run 1 mile','At least one mile of your steps is a run.','<g transform="translate(12 12) scale(.88) translate(-14.25 -12)"><circle cx="15" cy="4" r="2" fill="currentColor"/><path d="M13.5 7.2 9 8.8 7 12.5l1.8.9 1.5-2.8 2-.6-1.9 5L6.5 18l1.2 1.7 4.6-3.2 1.4-2.6 2.3 2.6V22h2v-6.2l-2.6-3 1.1-2.8 1.7 2.2H22v-2h-2.8z" fill="currentColor"/></g>'],
- ['Jump rope','Do the day’s jump rope rounds.','<path d="M6.6 13.6C4.8 2.2 19.2 2.2 17.4 13.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.8" fill="currentColor"/><path d="M12 10.2v5.2M12 11.2l-5 2.6M12 11.2l5 2.6M12 15.4l-2.4 2.4 1 3M12 15.4l2.4 2.4-1 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>']];
+ ['Follow a diet','Stay on your meals and calories. Check it off on Home.','<path d="M12 7.5c-1.6-1.2-5.5-1.6-6.6 2.2-1 3.6 1.4 9.4 4.1 9.8 1 .2 1.6-.4 2.5-.4s1.5.6 2.5.4c2.7-.4 5.1-6.2 4.1-9.8-1.1-3.8-5-3.4-6.6-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7.5c0-2 1-3.6 2.8-4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'],
+ ['1 gallon of water','Drink 128 oz every day. Log it on Home.','<path d="M12 3.2c-.2 0-6.2 6.6-6.2 11a6.2 6.2 0 0 0 12.4 0c0-4.4-6-11-6.2-11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 14.8a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>']];
 function obStart(){return today()<'2027-01-01'?'2027-01-01':today()}
 function obPlanHTML(){const a=OB.a,nm=a.name.trim().split(' ')[0]||'you',lvl={beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced'}[a.exp]||'',st=obStart();
   const loc=a.where==='home'?'At home':'At gym',locIc=a.where==='home'?'<path d="M4 11 12 4l8 7v9h-5.5v-5h-5v5H4z" fill="currentColor"/>':'<path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>';
@@ -4927,8 +4925,8 @@ function obPlanHTML(){const a=OB.a,nm=a.name.trim().split(' ')[0]||'you',lvl={be
    <div class="hl"><div><i>🚀</i><span>${Math.abs(a.w-a.gw)<2?'Hold your weight while you get stronger':a.gw<a.w?'Lose the weight, then focus on keeping it off':'Build up, then hold your new weight'}</span></div><div><i>🎯</i><span>Reach ${gwTxt} by ${esc(fmt2(end))}</span></div><div><i>💪</i><span>Build habits that last past day 75</span></div><div><i>✅</i><span>Set to your schedule, equipment and food</span></div></div>
    <h4 style="font-size:25px;margin-top:34px">Supporting you at every stage</h4>
    <div class="sup">
-    <div><div class="art"><svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="34" fill="#fff" stroke="#e5e7eb" stroke-width="2"/><circle cx="50" cy="52" r="25" fill="#f1f5ff"/><path d="M36 50c4-8 12-10 18-6M42 60c6 3 13 2 18-4" stroke="#16a34a" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="58" cy="46" r="5" fill="#ea7a0c"/><circle cx="44" cy="56" r="4" fill="#e2a400"/></svg><span class="chip" style="right:22px;top:40px">Protein</span><span class="chip" style="left:18px;top:120px">Carbs</span><span class="chip" style="right:40px;bottom:28px">Fats</span></div><p>Know what to eat, with targets set for your goal</p></div>
-    <div><div class="art" style="background:#0b1636"><svg viewBox="0 0 24 24" style="color:#fff"><path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span class="chip" style="left:16px;top:16px">Day 1</span><span class="chip" style="right:16px;bottom:16px">3 × 10</span></div><p>Know exactly what workout to do, every day</p></div>
+    <div><div class="art"><svg viewBox="0 0 100 100"><path d="M50 50V18a32 32 0 0 1 30.4 41.9Z" fill="#e2f45a" opacity=".75"/><circle cx="50" cy="50" r="32" fill="none" stroke="#3b4500" stroke-width="5"/><path d="M50 50V18M50 50l30.4 9.9M50 50 31 75.9" stroke="#0e1525" stroke-width="4" stroke-linecap="round"/></svg><span class="chip" style="right:22px;top:40px">Protein</span><span class="chip" style="left:18px;top:120px">Carbs</span><span class="chip" style="right:40px;bottom:28px">Fats</span></div><p>Know what to eat, with targets set for your goal</p></div>
+    <div><div class="art"><svg viewBox="0 0 100 100"><path d="M32 50h36" stroke="#0e1525" stroke-width="5" stroke-linecap="round"/><rect x="20" y="30" width="12" height="40" rx="4" fill="#e2f45a" opacity=".75" stroke="#3b4500" stroke-width="5"/><rect x="68" y="30" width="12" height="40" rx="4" fill="#e2f45a" opacity=".75" stroke="#3b4500" stroke-width="5"/><path d="M12 40v20M88 40v20" stroke="#3b4500" stroke-width="5" stroke-linecap="round"/></svg><span class="chip" style="left:16px;top:16px">Day 1</span><span class="chip" style="right:16px;bottom:16px">3 × 10</span></div><p>Know exactly what workout to do, every day</p></div>
     <div><div class="art"><svg viewBox="0 0 100 100"><path d="M22 30V20h10M68 20h10v10M78 70v10H68M32 80H22V70" stroke="#3b4500" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="30" y="50" width="40" height="22" fill="#e2f45a" opacity=".6"/><path d="M30 50h40" stroke="#3b4500" stroke-width="3"/><path d="M38 34v24M44 34v24M50 34v24M56 34v24M62 34v24" stroke="#0e1525" stroke-width="3"/></svg></div><p>Scan barcodes or snap a meal to count it for you</p></div>
     <div><div class="art"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#eef0f4" stroke-width="10"/><circle cx="50" cy="50" r="36" fill="none" stroke="#e2f45a" stroke-width="10" stroke-dasharray="170 227" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="20" font-weight="800" fill="#0e1525">75%</text></svg></div><p>Track weight, photos and strength as you change</p></div>
    </div>
@@ -4970,7 +4968,7 @@ function obCelebrate(){const el=$('#ob'),a=OB.a,st=obStart(),n=dayNum();el.class
 function obWelcome(){const el=$('#ob'),a=OB.a,nm=a.name.trim().split(' ')[0]||'',st=obStart(),T=targets();el.classList.remove('cg');el.classList.add('wl');
   el.innerHTML=`<div class="hexbg"></div><div class="wlw"><h2>Welcome to your<br>75 Day Challenge</h2><div class="party">🎉</div><p class="for">A message just for you${nm?', '+esc(nm):''}!</p>
    <div class="msgc"><p>${nm?esc(nm)+', ':''}this is the start. Day 1 is <b>${esc(fmtD(st))}</b>.</p>
-    <p>Every day: <b>the workout, 10,000 steps, a 1-mile run and jump rope.</b> Miss one and you go back to Day 1, so plan your day around them.</p>
+    <p>Every day: <b>the workout, 10,000 steps, your diet and 1 gallon of water.</b> Miss one and you go back to Day 1, so plan your day around them.</p>
     <p>${T?`Eat about <b>${fmt(T.kcal)} calories</b> with <b>${fmt(T.p)} g of protein</b>. `:''}Log your food, drink your water, and take a progress photo every week.</p>
     <p>Show up for 75 days and you won’t recognize where you started. Let’s go.</p></div></div>
    <div class="obbot"><button class="obnext" type="button" id="wlGo">Let’s go!!!</button></div>`;
@@ -5602,7 +5600,7 @@ function openCI(){const el=$('#ci'),D=DAYS[dayIdx()],P=items.find(i=>i.id==='pro
    <div class="m"><h2>Will you make it to the ${P.where==='home'?'full workout':'gym'} today?</h2><p>Either way, let’s get today’s workout done.</p>
     <button class="cio" type="button" data-ci="gym" aria-pressed="${pick==='gym'}"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-4 7 4v11M9 20v-5h6v5M8.5 11h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b>Yes, I’ll do the full workout</b><span>${esc(D.name)}, as planned · ${D.min} min</span><em>★ Recommended</em></div><i>${pick==='gym'?CHK:''}</i></button>
     <button class="cio" type="button" data-ci="home" aria-pressed="${pick==='home'}"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-5h-5v5H4z" fill="currentColor"/></svg><div><b>Not today, I’ll train at home</b><span>Quick 20-minute session, no equipment</span></div><i>${pick==='home'?CHK:''}</i></button>
-    <div class="cinote"><small>NOTE</small><p>The home workout still counts as today’s workout for 75 Hard. Your mile, steps and jump rope still need doing.</p></div></div>
+    <div class="cinote"><small>NOTE</small><p>The home workout still counts as today’s workout for 75 Hard. Your steps, diet and water still need doing.</p></div></div>
    <div class="b"><button class="obnext" type="button" id="ciGo">Let’s go!</button></div>`};
   const step2=()=>{const nm=pick==='home'?'Home quick workout':D.name;el.innerHTML=`<div class="t"><button type="button" id="ciX" aria-label="Close"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
    <div class="m" style="text-align:center"><div class="hexbg" style="opacity:.35"></div><h2 style="position:relative">Perfect, let’s get day ${dayNum()} done 🔥</h2><p style="position:relative">${pick==='home'?'A quick 20 minutes is all it takes. No equipment, just you.':`${D.min} minutes. Your weights are set from last time.`}</p>
@@ -5720,7 +5718,7 @@ function schRender(){const el=$('#sch'),st=schStart(),BSw=BS&&!BS.missing?BS.w:2
       const tag=o.ds===today()?'<em>Today</em>':dd&&o.ds<today()?(dd.workout?'<em class="ok">Done</em>':'<em class="miss">Missed</em>'):'';
       return`<div class="sdr" data-sd="${o.ds}"><div class="th ${D.type==='Cardio'?'c':D.type==='Walk'?'w':''}${DAYPIC[o.i]?' ph':''}">${DAYPIC[o.i]?`<img src="${DAYPIC[o.i]}" alt="">`:`<svg viewBox="0 0 24 24">${D.type==='Cardio'?ICS.run:D.type==='Walk'?ICS.run:ICS.lift}</svg>`}</div><div><small>DAY ${o.i}<i></i>${esc(parseD(o.ds).toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+parseD(o.ds).toLocaleDateString('en-US',{weekday:'long'}))}</small><b>Day ${o.i}${o.i===75?'!':':'} ${esc(D.name)}</b><span>${S.length} Exercises<i class="sdot">•</i>${sets} Sets</span>${tag}</div>${o.ds===today()?`<button class="sdsw" type="button" data-dsw="${o.ds}" aria-label="Swap today’s workout"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M20 9H4.5M8 5.5 4.5 9 8 12.5M4 15h15.5M16 11.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="sdbar"></i>`:''}<svg class="go" viewBox="0 0 24 24" width="24" height="24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>`}).join('')}
   else body=`<div class="ost"><div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><b>11</b><span>Weeks</span></div><div><svg viewBox="0 0 24 24">${IC.fire}</svg><b>~504</b><span>Calories per day</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><b>~60</b><span>Mins per day</span></div><div><svg viewBox="0 0 24 24">${ICS.lift}</svg><b>12</b><span>Muscle groups</span></div></div>
-   <h4 class="abh">About Workout Program</h4><p class="ab">${(prog()||{}).about?esc(prog().about).replace(/\n/g,'<br>'):`Seventy-five days in three phases. Foundation (days 1–28) builds your base and technique. Build (29–56) adds load and volume. Peak (57–75) pushes speed, power and your best numbers. Workouts follow a 5-day body-part split on repeat: Legs and Abs, Chest and Shoulders, Back, Abs and Cardio, then Biceps and Triceps, so you hit Day 75 on arms. Abs and Cardio days alternate interval and tempo runs. Your weights rise when you hit the top of your reps, and every day includes your mile, 10,000 steps and jump rope.`}</p>${(C=>`<div class="cpill"><i>${C.img?`<img src="${esc(C.img)}" alt="">`:`<img src="day1.jpg" alt="" style="object-position:50% 12%">`}</i><b>${esc(C.name||'David')}</b><span>${esc(C.role||'Trainer')}</span></div>`)((prog()||{}).coach||{})}
+   <h4 class="abh">About Workout Program</h4><p class="ab">${(prog()||{}).about?esc(prog().about).replace(/\n/g,'<br>'):`Seventy-five days in three phases. Foundation (days 1–28) builds your base and technique. Build (29–56) adds load and volume. Peak (57–75) pushes speed, power and your best numbers. Workouts follow a 5-day body-part split on repeat: Legs and Abs, Chest and Shoulders, Back, Abs and Cardio, then Biceps and Triceps, so you hit Day 75 on arms. Abs and Cardio days alternate interval and tempo runs. Your weights rise when you hit the top of your reps, and every day includes your diet, 10,000 steps and a gallon of water.`}</p>${(C=>`<div class="cpill"><i>${C.img?`<img src="${esc(C.img)}" alt="">`:`<img src="day1.jpg" alt="" style="object-position:50% 12%">`}</i><b>${esc(C.name||'David')}</b><span>${esc(C.role||'Trainer')}</span></div>`)((prog()||{}).coach||{})}
    <hr class="obr"><h5 class="okb">Key Benefits:</h5>
    ${[['Enhanced Muscle Definition','Build and shape every muscle group with a focused split.','<path d="M5 15.5c0-2.2 1.6-3.6 3.4-3.4l2.2-4.6c.4-.9 1.3-1.3 2.2-1l1.6.6c.6.2.8.9.5 1.4l-1.2 1.9 1.8.7c1.6-1.6 4.4-.9 4.9 1.4.6 2.6-1.4 5.5-4.6 5.8-2.8.3-6.3.4-8.4-.4C6 17.6 5 16.7 5 15.5z" fill="currentColor"/>'],['Increased Strength','Your weights climb as you hit the top of your reps.','<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/>'],['Improved Metabolism','More muscle means more calories burned, even on rest days.','<path d="M5 15.5c0-2.2 1.6-3.6 3.4-3.4l2.2-4.6c.4-.9 1.3-1.3 2.2-1l1.6.6c.6.2.8.9.5 1.4l-1.2 1.9 1.8.7c1.6-1.6 4.4-.9 4.9 1.4.6 2.6-1.4 5.5-4.6 5.8-2.8.3-6.3.4-8.4-.4C6 17.6 5 16.7 5 15.5z" fill="currentColor"/>'],['Boosted Confidence','Seventy-five days of showing up changes how you carry yourself.','<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5h.01M15 9.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>']].map(k=>`<div class="kb"><i><svg viewBox="0 0 24 24">${k[2]}</svg></i><div><b>${k[0]}</b><span>${k[1]}</span></div></div>`).join('')}`;
   const __h=`<div class="scht"><button type="button" id="schX" aria-label="Back"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>David's 75 Day Challenge Schedule</b><button type="button" id="schT" aria-label="Jump to this week"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M20 9H4.5M8 5.5 4.5 9 8 12.5M4 15h15.5M16 11.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
