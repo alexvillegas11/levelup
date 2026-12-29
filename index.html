@@ -4967,14 +4967,27 @@ function obCelebrate(){const el=$('#ob'),a=OB.a,st=obStart(),n=dayNum();el.class
    <p class="ft">Calories, macros and workouts are set from your answers. Check the Today tab each morning.</p></div>
    <div class="obbot"><button class="obnext" type="button" id="cgGo">Continue</button></div>`;
   $('#cgGo').onclick=obWelcome}
-function obWelcome(){const el=$('#ob'),a=OB.a,nm=a.name.trim().split(' ')[0]||'',st=obStart(),T=targets();el.classList.remove('cg');el.classList.add('wl');
-  el.innerHTML=`<div class="hexbg"></div><div class="wlw"><h2>Welcome to your<br>75 Day Challenge</h2><div class="party">🎉</div><p class="for">A message just for you${nm?', '+esc(nm):''}!</p>
-   <div class="msgc"><p>${nm?esc(nm)+', ':''}this is the start. Day 1 is <b>${esc(fmtD(st))}</b>.</p>
-    <p>Every day: <b>the workout, 10,000 steps, your diet and 1 gallon of water.</b> Miss one and you go back to Day 1, so plan your day around them.</p>
-    <p>${T?`Eat about <b>${fmt(T.kcal)} calories</b> with <b>${fmt(T.p)} g of protein</b>. `:''}Log your food, drink your water, and take a progress photo every week.</p>
-    <p>Show up for 75 days and you won’t recognize where you started. Let’s go.</p></div></div>
+function obWelcome(){const el=$('#ob'),a=OB.a,raw=a.name.trim().split(' ')[0]||'',nm=raw?raw[0].toUpperCase()+raw.slice(1):'',st=obStart(),T=targets(),ign=a.sex==='female',prog=ign?'Ignite Challenge':'75 Day Challenge';el.classList.remove('cg');el.classList.add('wl');
+  el.innerHTML=`<div class="hexbg"></div><div class="wlw"><h2>Welcome to your<br>${prog}</h2><div class="party">🎉</div><p class="for">A message just for you${nm?', '+esc(nm):''}</p>
+   <div class="msgc"><p>${nm?esc(nm)+', ':''}congratulations. You just took the hardest step there is: you started.</p>
+    <p>Most people think about changing for months and never begin. You didn’t wait. That already says a lot about you.</p>
+    <p>${ign?'':`Day 1 is <b>${esc(fmtD(st))}</b>. `}Every day it’s <b>your workout, 10,000 steps, your diet and a gallon of water</b>${T?`, with about <b>${fmt(T.kcal)} calories</b> and <b>${fmt(T.p)} g of protein</b>`:''}. Some days will be easy and some won’t. Keep showing up on both.</p>
+    <p>We’re proud of you, and we’ll be with you the whole way.</p></div></div>
    <div class="obbot"><button class="obnext" type="button" id="wlGo">Let’s go!!!</button></div>`;
+  confetti();
   $('#wlGo').onclick=()=>{el.hidden=true;el.classList.remove('wl');OB.open=false;go('today')}}
+function confetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(_){}
+  const c=document.createElement('canvas'),x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
+  c.width=W*dpr;c.height=H*dpr;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000';document.body.appendChild(c);x.scale(dpr,dpr);
+  const cols=['#2f6bff','#e2f45a','#ff4fa3','#ffb020','#22c55e','#a855f7','#00c2ff','#ff5a5f'];
+  const P=Array.from({length:170},(_,i)=>({x:Math.random()*W,y:-20-Math.random()*H*.9,w:6+Math.random()*6,h:9+Math.random()*9,vy:2.2+Math.random()*2.8,vx:-.8+Math.random()*1.6,r:Math.random()*6.28,vr:-.15+Math.random()*.3,sw:Math.random()*6.28,ss:.03+Math.random()*.05,c:cols[i%cols.length],round:Math.random()<.25}));
+  const t0=performance.now();
+  const f=t=>{const el=t-t0;x.clearRect(0,0,W,H);let alive=0;
+    for(const p of P){p.sw+=p.ss;p.x+=p.vx+Math.sin(p.sw)*1.2;p.y+=p.vy;p.r+=p.vr;if(p.y<H+30)alive++;
+      const fl=Math.abs(Math.cos(p.sw*1.7));x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=el>4200?Math.max(0,1-(el-4200)/800):1;x.fillStyle=p.c;
+      if(p.round){x.beginPath();x.arc(0,0,p.w/2.2,0,6.28);x.fill()}else x.fillRect(-p.w/2,-p.h*fl/2,p.w,p.h*fl);x.restore()}
+    if(alive&&el<5000)requestAnimationFrame(f);else c.remove()};
+  requestAnimationFrame(f)}
 
 /* ===== Log progress (weight, body fat, front/side/back photos) ===== */
 let LP={date:null,w:null,bf:'',files:{}};
