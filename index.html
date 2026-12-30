@@ -3764,13 +3764,13 @@ function renderFriends(){const el=$('#frWrap');if(!el)return;let c=cirGet();cons
   el.innerHTML=`<div class="frp"><div class="wph"><h2>Friends</h2><span class="frhb"><button type="button" id="frShare" aria-label="Invite friends">${FRI.share}</button><button type="button" id="frMore" aria-label="Circle options">${FRI.more}</button></span></div>
    ${demo?`<div class="frdemo"><span><b>Preview.</b> ${esc(FRSAMPLE)} is a sample friend so you can see how your circle will look.</span><button type="button" id="frDemoOff">${c.demo?'Exit preview':'Remove'}</button></div>`:''}
    <div class="frc"><div><small>Your circle</small><b>${esc(D?D.name:c.name)}</b><span>${D?D.members.length:'—'} ${D&&D.members.length===1?'member':'members'} · Code ${esc(c.code)}</span></div><button type="button" id="frInv">Invite</button></div>
-   ${D?fundCard(c,D,P):''}
    <div class="pseg frseg">${[['today','Today'],['week','This Week'],['all','All Time']].map(t=>`<button type="button" data-frt="${t[0]}" aria-pressed="${FR.tab===t[0]}">${t[1]}</button>`).join('')}</div>
    ${mine&&rows.length>1?`<p class="frme">You're <b>${mine.rk===1?'in 1st':'#'+mine.rk}</b> ${FR.tab==='today'?'today':FR.tab==='week'?'this week':'overall'} with <b>${fmt(mine.pts)} pts</b>${mine.rk>1?` · ${fmt(rows[0].pts-mine.pts)} behind ${esc(rows[0].m.name)}`:rows[1]?` · ${fmt(mine.pts-rows[1].pts)} ahead`:''}</p>`:''}
    ${FR.err&&!D?`<p class="frerr">${esc(FR.err)}</p>`:''}
    ${D&&rows.length>1?frPodium(rows.slice(0,3),c,P):''}
    <div class="frl">${D?rows.map(r=>`<div class="frr${r.m.mid===c.mid?' me':''}"><i class="rk r${r.rk}">${r.rk}</i><i class="av" style="background:${r.m.sample?'#14a37f':avc(r.m.mid)}">${frPic(r.m,c,P)}</i><div class="nm"><b>${esc(r.m.name)}${r.m.mid===c.mid?' <em>You</em>':''}${r.m.sample?' <em class="smp">Sample</em>':''}</b><div class="st">${r.sub}</div></div><div class="pt"><b>${fmt(r.pts)}</b><small>pts</small></div></div>`).join(''):`<p class="muted" style="text-align:center;padding:24px 0">${FR.err?'':'Loading…'}</p>`}
    ${D&&D.members.length===1?`<button class="frempty" type="button" id="frInv2">${FRI.ppl}<b>Invite your first friend</b><span>Send the link. Once they join, you'll see each other here.</span></button>`:''}</div>
+   ${D?`<div style="margin-top:14px">${fundCard(c,D,P)}</div>`:''}
    <p class="frup">${FR.at?`Updated ${new Date(FR.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · `:''}<button type="button" id="frRef">Refresh</button></p>
    ${frRules()}</div>`}
 /* sample friend for previewing the circle; lives only on this device, never sent to the server */
