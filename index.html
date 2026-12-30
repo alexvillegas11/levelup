@@ -1900,7 +1900,16 @@ body:not(.on-friends) #friends .wph{position:relative!important}
 .frdemo{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;margin:0 0 12px;background:#fff7e0;border:1px solid #f3dc8f;font:400 12.5px/1.4 var(--f);color:#5a4a12}.frdemo b{font-weight:600}.frdemo span{flex:1}.frdemo button{flex:none;border:0;border-radius:999px;padding:7px 12px;background:#0e1525;color:#fff;font:600 12px var(--f)}
 .frr .nm em.smp{color:#9a6b00;background:#fff1c7}
 .frr .rk{flex:none;width:20px;text-align:center;font:600 14px var(--f);font-style:normal;color:#8a909b}.frr .rk.r1{color:#d9a400}.frr .rk.r2{color:#8c96a3}.frr .rk.r3{color:#b8733a}
-.frr .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 15px var(--f);font-style:normal}
+.frr .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 15px var(--f);font-style:normal;overflow:hidden}.frr .av img,.frpod .fph img{width:100%;height:100%;object-fit:cover;display:block}
+.frpod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:2px 0 16px;padding-top:26px}
+.frpod .pc{flex:1;max-width:112px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.frpod .fph{position:relative;width:62px;height:62px;border-radius:50%;padding:3px;background:var(--rc);margin-bottom:8px}.frpod .fph>i{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:2.5px solid #fff;color:#fff;font:600 22px var(--f);font-style:normal}
+.frpod .p1 .ph{width:80px;height:80px}.frpod .p1 .ph>i{font-size:28px}
+.frpod .fph .cr{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:30px;height:24px;color:#f5b800}
+.frpod .fph .bd{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--rc);color:#fff;border:2px solid #fff;display:grid;place-items:center;font:700 12px var(--f);font-style:normal}
+.frpod .nm{font:600 13.5px var(--f);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frpod .pt{font:700 15px var(--f);margin-top:1px}.frpod .pt small{font:500 10.5px var(--f);color:#9aa0ab;margin-left:2px}
+.frpod .bk{width:100%;margin-top:8px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--rc),transparent 130%);opacity:.22;height:34px}.frpod .p1 .bk{height:58px}.frpod .p2 .bk{height:42px}
+.frpod .p1{--rc:#f5b800}.frpod .p2{--rc:#9aa5b4}.frpod .p3{--rc:#c47a3a}.frpod .me .nm{color:#2b64f1}
 .frr .nm{flex:1;min-width:0}.frr .nm>b{display:block;font:600 14.5px var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frr .nm em{font:600 10.5px var(--f);font-style:normal;color:#2b64f1;background:#e6edff;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:2px}
 .frr .st{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:3px}.frr .st span{display:inline-flex;align-items:center;gap:3px;font:500 11.5px var(--f);color:#9aa0ab}.frr .st span.on{color:#14a37f}.frr .st svg{width:12px;height:12px}
 .frr .pt{flex:none;text-align:right}.frr .pt b{display:block;font:700 17px var(--f)}.frr .pt small{font:500 10.5px var(--f);color:#9aa0ab}
@@ -3690,7 +3699,7 @@ const cirJoinCode=()=>{try{return localStorage.getItem('lu_join')||''}catch(_){r
 async function cirCall(path,body){let r;try{r=await fetch(CIR_API()+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})}catch(_){throw new Error('Could not reach the server. Check your connection.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong.');return j}
 function cirMe(d){const dd=dayData(d),wa=Math.max((waterDoc(d)||{}).oz||0,(hkDay(d)||{}).water||0);return{date:d,w:dd.workout?1:0,wa:Math.round(wa),wg:waterGoal(),st:Math.round(dd.steps||0),sg:10000,mi:+(dd.runMi||0).toFixed(2)}}
 let CIR_SIG='',CIR_T=null;
-function cirPush(now){const c=cirGet();if(!c)return;clearTimeout(CIR_T);CIR_T=setTimeout(async()=>{let days;try{days=[today(),daysAgo(1)].map(cirMe)}catch(_){return}const sig=JSON.stringify(days);if(sig===CIR_SIG)return;try{await cirCall('/circle/score',{code:c.code,mid:c.mid,tok:c.tok,days});CIR_SIG=sig;if(FR.data)cirLoad()}catch(_){}},now?0:2500)}
+function cirPush(now){const c=cirGet();if(!c)return;clearTimeout(CIR_T);CIR_T=setTimeout(async()=>{let days;try{days=[today(),daysAgo(1)].map(cirMe)}catch(_){return}const sig=JSON.stringify(days);if(sig===CIR_SIG)return;try{await cirCall('/circle/score',{code:c.code,mid:c.mid,tok:c.tok,days});CIR_SIG=sig;if(FR.data)cirLoad()}catch(_){}cirPushPic()},now?0:2500)}
 const cirPts=s=>s?(s.p!=null?s.p:Math.round((s.w?100:0)+50*Math.min(1,(s.wa||0)/(s.wg||64))+50*Math.min(1,(s.st||0)/(s.sg||10000))+((s.mi||0)>=1?50:0))):0;
 const FR={tab:'today',data:null,err:'',at:0,busy:false,info:null,me:null,cn:'',jc:''};let FR_IV=null;
 async function cirLoad(){const c=cirGet();if(!c)return;try{FR.data=await cirCall(`/circle/board?code=${c.code}&mid=${c.mid}&tok=${c.tok}`);FR.err='';FR.at=Date.now()}catch(e){FR.err=e.message;if(/not in this circle|not found/i.test(e.message)){cirSet(null);FR.data=null}}renderFriends()}
@@ -3742,20 +3751,33 @@ function renderFriends(){const el=$('#frWrap');if(!el)return;let c=cirGet();cons
    <div class="pseg frseg">${[['today','Today'],['week','This Week'],['all','All Time']].map(t=>`<button type="button" data-frt="${t[0]}" aria-pressed="${FR.tab===t[0]}">${t[1]}</button>`).join('')}</div>
    ${mine&&rows.length>1?`<p class="frme">You're <b>${mine.rk===1?'in 1st':'#'+mine.rk}</b> ${FR.tab==='today'?'today':FR.tab==='week'?'this week':'overall'} with <b>${fmt(mine.pts)} pts</b>${mine.rk>1?` · ${fmt(rows[0].pts-mine.pts)} behind ${esc(rows[0].m.name)}`:rows[1]?` · ${fmt(mine.pts-rows[1].pts)} ahead`:''}</p>`:''}
    ${FR.err&&!D?`<p class="frerr">${esc(FR.err)}</p>`:''}
-   <div class="frl">${D?rows.map(r=>`<div class="frr${r.m.mid===c.mid?' me':''}"><i class="rk r${r.rk}">${r.rk}</i><i class="av" style="background:${r.m.sample?'#14a37f':avc(r.m.mid)}">${esc((r.m.name||'?')[0].toUpperCase())}</i><div class="nm"><b>${esc(r.m.name)}${r.m.mid===c.mid?' <em>You</em>':''}${r.m.sample?' <em class="smp">Sample</em>':''}</b><div class="st">${r.sub}</div></div><div class="pt"><b>${fmt(r.pts)}</b><small>pts</small></div></div>`).join(''):`<p class="muted" style="text-align:center;padding:24px 0">${FR.err?'':'Loading…'}</p>`}
+   ${D&&rows.length>1?frPodium(rows.slice(0,3),c,P):''}
+   <div class="frl">${D?rows.map(r=>`<div class="frr${r.m.mid===c.mid?' me':''}"><i class="rk r${r.rk}">${r.rk}</i><i class="av" style="background:${r.m.sample?'#14a37f':avc(r.m.mid)}">${frPic(r.m,c,P)}</i><div class="nm"><b>${esc(r.m.name)}${r.m.mid===c.mid?' <em>You</em>':''}${r.m.sample?' <em class="smp">Sample</em>':''}</b><div class="st">${r.sub}</div></div><div class="pt"><b>${fmt(r.pts)}</b><small>pts</small></div></div>`).join(''):`<p class="muted" style="text-align:center;padding:24px 0">${FR.err?'':'Loading…'}</p>`}
    ${D&&D.members.length===1?`<button class="frempty" type="button" id="frInv2">${FRI.ppl}<b>Invite your first friend</b><span>Send the link. Once they join, you'll see each other here.</span></button>`:''}</div>
    <p class="frup">${FR.at?`Updated ${new Date(FR.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · `:''}<button type="button" id="frRef">Refresh</button></p>
    ${frRules()}</div>`}
 /* sample friend for previewing the circle; lives only on this device, never sent to the server */
 const FRSAMPLE='Sam';
+const FRSAMPLE_PIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8b9"/><stop offset="1" stop-color="#14a37f"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="26" r="12" fill="#f3c9a5"/><path d="M20 22c0-8 5.5-12 12-12s12 4 12 12c-3-3.5-7-5-12-5s-9 1.5-12 5z" fill="#3a2a20"/><path d="M10 64c1.5-13 10-19 22-19s20.5 6 22 19z" fill="#0e1525"/></svg>');
 const FRDEMO=()=>{try{return localStorage.getItem('lu_frdemo')!=='0'}catch(_){return true}};
 function frSampleDays(){const out={},h=t=>{let x=0;for(const ch of t)x=(x*31+ch.charCodeAt(0))>>>0;return x};
   for(let k=0;k<30;k++){const d=daysAgo(k),r=h(d+'sam'),f=n=>(r>>>n)%100/100;
     out[d]=k===0?{date:d,w:1,wa:96,wg:128,st:7420,sg:10000,mi:1.2}:{date:d,w:f(1)<.8?1:0,wa:Math.round(60+f(3)*80),wg:128,st:Math.round(4000+f(5)*9000),sg:10000,mi:f(7)<.55?+(1+f(9)*2.5).toFixed(1):+(f(9)*.8).toFixed(1)}}
   return out}
-function frDemoData(c,base,demo,P){if(!demo)return base;const S={mid:'_sample',name:FRSAMPLE,sample:1,days:frSampleDays()};
+function frDemoData(c,base,demo,P){if(!demo)return base;const S={mid:'_sample',name:FRSAMPLE,sample:1,pic:FRSAMPLE_PIC,days:frSampleDays()};
   if(c.demo){const md={};for(let k=0;k<30;k++){const d=daysAgo(k);try{md[d]=cirMe(d)}catch(_){}}return{name:c.name,members:[{mid:'_me',name:P.name||'You',days:md},S]}}
   return base?{...base,members:[...base.members.filter(m=>m.mid!=='_sample'),S]}:base}
+/* profile pictures on the leaderboard: yours comes from your profile; friends' come from the circle server */
+function frPic(m,c,P){const src=m.mid===c.mid?(P.avatar||m.pic):m.pic;return src?`<img src="${esc(src)}" alt="">`:esc((m.name||'?')[0].toUpperCase())}
+function frPodium(top,c,P){const CR='<svg class="cr" viewBox="0 0 30 24"><path d="M3 20 1.5 6l7.5 6L15 2l6 10 7.5-6L27 20z" fill="currentColor"/><rect x="3" y="20.5" width="24" height="3" rx="1.5" fill="currentColor"/></svg>';
+  const ord=top.length>2?[top[1],top[0],top[2]]:top.length>1?[top[1],top[0]]:top;
+  return`<div class="frpod">${ord.map(r=>`<div class="pc p${Math.min(r.rk,3)}${r.m.mid===c.mid?' me':''}"><div class="fph">${r.rk===1?CR:''}<i style="background:${r.m.sample?'#14a37f':avc(r.m.mid)}">${frPic(r.m,c,P)}</i><em class="bd">${r.rk}</em></div><div class="nm">${esc(r.m.mid===c.mid?'You':r.m.name)}</div><div class="pt">${fmt(r.pts)}<small>pts</small></div><div class="bk"></div></div>`).join('')}</div>`}
+let CIR_PICSIG=null;
+async function cirPushPic(){const c=cirGet();if(!c)return;const P=items.find(i=>i.id==='profile')||{},a=P.avatar||'';
+  const sig=c.code+':'+a.length+':'+a.slice(-32);let saved='';try{saved=localStorage.getItem('lu_cirpic')||''}catch(_){}
+  if(sig===saved||sig===CIR_PICSIG)return;CIR_PICSIG=sig;
+  let img='';if(a){try{const im=new Image();im.src=a;await im.decode();const S=128,cv=document.createElement('canvas');cv.width=cv.height=S;const k=Math.min(im.naturalWidth,im.naturalHeight);cv.getContext('2d').drawImage(im,(im.naturalWidth-k)/2,(im.naturalHeight-k)/2,k,k,0,0,S,S);img=cv.toDataURL('image/jpeg',.8)}catch(_){return}}
+  try{await cirCall('/circle/photo',{code:c.code,mid:c.mid,tok:c.tok,img});try{localStorage.setItem('lu_cirpic',sig)}catch(_){}if(FR.data)cirLoad()}catch(_){}}
 const frRules=()=>`<div class="frru"><h4>How points work</h4><div><span>${FRI.w}Workout done</span><b>100</b></div><div><span>${FRI.wa}Water goal (partial counts)</span><b>50</b></div><div><span>${FRI.st}10,000 steps (partial counts)</span><b>50</b></div><div><span>${FRI.mi}Run 1 mile</span><b>50</b></div><p>Up to 250 points a day. Your numbers sync by themselves whenever you open the app.</p></div>`;
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#frWrap')&&!t.closest('[data-frx]'))return;
   const tb=t.closest('[data-frt]');if(tb){FR.tab=tb.dataset.frt;renderFriends();return}
@@ -3777,7 +3799,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#frW
     if(k==='leave'){if(!confirm('Leave this circle? Your scores in it will be removed.'))return;try{await cirCall('/circle/leave',{code:c.code,mid:c.mid,tok:c.tok})}catch(_){}cirSet(null);FR.data=null;closeSheet();renderFriends();return}}
 });
 document.addEventListener('input',e=>{const id=e.target.id;if(id==='frMe')FR.me=e.target.value;else if(id==='frName')FR.cn=e.target.value;else if(id==='frCode')FR.jc=e.target.value});
-function friendsShown(){renderFriends();if(cirGet()){cirPush(true);cirLoad();clearInterval(FR_IV);FR_IV=setInterval(()=>{if(document.body.classList.contains('on-friends')&&!document.hidden)cirLoad();else{clearInterval(FR_IV);FR_IV=null}},45000)}}
+function friendsShown(){renderFriends();if(cirGet()){cirPush(true);cirPushPic();cirLoad();clearInterval(FR_IV);FR_IV=setInterval(()=>{if(document.body.classList.contains('on-friends')&&!document.hidden)cirLoad();else{clearInterval(FR_IV);FR_IV=null}},45000)}}
 
 /* ===== water ===== */
 const waterDoc=d=>items.find(i=>i.id==='water_'+d);

@@ -1,4 +1,4 @@
-// Level Up Journal - AI + cloud backup server (Cloudflare Worker)
+// Valor - AI + cloud backup server (Cloudflare Worker)
 // Secrets/vars: ANTHROPIC_API_KEY (secret), APP_KEY (secret), ALLOWED_ORIGIN (text)
 // Binding: BACKUP (KV namespace)
 // Reminders: Cron Trigger every 5 minutes (*/5 * * * *) sends web push to the Home Screen app
@@ -23,11 +23,21 @@ export default {
     // browsers must come from your app's address; the Health Auto Export app sends no Origin
     if (allow && origin && origin !== allow) return json({ error: 'Not allowed from this address.' }, 403);
     const url = new URL(req.url);
+    // friends circle: open to anyone using the app (each member gets their own secret token)
+    if (url.pathname.startsWith('/circle')) {
+      try { return json(await circle(req, env, url), 200); }
+      catch (e) { return json({ error: String(e && e.message || e) }, e.status || 400); }
+    }
     const key = req.headers.get('X-App-Key') || url.searchParams.get('key');
     if (!env.APP_KEY || key !== env.APP_KEY) return json({ error: 'Wrong passcode.' }, 401);
 
     const path = url.pathname.replace(/\/+$/, '');
 
+    if (path === '/link' && req.method === 'GET') {
+      const u = url.searchParams.get('u') || '';
+      if (!/^https?:\/\//i.test(u)) return json({ error: 'Bad link.' }, 400);
+      try { return json(await linkInfo(u)); } catch (e) { return json({ error: 'Could not read that link.', detail: String(e && e.message || e) }, 502); }
+    }
     if (path === '/preview' && req.method === 'GET') {
       const u = url.searchParams.get('u') || '';
       if (!/^https?:\/\//i.test(u)) return json({ error: 'Bad link.' }, 400);
@@ -44,7 +54,7 @@ export default {
     }
     if (path === '/push/test' && req.method === 'POST') {
       const cfg = JSON.parse((await env.BACKUP.get('levelup:push')) || 'null'); if (!cfg) return json({ error: 'Turn on reminders first.' }, 400);
-      const r = await sendPush(env, cfg.sub, { title: 'Level Up', body: 'Reminders are working.', url: './' });
+      const r = await sendPush(env, cfg.sub, { title: 'Valor', body: 'Reminders are working.', url: './' });
       return r.ok ? json({ ok: true }) : json({ error: 'Push failed (' + r.status + ')' }, 502);
     }
     if (path === '/quick') {   // Siri / Shortcuts: queue entries until the app opens
@@ -189,7 +199,7 @@ async function runReminders(env, when) {
     if (Array.isArray(r.days) && r.days.length && !r.days.includes(dow)) continue;
     const m = +r.t.slice(0, 2) * 60 + +r.t.slice(3);
     if (now >= m && now < m + 5) {
-      const res = await sendPush(env, cfg.sub, { title: r.title || 'Level Up', body: r.body || '', url: './', tag: r.id });
+      const res = await sendPush(env, cfg.sub, { title: r.title || 'Valor', body: r.body || '', url: './', tag: r.id });
       if (res.status === 404 || res.status === 410) { await env.BACKUP.delete('levelup:push'); return; }
     }
   }
@@ -237,6 +247,33 @@ async function sendPush(env, sub, msg) {
 
 
 /* ---------- product link preview: title, price and photos ---------- */
+// recipe links (TikTok, Instagram, YouTube, blogs): caption/description + thumbnail, no video download
+async function linkInfo(u) {
+  const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+  const out = { url: u };
+  let html = '', full = u;
+  try { const r = await fetch(u, { redirect: 'follow', headers: { 'User-Agent': UA, 'Accept': 'text/html', 'Accept-Language': 'en-US,en;q=0.9' } }); full = r.url || u; html = (await r.text()).slice(0, 3_000_000); } catch (_) {}
+  out.full = full;
+  const meta = n => { const m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${n}["'][^>]*>`, 'i')); const c = m && m[0].match(/content=["']([^"']*)["']/i); return c ? c[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : ''; };
+  if (/tiktok\.com/i.test(full)) {
+    out.provider = 'TikTok'; out.videoId = (full.match(/\/(?:video|photo)\/(\d+)/) || [])[1] || '';
+    try { const o = await (await fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(full))).json(); out.title = o.title || ''; out.author = o.author_name || ''; out.thumb = o.thumbnail_url || ''; } catch (_) {}
+    const d = html.match(/"desc":"((?:[^"\\]|\\.)*)"/); if (d) { try { out.desc = JSON.parse('"' + d[1] + '"'); } catch (_) {} }
+  } else if (/youtu\.?be/i.test(full)) {
+    out.provider = 'YouTube'; out.videoId = (full.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/) || [])[1] || '';
+    try { const o = await (await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(full))).json(); out.title = o.title || ''; out.author = o.author_name || ''; out.thumb = o.thumbnail_url || ''; } catch (_) {}
+    out.desc = meta('og:description') || meta('description');
+  } else {
+    out.provider = /instagram\.com/i.test(full) ? 'Instagram' : (new URL(full)).hostname.replace(/^www\./, '');
+    out.title = meta('og:title') || (html.match(/<title[^>]*>([^<]+)<\/title>/i) || [])[1] || '';
+    out.desc = meta('og:description') || meta('description'); out.thumb = meta('og:image');
+    // recipe blogs: schema.org Recipe
+    for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) { try { const j = JSON.parse(m[1].trim()); const all = [].concat(j, j['@graph'] || []); const R = all.find(x => x && /Recipe/.test([].concat(x['@type'] || []).join())); if (R) { out.schema = { name: R.name, ingredients: R.recipeIngredient, steps: [].concat(R.recipeInstructions || []).map(x => typeof x === 'string' ? x : x.text).filter(Boolean), servings: R.recipeYield, nutrition: R.nutrition }; break; } } catch (_) {} }
+  }
+  if (out.thumb) { try { const ir = await fetch(out.thumb, { headers: { 'User-Agent': UA } }); const buf = await ir.arrayBuffer(); if (ir.ok && buf.byteLength < 900000) { let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); out.thumbData = 'data:' + (ir.headers.get('content-type') || 'image/jpeg') + ';base64,' + btoa(bin); } } catch (_) {} }
+  out.desc = String(out.desc || '').slice(0, 6000); out.title = String(out.title || '').slice(0, 3000);
+  return out;
+}
 async function productPreview(u) {
   const r = await fetch(u, { redirect: 'follow', headers: {
     'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
@@ -266,4 +303,87 @@ async function productPreview(u) {
   if (imgs.length < 3) for (const m of html.matchAll(/"(https:\/\/cdn\.shopify\.com\/[^"]+?\.(?:jpe?g|png|webp)[^"]*)"/g)) add(m[1].replace(/\\\//g, '/'));
   const dec = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
   return { title: dec(title).slice(0, 120), price, currency, images: imgs.slice(0, 8), host: new URL(base).hostname.replace(/^www\./, '') };
+}
+
+
+/* ===================== Friends circle ===================== */
+// KV keys:  circle:CODE  -> { code, name, created, members: { MID: { name, joined, tok } } }
+//           cpts:CODE    -> { MID: { 'YYYY-MM-DD': { p, w, wa, wg, st, sg, mi } } }   (last 90 days kept)
+const CERR = (m, status = 400) => { const e = new Error(m); e.status = status; return e; };
+const rid = n => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = crypto.getRandomValues(new Uint8Array(n)); return [...b].map(x => a[x % a.length]).join(''); };
+const clean = (v, n) => String(v || '').replace(/[<>]/g, '').trim().slice(0, n);
+const num = (v, max) => { v = +v; return isFinite(v) && v > 0 ? Math.min(v, max) : 0; };
+function points(s) {
+  const pct = (a, b) => b > 0 ? Math.min(1, a / b) : 0;
+  return Math.round((s.w ? 100 : 0) + 50 * pct(s.wa, s.wg) + 50 * pct(s.st, s.sg) + (s.mi >= 1 ? 50 : 0));
+}
+async function circle(req, env, url) {
+  if (!env.BACKUP) throw CERR('Server storage is not set up.', 500);
+  const kv = env.BACKUP, path = url.pathname.replace(/\/+$/, '');
+  const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
+  const code = clean(body.code || url.searchParams.get('code'), 8).toUpperCase();
+  const load = async c => { const v = await kv.get('circle:' + c, 'json'); if (!v) throw CERR('That circle was not found. Check the invite link.', 404); return v; };
+  const auth = (C, mid, tok) => { const m = C.members[mid]; if (!m || m.tok !== tok) throw CERR('You are not in this circle.', 403); return m; };
+
+  if (path === '/circle/create' && req.method === 'POST') {
+    const name = clean(body.name, 30) || 'My Circle', me = clean(body.me, 24) || 'Me';
+    let c; do { c = rid(6); } while (await kv.get('circle:' + c));
+    const mid = rid(10), tok = rid(24);
+    const C = { code: c, name, created: Date.now(), owner: mid, members: { [mid]: { name: me, joined: Date.now(), tok } } };
+    await kv.put('circle:' + c, JSON.stringify(C));
+    return { code: c, mid, tok, name };
+  }
+  if (path === '/circle/join' && req.method === 'POST') {
+    const C = await load(code), me = clean(body.me, 24) || 'Friend';
+    if (Object.keys(C.members).length >= 30) throw CERR('This circle is full (30 people).');
+    const mid = rid(10), tok = rid(24);
+    C.members[mid] = { name: me, joined: Date.now(), tok };
+    await kv.put('circle:' + code, JSON.stringify(C));
+    return { code, mid, tok, name: C.name };
+  }
+  if (path === '/circle/info' && req.method === 'GET') {
+    const C = await load(code); return { code, name: C.name, count: Object.keys(C.members).length };
+  }
+  if (path === '/circle/score' && req.method === 'POST') {
+    const C = await load(code); auth(C, body.mid, body.tok);
+    const days = Array.isArray(body.days) ? body.days.slice(0, 3) : [];
+    const P = (await kv.get('cpts:' + code, 'json')) || {}, mine = P[body.mid] || {};
+    for (const d of days) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || '')) continue;
+      const s = { w: d.w ? 1 : 0, wa: num(d.wa, 400), wg: num(d.wg, 400) || 64, st: num(d.st, 100000), sg: num(d.sg, 100000) || 10000, mi: num(d.mi, 100) };
+      s.p = points(s); mine[d.date] = s;
+    }
+    const cut = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+    for (const k of Object.keys(mine)) if (k < cut) delete mine[k];
+    P[body.mid] = mine; await kv.put('cpts:' + code, JSON.stringify(P));
+    return { ok: true };
+  }
+  if (path === '/circle/board' && req.method === 'GET') {
+    const C = await load(code); auth(C, url.searchParams.get('mid'), url.searchParams.get('tok'));
+    const P = (await kv.get('cpts:' + code, 'json')) || {};
+    const members = Object.entries(C.members).map(([mid, m]) => ({ mid, name: m.name, pic: m.pic || '', joined: m.joined, owner: mid === C.owner, days: P[mid] || {} }));
+    return { code, name: C.name, members };
+  }
+  if (path === '/circle/photo' && req.method === 'POST') {
+    const C = await load(code), m = auth(C, body.mid, body.tok), img = String(body.img || '');
+    if (img && (img.length > 60000 || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img))) throw CERR('That photo could not be used.');
+    if (img) m.pic = img; else delete m.pic;
+    await kv.put('circle:' + code, JSON.stringify(C)); return { ok: true };
+  }
+  if (path === '/circle/rename' && req.method === 'POST') {
+    const C = await load(code), m = auth(C, body.mid, body.tok);
+    if (body.me) m.name = clean(body.me, 24) || m.name;
+    if (body.name && body.mid === C.owner) C.name = clean(body.name, 30) || C.name;
+    await kv.put('circle:' + code, JSON.stringify(C)); return { ok: true };
+  }
+  if (path === '/circle/leave' && req.method === 'POST') {
+    const C = await load(code); auth(C, body.mid, body.tok);
+    delete C.members[body.mid];
+    const P = (await kv.get('cpts:' + code, 'json')) || {}; delete P[body.mid];
+    if (!Object.keys(C.members).length) { await kv.delete('circle:' + code); await kv.delete('cpts:' + code); return { ok: true }; }
+    if (C.owner === body.mid) C.owner = Object.keys(C.members)[0];
+    await kv.put('circle:' + code, JSON.stringify(C)); await kv.put('cpts:' + code, JSON.stringify(P));
+    return { ok: true };
+  }
+  throw CERR('Unknown circle request.', 404);
 }
