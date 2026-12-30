@@ -2100,6 +2100,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .tkpsnd{display:none;position:absolute;right:12px;top:12px;z-index:4;align-items:center;gap:6px;padding:7px 12px;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:600 12px var(--f)}
 .tkp.muted .tkpsnd{display:flex}
 .tkp:not(.inl) .tkpsnd{top:calc(env(safe-area-inset-top) + 16px)}
+#sexSw{position:fixed;right:10px;top:46%;z-index:2147483500;display:flex;flex-direction:column;align-items:center;gap:1px;width:50px;padding:7px 0;border:0;border-radius:14px;background:#2f6bff;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);font-family:var(--f);opacity:.92}
+#sexSw b{font-size:20px;line-height:1}#sexSw span{font:600 9.5px var(--f)}
+#sexSw.f{background:#ff4fa3}
 #stSync,#luXfer{display:none!important}
 </style>
 </head>
@@ -4903,10 +4906,16 @@ Reply with ONLY JSON: {"headline":"one sentence verdict","score":0-100 (share of
 /* ===== render ===== */
 
 /* ===== pink theme for women who sign up (Female) ===== */
-let FEMPREV=false;
+let FEMPREV=(()=>{try{return localStorage.getItem('lu_femprev')==='1'}catch(_){return false}})();
 const FEM={bg:'#f5dde0',ink:'#5a2a35',line:'#c9707f',deep:'#4a2330'};
 function applyTheme(){const P=(typeof items!=='undefined'&&items.find(i=>i.id==='profile'))||{},on=FEMPREV||P.sex==='female';
-  if(on&&!document.getElementById('femCss'))buildFemCss();document.body.classList.toggle('fem',on)}
+  if(on&&!document.getElementById('femCss'))buildFemCss();const was=document.body.classList.contains('fem');document.body.classList.toggle('fem',on);
+  if(was&&!on)document.querySelectorAll('[data-ff]').forEach(e=>{e.style.removeProperty('color');delete e.dataset.ff});
+  let sw=document.getElementById('sexSw');if(!sw){sw=document.createElement('button');sw.id='sexSw';sw.type='button';sw.title='Temporary: switch male / female look';document.body.appendChild(sw);
+    sw.onclick=()=>{FEMPREV=!document.body.classList.contains('fem');try{FEMPREV?localStorage.setItem('lu_femprev','1'):localStorage.removeItem('lu_femprev')}catch(_){}
+      if(!FEMPREV&&((items.find(i=>i.id==='profile')||{}).sex==='female')){toast('This account is saved as Female.');}
+      try{render()}catch(_){applyTheme()}try{renderHome()}catch(_){}if(typeof WODS!=='undefined'&&$('#wo')&&!$('#wo').hidden)try{openWO(WODS)}catch(_){}if(!$('#rcp').hidden)try{rcpRender()}catch(_){}}}
+  sw.innerHTML=on?'<b>♀</b><span>Female</span>':'<b>♂</b><span>Male</span>';sw.classList.toggle('f',on)}
 function femCol(c,isBg){let r,g,b;const h=c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
   if(h){let x=h[1];if(x.length===3)x=x.replace(/./g,'$&$&');const n=parseInt(x,16);r=n>>16&255;g=n>>8&255;b=n&255}else{const m=c.match(/rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/i);if(!m)return null;r=+m[1];g=+m[2];b=+m[3]}
   const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,d=mx-mn;if(d<.08)return null;const sat=d/(1-Math.abs(2*l-1));
@@ -4941,7 +4950,7 @@ function femBgOf(el){const u=femUnder(el);if(u!==undefined)return u;for(let e=el
 function femContrast(){if(!document.body.classList.contains('fem'))return;const els=document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,b,small,em,i,label,a,button,div,strong,li');let n=0;
   for(const el of els){if(n>3000)break;let txt=false;for(const c of el.childNodes)if(c.nodeType===3&&c.textContent.trim()){txt=true;break}if(!txt)continue;if(!el.offsetParent&&getComputedStyle(el).position!=='fixed')continue;n++;
     const cs=getComputedStyle(el),fg=femRGB(cs.color);if(!fg)continue;const bg=femBgOf(el);if(!bg)continue;const L1=femLum(fg),L2=femLum(bg),cr=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
-    if(cr<3.2){el.style.setProperty('color',L2<.35?'#ffffff':FEM.ink,'important')}else if(el.classList.contains('whli')&&el.style.color)el.style.removeProperty('color')}}
+    if(cr<3.2){el.style.setProperty('color',L2<.35?'#ffffff':FEM.ink,'important');el.dataset.ff='1'}else if(el.classList.contains('whli')&&el.style.color)el.style.removeProperty('color')}}
 
 
 function render(){try{applyTheme()}catch(_){}
