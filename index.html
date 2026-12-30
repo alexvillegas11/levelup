@@ -4912,7 +4912,7 @@ Reply with ONLY JSON: {"headline":"one sentence verdict","score":0-100 (share of
 
 /* ===== pink theme for women who sign up (Female) ===== */
 let FEMPREV=(()=>{try{return localStorage.getItem('lu_femprev')==='1'}catch(_){return false}})();
-const FEM={bg:'#f5dde0',ink:'#5a2a35',line:'#c9707f',deep:'#4a2330'};
+const FEM={bg:'#f5dde0',ink:'#5a2a35',line:'#c9707f',deep:'#ffb7c5'};
 function applyTheme(){const P=(typeof items!=='undefined'&&items.find(i=>i.id==='profile'))||{},on=FEMPREV||P.sex==='female';
   if(on&&!document.getElementById('femCss'))buildFemCss();const was=document.body.classList.contains('fem');document.body.classList.toggle('fem',on);
   if(was&&!on)document.querySelectorAll('[data-ff]').forEach(e=>{e.style.removeProperty('color');delete e.dataset.ff});
@@ -4940,7 +4940,7 @@ function buildFemCss(){const BGP=/^(background|background-color|background-image
     if(/background[^;]*var\(--ob\)/.test(st.cssText))pinkBg=true;if(pinkBg){const c=st.getPropertyValue('color');if(!c||/#fff\b|#ffffff|255, 255, 255|white/i.test(c))dec.push(`color:${FEM.ink} !important`)}
     if(dec.length)out.push(sel(r.selectorText)+'{'+dec.join(';')+'}')}};
   for(const sh of document.styleSheets){if(sh.ownerNode&&sh.ownerNode.id==='femCss')continue;try{walk(sh.cssRules)}catch(_){}}
-  const el=document.createElement('style');el.id='femCss';el.textContent=`body.fem{--ob:${FEM.bg};--cy:${FEM.line}}`+out.join('\n')+`body.fem .toast{background:#4a2330!important;color:#fff!important}body.fem .whli.on{color:#4a2330!important;font-weight:700}body.fem .whlsep{opacity:.35}body.fem .obsxb:not(.female)[aria-pressed="true"],body.fem .obsxb:not(.female)[aria-pressed="true"] b,body.fem .obsxb:not(.female)[aria-pressed="true"] small{color:${FEM.ink}!important}`;document.head.appendChild(el);
+  const el=document.createElement('style');el.id='femCss';el.textContent=`body.fem{--ob:${FEM.bg};--cy:${FEM.line}}`+out.join('\n')+`body.fem .toast{background:#ffb7c5!important;color:#5a2a35!important}body.fem .rdm b,body.fem .rdm span{color:#5a2a35!important}body.fem .rdm path{stroke:#5a2a35!important}body.fem .whli.on{color:#4a2330!important;font-weight:700}body.fem .whlsep{opacity:.35}body.fem .obsxb:not(.female)[aria-pressed="true"],body.fem .obsxb:not(.female)[aria-pressed="true"] b,body.fem .obsxb:not(.female)[aria-pressed="true"] small{color:${FEM.ink}!important}`;document.head.appendChild(el);
   // inline colours in generated HTML/SVG
   const fix=n=>{if(!document.body.classList.contains('fem')||n.nodeType!==1)return;const els=[n,...n.querySelectorAll('[fill],[stroke],[stop-color],[style]')];
     for(const e of els){for(const a of['fill','stroke','stop-color']){const v=e.getAttribute&&e.getAttribute(a);if(v){const nv=femVal(v,false);if(nv)e.setAttribute(a,nv)}}
