@@ -2602,6 +2602,10 @@ Object.assign(EX,{
  slegext:{n:'Leg Extensions (Single Leg)',k:'cable',lower:1,eq:['cable'],g:'squat',m:['quads'],an:'bwsquat'},
  cabkick:{n:'Cable Glute Kickbacks',k:'cable',lower:1,eq:['cable'],g:'hinge',m:['glute max','glute med'],an:'rdl'},
  bsumo:{n:'Banded Sumo Squat',k:'bw',lower:1,eq:[],g:'squat',m:['glute max','adductors','quads'],an:'goblet'},
+ igrdl:{n:'Dumbbell Romanian Deadlift',k:'db',comp:1,lower:1,eq:['db'],g:'hinge',m:['hamstrings','glute max','lower back'],an:'dbrdl'},
+ hipabd:{n:'Hip Abduction Machine',k:'cable',lower:1,eq:['cable'],g:'hinge',m:['glute max','adductors'],an:'rdl'},
+ bbridge:{n:'Booty Band Glute Bridges',k:'bw',lower:1,eq:[],g:'hinge',m:['glute max','hamstrings'],an:'rdl'},
+ lyhcurl:{n:'Lying Hamstring Curl',k:'cable',lower:1,eq:['cable'],g:'ham',m:['hamstrings'],an:'rdl'},
  tmwalk:{n:'Incline Treadmill Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  incwalk:{n:'Incline Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  shcurl:{n:'Seated Dumbbell Hammer Curls',k:'db',eq:['db'],g:'bi',m:['biceps','outer forearm'],an:'curl'},
@@ -6136,7 +6140,8 @@ function openIgDay(ds){const I=igDay(ds);if(I.out||I.rest)return;
   openSheetHTML('',`<div class="igd"><div class="igp" style="background-image:url(${I.img})"></div><small>Week ${I.wk} \u2022 Day ${I.n} \u2022 ${esc(parseD(ds).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))}</small><h3>${esc(I.t)}</h3><p class="igs">${I.ex} Exercises<i class="sdot">\u2022</i>${I.sets} Sets</p><p class="muted">Kimya\u2019s exercises for this workout are being added. They\u2019ll show up here once they\u2019re in.</p></div>`)}
 /* Ignite exercises per workout (index into IGW): [exercise id, sets, reps or seconds, muscle label, rest seconds, 't' for timed] */
 const IGEX={0:[['incdb',3,12,'Chest',75],['renrow',3,10,'Lats',60],['cfront',3,15,'Shoulders',60],['incpush',3,10,'Chest',0,'','a'],['latpd1',3,10,'Lats',90,'','b'],['dbhammer',3,15,'Biceps',60],['xcabtri',3,15,'Triceps',60],['tmwalk',1,1200,'Cardio',0,'t']],
- 1:[['hegoblet',3,15,'Quads',75],['bbthrust',3,10,'Glutes',75],['slegext',3,15,'Quads',60],['cabkick',3,12,'Glutes',60],['bsumo',3,15,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']]};
+ 1:[['hegoblet',3,15,'Quads',75],['bbthrust',3,10,'Glutes',75],['slegext',3,15,'Quads',60],['cabkick',3,12,'Glutes',60],['bsumo',3,15,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']],
+ 2:[['igrdl',3,12,'Hamstrings',75],['hipabd',3,15,'Glutes',60],['bbridge',3,15,'Glutes',60],['lyhcurl',3,15,'Hamstrings',75],['cabkick',3,12,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']]};
 function igWIdx(ds){const st=schStart(),n=Math.round((parseD(ds)-parseD(st))/864e5)+1,R=igRest();if(n<1||n>84||R.includes(parseD(ds).getDay()))return -1;let w=0;for(let k=1;k<n;k++){const d=parseD(st);d.setDate(d.getDate()+k-1);if(!R.includes(d.getDay()))w++}return w}
 function igHasEx(ds){return !!IGEX[igWIdx(ds)]}
 function igSteps(ds){const w=igWIdx(ds),I=igDay(ds),L=(IGEX[w]||[]).map(([id,sets,reps,lab,rest,tm,ss])=>{const kind=tm==='t'?'time':EX[id].k==='bw'?'bw':'load';return{id,orig:id,kind,sets,lo:reps,hi:reps,target:reps,lab,rest,fx:1,ss,txt:`${sets} × ${reps}`}}),
