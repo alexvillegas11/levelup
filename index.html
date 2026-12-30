@@ -5767,9 +5767,12 @@ function wpVidHide(){const L=$('#wpVL');if(!L)return;L.hidden=true;const w=$('#w
 const VMAP={},VEL={};let VDBP=null;
 function vdb(){return VDBP||(VDBP=new Promise((res,rej)=>{try{const r=indexedDB.open('lu_demo',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
 async function vTx(mode,fn){const db=await vdb();return new Promise((res,rej)=>{const t=db.transaction('v',mode),q=fn(t.objectStore('v'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
-async function vLoad(){try{const db=await vdb();await new Promise(res=>{const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res();return}const v=k.value;if(v&&v.blob&&!VMAP[k.key])VMAP[k.key]={url:URL.createObjectURL(v.blob),thumb:v.thumb||'',loop:FULLVID.has(String(k.key).replace(/^w:/,''))?{a:0,b:1e9,full:1}:(v.loop||null)};k.continue()};c.onerror=()=>res()});
+async function vLoad(){try{const db=await vdb();await new Promise(res=>{const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res();return}const v=k.value;if(v&&v.blob&&!VMAP[k.key])VMAP[k.key]={url:URL.createObjectURL(v.blob),thumb:v.thumb||'',loop:FULLVID.has(String(k.key).replace(/^(w|ig):/,''))?{a:0,b:1e9,full:1}:(v.loop||null)};k.continue()};c.onerror=()=>res()});
   if(Object.keys(VMAP).length){(async()=>{for(const id of Object.keys(VMAP))await vEnsureLoop(id)})();if(!$('#wo').hidden)openWO(WODS);if(!$('#wp').hidden)wpRender()}}catch(_){}}
-const exVid=x=>x&&(x.vk?VMAP[x.vk]:(VMAP[x.id]||VMAP[x.demo]));
+/* each challenge keeps its own demo videos: Ignite videos are stored under 'ig:<id>', David's under '<id>' */
+const vPre=()=>{try{return isIgnite()?'ig:':''}catch(_){return''}};
+const vKey=s=>s.vk||(vPre()+s.id);
+const exVid=x=>x&&(x.vk?VMAP[x.vk]:(VMAP[vPre()+x.id]||(x.demo?VMAP[vPre()+x.demo]:null)));
 window.luVidList=async()=>{const db=await vdb();return new Promise(res=>{const out=[];const c=db.transaction('v').objectStore('v').openCursor();c.onsuccess=()=>{const k=c.result;if(!k){res(out);return}const v=k.value;if(v&&v.blob){const{blob,...meta}=v;out.push({key:k.key,blob,meta})}k.continue()};c.onerror=()=>res(out)})};
 window.luVidPut=(key,blob,meta)=>vTx('readwrite',st=>st.put({...(meta||{}),blob},key));
 window.luVidReload=async()=>{for(const k of Object.keys(VMAP)){try{URL.revokeObjectURL(VMAP[k].url)}catch(_){}delete VMAP[k]}await vLoad();try{if($('#exl')&&!$('#exl').hidden)exlRender()}catch(_){}};
@@ -5796,16 +5799,16 @@ function vLoopAttach(v,L){v._loop=L||null;v.loop=true;if(v._lh)return;v._lh=1;
   v.addEventListener('ended',()=>{if(v._loop){v.currentTime=v._loop.a;v.play().catch(()=>{})}})}
 /* demo videos that always play start-to-finish (no auto-trim) */
 const FULLVID=new Set(['stepup']);
-async function vEnsureLoop(id){const m=VMAP[id];if(m&&FULLVID.has(String(id).replace(/^w:/,''))){m.loop={a:0,b:1e9,full:1};return}if(!m||m.loop||m._busy)return;m._busy=1;const L=await vLoopFind(m.url);m._busy=0;if(!L)return;m.loop=L;
+async function vEnsureLoop(id){const m=VMAP[id];if(m&&FULLVID.has(String(id).replace(/^(w|ig):/,''))){m.loop={a:0,b:1e9,full:1};return}if(!m||m.loop||m._busy)return;m._busy=1;const L=await vLoopFind(m.url);m._busy=0;if(!L)return;m.loop=L;
   try{const rec=await vTx('readonly',st=>st.get(id));if(rec)await vTx('readwrite',st=>st.put({...rec,loop:L},id))}catch(_){}
   const v=$('#wpVL video');if(v&&v.dataset.u===m.url)vLoopAttach(v,L)}
 function pickDemoVideo(s,cb){const inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.style.display='none';document.body.appendChild(inp);
   inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;if(f.size>400*1024*1024){toast('That video is too big. Trim it to a short clip and try again.');return}
     toast('Saving demo video and trimming the loop…');const url=URL.createObjectURL(f),thumb=await vThumb(url),loop=await vLoopFind(url);
-    try{await vTx('readwrite',st=>st.put({blob:f,thumb,loop,name:f.name,ts:Date.now()},s.vk||s.id));VMAP[s.vk||s.id]={url,thumb,loop:FULLVID.has(s.id)?{a:0,b:1e9,full:1}:loop};delete VEL[s.vk||s.id];toast('Demo video added.');if(cb)cb();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
+    try{await vTx('readwrite',st=>st.put({blob:f,thumb,loop,name:f.name,ts:Date.now()},vKey(s)));VMAP[vKey(s)]={url,thumb,loop:FULLVID.has(s.id)?{a:0,b:1e9,full:1}:loop};delete VEL[vKey(s)];toast('Demo video added.');if(cb)cb();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
     catch(_){URL.revokeObjectURL(url);toast('Could not save the video on this device.')}};
   inp.click()}
-async function removeDemoVideo(s){const K=s.vk||s.id;try{await vTx('readwrite',st=>st.delete(K))}catch(_){}const m=VMAP[K];if(m)URL.revokeObjectURL(m.url);delete VMAP[K];delete VEL[K];closeSheet();toast('Demo video removed.');if(typeof exlRender==='function'&&$('#exl')&&!$('#exl').hidden)exlRender();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
+async function removeDemoVideo(s){const K=vKey(s);try{await vTx('readwrite',st=>st.delete(K))}catch(_){}const m=VMAP[K];if(m)URL.revokeObjectURL(m.url);delete VMAP[K];delete VEL[K];closeSheet();toast('Demo video removed.');if(typeof exlRender==='function'&&$('#exl')&&!$('#exl').hidden)exlRender();if(!$('#wp').hidden)wpRender();if(!$('#wo').hidden)openWO(WODS)}
 setTimeout(vLoad,300);
 const EXIMG={mclimb:'ex_mclimb.png'};let WPDS=null;const exImg=x=>EXIMG[x.id]||EXIMG[x.demo]||'';
 document.addEventListener('click',async e=>{const b=e.target.closest('#wo [data-loc]');if(!b||!col)return;const m=b.dataset.loc;if((atHome()?'home':'gym')===m)return;
@@ -5899,7 +5902,7 @@ const EXPROG=[['m',"David's 75 Hard"],['w',"Kimya's Ignite Challenge"]];
 const exGroup=id=>{const D=exDet({id,t:EX[id].n,x:{id}}),r=(D.r&&D.r[0])||'';return r==='abs'||r==='obl'?'abs':r==='chest'?'chest':r==='delt'?'shoulders':['lat','trap','lowback'].includes(r)?'back':['bicep','tricep','forearm'].includes(r)?'arms':r==='glute'?'glutes':['quad','ham','calf','calfF'].includes(r)?'legs':''};
 let EXL={q:'',g:'all',p:'m'};
 const exHome=id=>{const E=EX[id],e=E.eq||[];if(['bar','cable','machine'].includes(E.k))return false;return e.every(q=>['db','bands','band','bench','mat'].includes(q))};
-const exlKey=id=>EXL.p==='w'?'w:'+id:id;
+const exlKey=id=>EXL.p==='w'?'w:'+id:vPre()+id;
 function exlItems(){return(EXL.p==='m'?Object.keys(PLANUSE).filter(id=>EX[id]):Object.keys(EX).filter(id=>EX[id].g&&EX[id].m&&exHome(id))).sort((a,b)=>EX[a].n.localeCompare(EX[b].n))}
 function exlRender(){const el=$('#exl');if(!el)return;const L=exlItems(),q=EXL.q.toLowerCase();
   el.querySelectorAll('[data-xp]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.xp===EXL.p));
