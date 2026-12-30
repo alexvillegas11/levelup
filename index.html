@@ -2636,6 +2636,8 @@ Object.assign(EX,{
  igrun:{n:'Running',k:'time',eq:[],g:'core',m:['quads','calves','glute max'],an:'plank'},
  cabcurl:{n:'Cable Curl',k:'cable',eq:['cable'],g:'bi',m:['biceps'],an:'curl'},
  lhcfly:{n:'Low to High Cable Fly',k:'cable',eq:['cable'],g:'hpush',m:['upper chest','middle chest'],an:'dbbench'},
+ ropepd:{n:'Rope Tricep Pushdown',k:'cable',eq:['cable'],g:'tri',m:['triceps'],an:'pushdown'},
+ kneepush:{n:'Knee Pushups',k:'bw',g:'hpush',m:['middle chest','front delts','triceps'],an:'pushup'},
  tmwalk:{n:'Incline Treadmill Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  incwalk:{n:'Incline Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  shcurl:{n:'Seated Dumbbell Hammer Curls',k:'db',eq:['db'],g:'bi',m:['biceps','outer forearm'],an:'curl'},
@@ -6189,7 +6191,12 @@ const IGEX={0:[['incdb',3,12,'Chest',75],['renrow',3,10,'Lats',60],['cfront',3,1
  17:[['revlunge',3,8,'Quads',0,'','a'],['bsumo',3,12,'Glutes',90,'','b'],['lslp',3,12,'Quads',75],['bbthrust',3,12,'Glutes',75],['dbstep',3,10,'Quads',60],['cabkick',3,15,'Glutes',60],['igrun',1,900,'Cardio',0,'t']],
  18:[['igplank',3,60,'Abs',45,'t'],['vups',3,12,'Abs',45],['bicycle',3,45,'Abs',45,'t'],['iglegr',3,12,'Abs',45],['igrun',1,1800,'Cardio',0,'t']],
  19:[['gsplit',3,12,'Quads',75],['lyhcurl',3,15,'Hamstrings',75],['bsumo',3,15,'Glutes',60],['lhcfly',3,15,'Chest',75],['scrow',3,12,'Lats',60],['cfront',3,15,'Shoulders',60],['igrun',1,900,'Cardio',0,'t']],
- 20:[['bbthrust',3,15,'Glutes',90],['igrdl',3,12,'Hamstrings',75],['lyhcurl',3,12,'Hamstrings',75],['dbsumodl',3,12,'Glutes',75],['cabkick',3,15,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']]};
+ 20:[['bbthrust',3,15,'Glutes',90],['igrdl',3,12,'Hamstrings',75],['lyhcurl',3,12,'Hamstrings',75],['dbsumodl',3,12,'Glutes',75],['cabkick',3,15,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']],
+ 21:[['incdb',3,12,'Chest',90],['latpd1',3,10,'Lats',75],['slatr',3,15,'Shoulders',60],['ropepd',3,15,'Triceps',0,'','a'],['dbhammer',3,12,'Biceps',75,'','b'],['kneepush',3,12,'Chest',60],['tmwalk',1,1200,'Cardio',0,'t']],
+ 22:[['igbsq',3,10,'Quads',90],['bbridge',3,15,'Glutes',60],['slegext',3,15,'Quads',75],['hipabd',3,15,'Glutes',60],['cabkick',3,12,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']],
+ 23:[['lrhip',3,12,'Abs',45],['hkr',3,12,'Abs',45],['rtwist',3,45,'Obliques',45,'t'],['flutter',3,30,'Abs',45,'t'],['tmwalk',1,1800,'Cardio',0,'t']],
+ 24:[['bbrdl',3,12,'Hamstrings',75],['wlunge',3,10,'Quads',75],['dbsumodl',3,15,'Glutes',75],['cflym',3,15,'Chest',75],['rsfly',3,15,'Shoulders',60],['renrow',3,10,'Lats',75],['tmwalk',1,900,'Cardio',0,'t']],
+ 25:[['bbthrust',3,10,'Glutes',90],['bbridge',3,12,'Glutes',0,'','a'],['igrdl',3,12,'Hamstrings',90,'','b'],['goodm',3,12,'Hamstrings',75],['lyhcurl',3,12,'Hamstrings',75],['bbridge',3,12,'Glutes',60],['stairm',1,1200,'Cardio',0,'t']]};
 const IGMIN={15:60,16:60,17:60};
 function igWIdx(ds){const st=schStart(),n=Math.round((parseD(ds)-parseD(st))/864e5)+1,R=igRest();if(n<1||n>84||R.includes(parseD(ds).getDay()))return -1;let w=0;for(let k=1;k<n;k++){const d=parseD(st);d.setDate(d.getDate()+k-1);if(!R.includes(d.getDay()))w++}return w}
 function igHasEx(ds){return !!IGEX[igWIdx(ds)]}
