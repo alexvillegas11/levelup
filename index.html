@@ -6216,8 +6216,11 @@ const IGEX={0:[['incdb',3,12,'Chest',75],['renrow',3,10,'Lats',60],['cfront',3,1
  39:[['lslp',3,15,'Quads',90],['revlunge',3,10,'Quads',60],['lyhcurl',3,12,'Hamstrings',60],['cflym',3,15,'Chest',0,'','a'],['renrow',3,10,'Lats',90,'','b'],['slatr',3,15,'Shoulders',60],['igrun',1,900,'Cardio',0,'t']],
  40:[['bbridge',3,12,'Glutes',0,'','a'],['igrdl',3,12,'Hamstrings',90,'','b'],['dbsumodl',3,12,'Glutes',75],['cabkick',3,15,'Glutes',60],['lyhcurl',3,15,'Hamstrings',75],['hipabd',3,15,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']],
  41:[['incdb',3,12,'Chest',90],['renrow',3,10,'Lats',75],['cfront',3,15,'Shoulders',60],['ropepd',3,15,'Triceps',0,'','a'],['dbhammer',3,12,'Biceps',75,'','b'],['kneepush',3,12,'Chest',60],['tmwalk',1,1200,'Cardio',0,'t']],
- 42:[['igbsq',3,10,'Quads',90],['goodm',3,12,'Hamstrings',75],['gsplit',3,12,'Quads',75],['bbridge',3,15,'Glutes',60],['dbstep',3,12,'Quads',60],['tmwalk',1,1200,'Cardio',0,'t']]};
-const IGMIN={15:60,16:60,17:60,36:70,37:70,38:50};
+ 42:[['igbsq',3,10,'Quads',90],['goodm',3,12,'Hamstrings',75],['gsplit',3,12,'Quads',75],['bbridge',3,15,'Glutes',60],['dbstep',3,12,'Quads',60],['tmwalk',1,1200,'Cardio',0,'t']],
+ 43:[['hkr',3,15,'Abs',60],['iglegr',3,15,'Abs',60],['rtwist',3,45,'Obliques',45,'t'],['declsit',3,12,'Abs',45],['tmwalk',1,1800,'Cardio',0,'t']],
+ 44:[['bbrdl',3,12,'Hamstrings',90],['wlunge',3,10,'Quads',75],['cabkick',3,15,'Glutes',60],['hlcfly',3,15,'Chest',75],['latpd1',3,10,'Lats',60],['cfront',3,15,'Shoulders',60],['tmwalk',1,900,'Cardio',0,'t']],
+ 45:[['dbsumodl',3,15,'Glutes',90],['igrdl',3,12,'Hamstrings',0,'','a'],['hipabd',3,12,'Glutes',90,'','b'],['lyhcurl',3,12,'Hamstrings',75],['cabkick',3,15,'Glutes',60],['bbridge',3,15,'Glutes',60],['stairm',1,1200,'Cardio',0,'t']]};
+const IGMIN={15:60,16:60,17:60,36:70,37:70,38:50,45:70};
 function igWIdx(ds){const st=schStart(),n=Math.round((parseD(ds)-parseD(st))/864e5)+1,R=igRest();if(n<1||n>84||R.includes(parseD(ds).getDay()))return -1;let w=0;for(let k=1;k<n;k++){const d=parseD(st);d.setDate(d.getDate()+k-1);if(!R.includes(d.getDay()))w++}return w}
 function igHasEx(ds){return !!IGEX[igWIdx(ds)]}
 function igSteps(ds){const w=igWIdx(ds),I=igDay(ds),L=(IGEX[w]||[]).map(([id,sets,reps,lab,rest,tm,ss])=>{const kind=tm==='t'?'time':EX[id].k==='bw'?'bw':'load';return{id,orig:id,kind,sets,lo:reps,hi:reps,target:reps,lab,rest,fx:1,ss,txt:`${sets} × ${reps}`}}),
