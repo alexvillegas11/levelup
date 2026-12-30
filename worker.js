@@ -346,14 +346,15 @@ async function circle(req, env, url) {
   }
   if (path === '/circle/score' && req.method === 'POST') {
     const C = await load(code); auth(C, body.mid, body.tok);
-    const days = Array.isArray(body.days) ? body.days.slice(0, 3) : [];
+    const days = Array.isArray(body.days) ? body.days.slice(0, 14) : [];
     const P = (await kv.get('cpts:' + code, 'json')) || {}, mine = P[body.mid] || {};
     for (const d of days) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || '')) continue;
       const s = { w: d.w ? 1 : 0, wa: num(d.wa, 400), wg: num(d.wg, 400) || 64, st: num(d.st, 100000), sg: num(d.sg, 100000) || 10000, mi: num(d.mi, 100) };
+      if (d.r) s.r = 1;
       s.p = points(s); mine[d.date] = s;
     }
-    const cut = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+    const cut = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
     for (const k of Object.keys(mine)) if (k < cut) delete mine[k];
     P[body.mid] = mine; await kv.put('cpts:' + code, JSON.stringify(P));
     return { ok: true };
@@ -362,7 +363,16 @@ async function circle(req, env, url) {
     const C = await load(code); auth(C, url.searchParams.get('mid'), url.searchParams.get('tok'));
     const P = (await kv.get('cpts:' + code, 'json')) || {};
     const members = Object.entries(C.members).map(([mid, m]) => ({ mid, name: m.name, pic: m.pic || '', joined: m.joined, owner: mid === C.owner, days: P[mid] || {} }));
-    return { code, name: C.name, members };
+    return { code, name: C.name, members, fund: C.fund || null };
+  }
+  if (path === '/circle/fund' && req.method === 'POST') {
+    const C = await load(code); auth(C, body.mid, body.tok); const f = body.fund, D = /^\d{4}-\d{2}-\d{2}$/;
+    if (!f) delete C.fund;
+    else {
+      if (!D.test(f.start || '') || !D.test(f.end || '') || f.end < f.start) throw CERR('Pick a start and end date.');
+      C.fund = { name: clean(f.name, 30) || 'Date Fund', start: f.start, end: f.end, done: num(f.done, 1000), miss: num(f.miss, 1000), by: body.mid, ts: Date.now() };
+    }
+    await kv.put('circle:' + code, JSON.stringify(C)); return { ok: true, fund: C.fund || null };
   }
   if (path === '/circle/photo' && req.method === 'POST') {
     const C = await load(code), m = auth(C, body.mid, body.tok), img = String(body.img || '');

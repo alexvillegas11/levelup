@@ -1918,6 +1918,21 @@ body:not(.on-friends) #friends .wph{position:relative!important}
 .frru{margin:22px 0 0;border-radius:16px;background:#f6f7f9;padding:14px 16px}.frru h4{margin:0 0 8px;font:600 14px var(--f)}
 .frru div{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font:400 13px var(--f);color:#3a3f4a}.frru div span{display:flex;align-items:center;gap:7px}.frru svg{width:15px;height:15px;color:#2b64f1}.frru div b{font:600 13px var(--f)}
 .frru p{margin:8px 0 0;font:400 12px/1.4 var(--f);color:#8a909b}
+.fdc{border-radius:20px;padding:16px;margin:0 0 14px;background:linear-gradient(135deg,#fff0f4,#fff6dd);border:1px solid #f6dbe3}
+.fdh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.fdh small{display:block;font:500 12px var(--f);color:#9a6b7a}.fdh b{display:block;font:700 16px var(--f);color:#2a1620;margin-top:1px}
+.fdh button{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.75);color:#2a1620;display:grid;place-items:center}
+.fdt{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}.fdt b{font:700 36px/1 var(--f);color:#2a1620;letter-spacing:-.5px}.fdt span{font:500 12.5px var(--f);color:#9a6b7a}
+.fdbar{height:6px;border-radius:3px;background:rgba(42,22,32,.08);overflow:hidden;margin:10px 0 12px}.fdbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ff7aa2,#f5b800)}
+.fdr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(42,22,32,.07)}.fdr .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 13px var(--f);font-style:normal;overflow:hidden}.fdr .av img{width:100%;height:100%;object-fit:cover}
+.fdr div{flex:1;min-width:0}.fdr div b{display:block;font:600 13.5px var(--f);color:#2a1620}.fdr div span{font:500 11.5px var(--f);color:#8a7380}.fdr div span em{font-style:normal;color:#d0466f}.fdr div span i{font-style:normal;color:#14a37f}
+.fdr>strong{font:700 15px var(--f);color:#2a1620}
+.fdn{font:400 11.5px/1.4 var(--f);color:#9a6b7a;margin:8px 0 0}
+.fddone{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#fff;font:600 13.5px var(--f);color:#d0466f;text-align:center}
+.fdnew{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:18px;padding:14px;margin:0 0 14px;border:1.5px dashed #f2b9cb;background:#fff7fa;color:#2a1620;font-family:var(--f)}
+.fdnew i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff7aa2,#f5b800);color:#fff;font:700 18px var(--f);font-style:normal}
+.fdnew span{display:flex;flex-direction:column}.fdnew b{font:600 14.5px var(--f)}.fdnew small{font:400 12px/1.35 var(--f);color:#8a7380;margin-top:2px}
+.fdf label{display:block;font:600 12.5px var(--f);color:#4b5160;margin:0 0 12px}.fdf input,.fdf select{display:block;width:100%;box-sizing:border-box;margin-top:5px;height:44px;border:1px solid #e3e5ea;border-radius:12px;padding:0 13px;font:500 15px var(--f);color:#111;background:#fafafa;-webkit-appearance:none;appearance:none}
+.fdf .two{display:flex;gap:10px}.fdf .two label{flex:1}.fdf p{font:400 12.5px/1.45 var(--f);color:#6b7280;margin:0 0 14px}
 .frsh{display:flex;flex-direction:column;gap:8px}.frsh button{height:48px;border:1px solid #eceef1;border-radius:14px;background:#fff;font:500 15px var(--f);color:#111;cursor:pointer}.frsh button.dg{color:#d23c2c}
 
 .obr{border:0;border-top:1px solid #e5e7eb;margin:26px 0 22px}
@@ -3697,9 +3712,10 @@ const cirSet=v=>{try{v?localStorage.setItem('lu_circle',JSON.stringify(v)):local
 const cirJoinCode=()=>{try{return localStorage.getItem('lu_join')||''}catch(_){return ''}};
 (()=>{try{const j=new URLSearchParams(location.search).get('join');if(j){localStorage.setItem('lu_join',j.toUpperCase().slice(0,8));history.replaceState(null,'',location.pathname+'#friends')}}catch(_){}})();
 async function cirCall(path,body){let r;try{r=await fetch(CIR_API()+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})}catch(_){throw new Error('Could not reach the server. Check your connection.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong.');return j}
+function frIsRest(d){try{return isIgnite()&&igRest().includes(parseD(d).getDay())}catch(_){return false}}
 function cirMe(d){const dd=dayData(d),wa=Math.max((waterDoc(d)||{}).oz||0,(hkDay(d)||{}).water||0);return{date:d,w:dd.workout?1:0,wa:Math.round(wa),wg:waterGoal(),st:Math.round(dd.steps||0),sg:10000,mi:+(dd.runMi||0).toFixed(2)}}
 let CIR_SIG='',CIR_T=null;
-function cirPush(now){const c=cirGet();if(!c)return;clearTimeout(CIR_T);CIR_T=setTimeout(async()=>{let days;try{days=[today(),daysAgo(1)].map(cirMe)}catch(_){return}const sig=JSON.stringify(days);if(sig===CIR_SIG)return;try{await cirCall('/circle/score',{code:c.code,mid:c.mid,tok:c.tok,days});CIR_SIG=sig;if(FR.data)cirLoad()}catch(_){}cirPushPic()},now?0:2500)}
+function cirPush(now){const c=cirGet();if(!c)return;clearTimeout(CIR_T);CIR_T=setTimeout(async()=>{let days;try{days=Array.from({length:7},(_,k)=>daysAgo(k)).map(cirMe)}catch(_){return}const sig=JSON.stringify(days);if(sig===CIR_SIG)return;try{await cirCall('/circle/score',{code:c.code,mid:c.mid,tok:c.tok,days});CIR_SIG=sig;if(FR.data)cirLoad()}catch(_){}cirPushPic()},now?0:2500)}
 const cirPts=s=>s?(s.p!=null?s.p:Math.round((s.w?100:0)+50*Math.min(1,(s.wa||0)/(s.wg||64))+50*Math.min(1,(s.st||0)/(s.sg||10000))+((s.mi||0)>=1?50:0))):0;
 const FR={tab:'today',data:null,err:'',at:0,busy:false,info:null,me:null,cn:'',jc:''};let FR_IV=null;
 async function cirLoad(){const c=cirGet();if(!c)return;try{FR.data=await cirCall(`/circle/board?code=${c.code}&mid=${c.mid}&tok=${c.tok}`);FR.err='';FR.at=Date.now()}catch(e){FR.err=e.message;if(/not in this circle|not found/i.test(e.message)){cirSet(null);FR.data=null}}renderFriends()}
@@ -3748,6 +3764,7 @@ function renderFriends(){const el=$('#frWrap');if(!el)return;let c=cirGet();cons
   el.innerHTML=`<div class="frp"><div class="wph"><h2>Friends</h2><span class="frhb"><button type="button" id="frShare" aria-label="Invite friends">${FRI.share}</button><button type="button" id="frMore" aria-label="Circle options">${FRI.more}</button></span></div>
    ${demo?`<div class="frdemo"><span><b>Preview.</b> ${esc(FRSAMPLE)} is a sample friend so you can see how your circle will look.</span><button type="button" id="frDemoOff">${c.demo?'Exit preview':'Remove'}</button></div>`:''}
    <div class="frc"><div><small>Your circle</small><b>${esc(D?D.name:c.name)}</b><span>${D?D.members.length:'—'} ${D&&D.members.length===1?'member':'members'} · Code ${esc(c.code)}</span></div><button type="button" id="frInv">Invite</button></div>
+   ${D?fundCard(c,D,P):''}
    <div class="pseg frseg">${[['today','Today'],['week','This Week'],['all','All Time']].map(t=>`<button type="button" data-frt="${t[0]}" aria-pressed="${FR.tab===t[0]}">${t[1]}</button>`).join('')}</div>
    ${mine&&rows.length>1?`<p class="frme">You're <b>${mine.rk===1?'in 1st':'#'+mine.rk}</b> ${FR.tab==='today'?'today':FR.tab==='week'?'this week':'overall'} with <b>${fmt(mine.pts)} pts</b>${mine.rk>1?` · ${fmt(rows[0].pts-mine.pts)} behind ${esc(rows[0].m.name)}`:rows[1]?` · ${fmt(mine.pts-rows[1].pts)} ahead`:''}</p>`:''}
    ${FR.err&&!D?`<p class="frerr">${esc(FR.err)}</p>`:''}
@@ -3778,9 +3795,48 @@ async function cirPushPic(){const c=cirGet();if(!c)return;const P=items.find(i=>
   if(sig===saved||sig===CIR_PICSIG)return;CIR_PICSIG=sig;
   let img='';if(a){try{const im=new Image();im.src=a;await im.decode();const S=128,cv=document.createElement('canvas');cv.width=cv.height=S;const k=Math.min(im.naturalWidth,im.naturalHeight);cv.getContext('2d').drawImage(im,(im.naturalWidth-k)/2,(im.naturalHeight-k)/2,k,k,0,0,S,S);img=cv.toDataURL('image/jpeg',.8)}catch(_){return}}
   try{await cirCall('/circle/photo',{code:c.code,mid:c.mid,tok:c.tok,img});try{localStorage.setItem('lu_cirpic',sig)}catch(_){}if(FR.data)cirLoad()}catch(_){}}
+/* ===== shared fund: $ per workout + $ per missed day, saved up for a date (tracking only; no money moves in the app) ===== */
+const FDKEY=c=>'lu_fund_'+c.code;
+const fdMoney=n=>'$'+(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function fundGet(c,D){if(D&&D.fund)return D.fund;let L=null,raw=null;try{raw=localStorage.getItem(FDKEY(c));L=JSON.parse(raw)}catch(_){}if(raw==='null'||raw==='0')return null;
+  if(!L&&c.demo)L={name:'Date Fund',start:daysAgo(20),end:addDays(daysAgo(20),90),done:1,miss:5};return L}
+function fundCalc(F,members,c){const t=today(),rows=[];let total=0;
+  for(const m of members){let dn=0,ms=0,rs=0,pend=false;const me=m.mid===c.mid,j=m.joined?ymd(new Date(m.joined)):F.start,stop=F.end<t?F.end:t;
+    for(let ds=F.start>j?F.start:j;ds<=stop;ds=addDays(ds,1)){let x=me?null:m.days[ds];if(me){try{x=cirMe(ds)}catch(_){x=m.days[ds]}}
+      if(x&&x.w)dn++;else if(x&&x.r)rs++;else if(ds<t)ms++;else pend=true}
+    const amt=dn*F.done+ms*F.miss;total+=amt;rows.push({m,dn,ms,rs,pend,amt})}
+  return{total,rows:rows.sort((a,b)=>b.amt-a.amt)}}
+function fundCard(c,D,P){const F=fundGet(c,D);
+  if(!F)return`<button type="button" class="fdnew" id="fdNew"><i>$</i><span><b>Start a Date Fund</b><small>Add $1 for every workout and $5 for every missed day. Spend it on a date when it ends.</small></span></button>`;
+  const{total,rows}=fundCalc(F,D.members,c),t=today(),len=Math.round((parseD(F.end)-parseD(F.start))/864e5)+1,
+    dn=Math.max(0,Math.min(len,Math.round((parseD(t)-parseD(F.start))/864e5)+1)),over=t>F.end,soon=t<F.start;
+  return`<div class="fdc"><div class="fdh"><div><small>${soon?'Starts '+esc(fmtD(F.start)):over?'Ended '+esc(fmtD(F.end)):`Day ${dn} of ${len} · ends ${esc(fmtD(F.end))}`}</small><b>${esc(F.name||'Date Fund')}</b></div><button type="button" id="fdMore" aria-label="Fund options">${FRI.more}</button></div>
+   <div class="fdt"><b>${fdMoney(total)}</b><span>${over?'saved for your date':'in the pot so far'}</span></div>
+   <div class="fdbar"><i style="width:${Math.round(100*dn/len)}%"></i></div>
+   ${over?`<div class="fddone">Time to plan your date!</div>`:''}
+   ${rows.map(r=>`<div class="fdr"><i class="av" style="background:${r.m.sample?'#14a37f':avc(r.m.mid)}">${frPic(r.m,c,P)}</i><div><b>${esc(r.m.mid===c.mid?'You':r.m.name)}</b><span><i>${r.dn} workout${r.dn===1?'':'s'}</i> · <em>${r.ms} missed</em>${r.rs?` · ${r.rs} rest`:''}</span></div><strong>${fdMoney(r.amt)}</strong></div>`).join('')}
+   <p class="fdn">${fdMoney(F.done)} per workout · ${fdMoney(F.miss)} per missed day${D.members.some(m=>m.mid===c.mid)&&isIgnite()?' · plan rest days are free':''}. Valor keeps the count; move the money into your shared savings yourselves.</p></div>`}
+function fundSheet(c,F){const nw=!F,f=F||{name:'Date Fund',start:today(),end:addDays(today(),90),done:1,miss:5};
+  const mo=Math.round((parseD(f.end)-parseD(f.start))/864e5/30.4)||3;
+  openSheetHTML(nw?'Start a Date Fund':'Edit fund',`<div class="fdf"><p>Every workout adds money to the pot, and every missed day adds more. When it ends, use it for any date you want.</p>
+   <label>Name<input id="fdName" maxlength="30" value="${esc(f.name)}"></label>
+   <div class="two"><label>$ per workout<input id="fdDone" type="number" inputmode="decimal" min="0" step="0.5" value="${f.done}"></label><label>$ per missed day<input id="fdMiss" type="number" inputmode="decimal" min="0" step="0.5" value="${f.miss}"></label></div>
+   <div class="two"><label>Start<input id="fdStart" type="date" value="${esc(f.start)}"></label><label>Length<select id="fdLen">${[1,2,3,4,6,12].map(m=>`<option value="${m}"${m===mo?' selected':''}>${m} month${m>1?'s':''}</option>`).join('')}</select></label></div>
+   <button type="button" class="frbtn" id="fdSave">${nw?'Start fund':'Save'}</button></div>`);
+  $('#fdSave').onclick=async()=>{const st=$('#fdStart').value||today(),m=+$('#fdLen').value||3,e=parseD(st);e.setMonth(e.getMonth()+m);e.setDate(e.getDate()-1);
+    const fund={name:($('#fdName').value||'').trim()||'Date Fund',start:st,end:ymd(e),done:Math.max(0,+$('#fdDone').value||0),miss:Math.max(0,+$('#fdMiss').value||0)};
+    await fundSave(c,fund);closeSheet()}}
+async function fundSave(c,fund){const k=FDKEY(c);
+  if(!c.demo){try{const r=await cirCall('/circle/fund',{code:c.code,mid:c.mid,tok:c.tok,fund});try{localStorage.removeItem(k)}catch(_){}if(FR.data)FR.data.fund=r.fund||null;renderFriends();cirLoad();toast(fund?'Fund saved':'Fund ended');return}
+    catch(er){if(!/Unknown circle request/i.test(er.message)){toast(er.message);return}toast('Saved on this phone only. Update your Cloudflare worker so your circle sees it too.')}}
+  try{localStorage.setItem(k,fund?JSON.stringify(fund):'null')}catch(_){}renderFriends()}
+function fundCtx(){let c=cirGet();const P=items.find(i=>i.id==='profile')||{};if(!c&&FRDEMO())c={code:'SAMPLE',name:(P.name?P.name+'’s':'My')+' Circle',mid:'_me',demo:1};return c}
 const frRules=()=>`<div class="frru"><h4>How points work</h4><div><span>${FRI.w}Workout done</span><b>100</b></div><div><span>${FRI.wa}Water goal (partial counts)</span><b>50</b></div><div><span>${FRI.st}10,000 steps (partial counts)</span><b>50</b></div><div><span>${FRI.mi}Run 1 mile</span><b>50</b></div><p>Up to 250 points a day. Your numbers sync by themselves whenever you open the app.</p></div>`;
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#frWrap')&&!t.closest('[data-frx]'))return;
   const tb=t.closest('[data-frt]');if(tb){FR.tab=tb.dataset.frt;renderFriends();return}
+  if(t.closest('#fdNew')){const c=fundCtx();if(c)fundSheet(c,null);return}
+  if(t.closest('#fdMore')){const c=fundCtx();if(!c)return;const F=fundGet(c,FR.data);openSheetHTML('Fund options',`<div class="frsh"><button type="button" id="fdEd">Edit fund</button><button type="button" id="fdEnd" class="dg">End fund</button></div>`);
+    $('#fdEd').onclick=()=>fundSheet(c,F);$('#fdEnd').onclick=async()=>{if(!confirm('End this fund? The running total will be cleared.'))return;await fundSave(c,null);closeSheet()};return}
   if(t.closest('#frDemoOff')){try{localStorage.setItem('lu_frdemo','0')}catch(_){}renderFriends();return}
   if(t.closest('#frDemoOn')){try{localStorage.setItem('lu_frdemo','1')}catch(_){}renderFriends();return}
   if(!cirGet()&&(t.closest('#frShare')||t.closest('#frInv')||t.closest('#frMore')||t.closest('#frRef'))){toast('This is a preview. Exit it to set up your circle.');return}
