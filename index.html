@@ -2591,6 +2591,11 @@ Object.assign(EX,{
  scissors:{n:'Scissors',k:'bw',eq:[],g:'core',m:['lower abs','hip flexors'],an:'deadbug'},
  heeltap:{n:'Heel taps',k:'bw',eq:[],g:'core',m:['obliques'],an:'deadbug'},
  spdip:{n:'Side Plank Dips',k:'bw',eq:[],g:'core',m:['obliques'],an:'plank'},
+ renrow:{n:'Renegade Rows',k:'db',comp:1,eq:['db'],g:'hpull',m:['upper lats','lower lats','rhomboids','upper abs'],an:'row'},
+ pushpd:{n:'Incline Pushups + Individual Lat Pulldown',k:'cable',eq:['cable','bench'],g:'vpull',m:['upper lats','middle chest','triceps'],an:'pulldown'},
+ dbhammer:{n:'Dumbbell Hammer Curls',k:'db',eq:['db'],g:'bi',m:['biceps','outer forearm'],an:'curl'},
+ xcabtri:{n:'Cross-Body Cable Tricep Extensions',k:'cable',eq:['cable'],g:'tri',m:['triceps'],an:'pushdown'},
+ tmwalk:{n:'Incline Treadmill Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  incwalk:{n:'Incline Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  shcurl:{n:'Seated Dumbbell Hammer Curls',k:'db',eq:['db'],g:'bi',m:['biceps','outer forearm'],an:'curl'},
  ezcurl:{n:'EZ Bar Curls',k:'bar',eq:['bar'],g:'bi',m:['biceps'],an:'curl'},
@@ -4291,7 +4296,7 @@ $('#eqRow').addEventListener('click',async e=>{if(!col)return;const c=JSON.parse
 /* ===== Week page: today's workout, one exercise at a time ===== */
 const WF={idx:null,date:null,left:0,total:0,iv:null,run:false};
 const wfDoc=()=>items.find(i=>i.id==='wf_'+today())||{kind:'wf',date:today(),done:[],sets:{}};
-function wfSteps(){if(WPDS)return stepsFor(WPDS);
+function wfSteps(){if(WPDS)return stepsFor(WPDS);if(isIgnite()&&igHasEx(today()))return igSteps(today());
   const dow=dayIdx(),n=Math.max(1,dayNum()||1),D0=DAYS[dow],rp=runPlan(n,dow),QK=!!wfDoc().quick,D=QK?{...D0,name:'Home quick workout',min:20,type:'Strength'}:D0,L=QK?quickList():sessionList(dow,n),st=[];
   if(rp.main)st.push({id:'run',t:'Run',rx:rp.main,demo:'run'});
   L.forEach(x=>st.push({id:x.id,t:EX[x.id].n,rx:x.txt,x,demo:x.id}));
@@ -5777,6 +5782,7 @@ function openWO(ds){const p0=prog();if(!ds&&p0&&p0.start&&p0.start>today())ds=p0
    <div class="woloc" role="group" aria-label="Where are you training?">${[['gym','Gym','<path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>'],['home','Home','<path d="M4 11 12 4l8 7M6 9.5V20h4.5v-5h3v5H18V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>']].map(([v,l,ic])=>`<button type="button" data-loc="${v}" aria-pressed="${(atHome()?'home':'gym')===v}"><svg viewBox="0 0 24 24" width="18" height="18">${ic}</svg>${l}</button>`).join('')}</div>${atHome()?`<p class="wolocn">${homeEq().size?'Using your home equipment. <button type="button" class="wolocb" data-homeeq>Edit</button>':'No equipment needed. <button type="button" class="wolocb" data-homeeq>Add your equipment</button>'}</p>`:''}<div class="wohr2"></div><h3>Workout Circuit</h3>
    <div class="wotl2">${st.map((x,q)=>{const M=stepMeta(x),r=restFor(x)||(x.id==='run'||x.id==='mob'?0:0);return`<div class="ex${done.has(x.id)?' d':''}"><div class="exl">Exercise ${q+1}</div><div class="row" data-wo="${q}"><div class="th${exVid(x)?' vd':exImg(x)?' im':''}">${exVid(x)?(exVid(x).thumb?`<img src="${exVid(x).thumb}" alt="">`:`<video src="${exVid(x).url}#t=0.5" muted playsinline preload="metadata"></video>`):exImg(x)?`<img src="${exImg(x)}" alt="">`:`<svg viewBox="0 0 24 24">${icOf(x)}</svg><em>3D demo</em>`}</div><div class="tx"><small>${esc(muscleOf(x))}</small><b>${esc(x.t)}</b><span>${meta(x,M)}</span></div></div>${(r||x.x?.fx)?`<div class="rest"><i>${mmss2(r)}</i><div><b>Rest</b><span>${mmss2(r)} ${r>=60?'minutes':'seconds'}</span></div></div>`:'<div class="rest none"></div>'}</div>`}).join('')}</div></div></div>
    <div class="wobot">${pre?`<button class="obnext prev" type="button" disabled>Starts ${esc(fmtD(ds))}</button>`:ds?`<button class="obnext prev" type="button" disabled>Past workout · ${esc(fmtD(ds))}</button>`:`${tip?'<div class="wotip">Tap here to start your workout!</div>':''}<button class="obnext" type="button" id="woGo">${done.size>=st.length?'Go through it again':done.size?'Continue workout':'Start workout'}</button>`}</div>`;
+  if(isIgnite()){const dsx=ds||today(),I=igDay(dsx),h=el.querySelector('.wohd2 h2'),pp=el.querySelector('.wohd2 p'),tr=el.querySelector('.wotr'),lc=el.querySelector('.woloc'),ln=el.querySelector('.wolocn');if(h)h.textContent=`Day ${I.n}: ${D.name}`;if(pp)pp.innerHTML=`<span>Week ${I.wk}</span><i>•</i><span>Day ${I.n}</span><i>•</i><b>Kimya\u2019s Ignite Challenge</b>`;if(tr)tr.innerHTML='<span class="wota"><span>K</span></span><b>Kimya</b><em>Valor Trainer</em>';if(lc)lc.remove();if(ln)ln.remove();const sb=el.querySelectorAll('.wost2 b');if(sb.length>1&&I.ex){sb[0].textContent=I.ex;sb[1].textContent=I.sets}}
   el.hidden=false;const sc=$('#woSc');sc.scrollTop=0;sc.onscroll=()=>el.classList.toggle('scr',sc.scrollTop>150)}
 $('#wo').addEventListener('click',e=>{const t=e.target.closest('#woX,#woM,#woGo,[data-wo]');if(!t)return;
   if(t.id==='woX')$('#wo').hidden=true;else if(t.id==='woM')openTool('eqRow','Training at');else if(t.id==='woGo'){try{localStorage.setItem('lu_wotip','1')}catch(_){}openWP()}else{const q=+t.dataset.wo;if(WODS&&WODS<today()){const{st}=stepsFor(WODS);if(st[q])openExInfo(st[q],null);return}openWP(q,WODS&&WODS>today()?WODS:null)}});
@@ -5975,7 +5981,7 @@ function openCI(){const el=$('#ci'),D=DAYS[dayIdx()],P=items.find(i=>i.id==='pro
 
 
 /* ===== steps for any day (schedule previews) ===== */
-function stepsFor(ds){const dow=dayIdx(ds),n=Math.max(1,dayNum(ds)||1),D=DAYS[dow],rp=runPlan(n,dow),L=sessionList(dow,n,ds),st=[];
+function stepsFor(ds){if(isIgnite()&&igHasEx(ds))return igSteps(ds);const dow=dayIdx(ds),n=Math.max(1,dayNum(ds)||1),D=DAYS[dow],rp=runPlan(n,dow),L=sessionList(dow,n,ds),st=[];
   if(rp.main)st.push({id:'run',t:'Run',rx:rp.main,demo:'run'});
   L.forEach(x=>st.push({id:x.id,t:EX[x.id].n,rx:x.txt,x,demo:x.id}));
   if(D.type==='Walk')st.push({id:'mob',t:'Mobility',rx:'15 min: hips, hamstrings, shoulders'});return{st,D,dow,n,L}}
@@ -6121,6 +6127,13 @@ function igPatch(el){const st=schStart(),pre=today()<st,ds=pre?st:today(),I=igDa
   if(pg)pg.innerHTML=`Progress<i><b style="width:${Math.round(n/84*100)}%"></b></i><em>Day ${n}/84</em>`;if(m)requestAnimationFrame(()=>{m.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(m).fontSize);while(m.scrollWidth>m.clientWidth+1&&f>11){f-=.5;m.style.setProperty('font-size',f+'px','important')}})}
 function openIgDay(ds){const I=igDay(ds);if(I.out||I.rest)return;
   openSheetHTML('',`<div class="igd"><div class="igp" style="background-image:url(${I.img})"></div><small>Week ${I.wk} \u2022 Day ${I.n} \u2022 ${esc(parseD(ds).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))}</small><h3>${esc(I.t)}</h3><p class="igs">${I.ex} Exercises<i class="sdot">\u2022</i>${I.sets} Sets</p><p class="muted">Kimya\u2019s exercises for this workout are being added. They\u2019ll show up here once they\u2019re in.</p></div>`)}
+/* Ignite exercises per workout (index into IGW): [exercise id, sets, reps or seconds, muscle label, rest seconds, 't' for timed] */
+const IGEX={0:[['incdb',3,12,'Chest',75],['renrow',3,10,'Lats',60],['cfront',3,15,'Shoulders',60],['pushpd',3,12,'Superset',90],['dbhammer',3,15,'Biceps',60],['xcabtri',3,15,'Triceps',60],['tmwalk',1,1200,'Cardio',0,'t']]};
+function igWIdx(ds){const st=schStart(),n=Math.round((parseD(ds)-parseD(st))/864e5)+1,R=igRest();if(n<1||n>84||R.includes(parseD(ds).getDay()))return -1;let w=0;for(let k=1;k<n;k++){const d=parseD(st);d.setDate(d.getDate()+k-1);if(!R.includes(d.getDay()))w++}return w}
+function igHasEx(ds){return !!IGEX[igWIdx(ds)]}
+function igSteps(ds){const w=igWIdx(ds),I=igDay(ds),L=(IGEX[w]||[]).map(([id,sets,reps,lab,rest,tm])=>{const kind=tm==='t'?'time':EX[id].k==='bw'?'bw':'load';return{id,orig:id,kind,sets,lo:reps,hi:reps,target:reps,lab,rest,fx:1,txt:`${sets} × ${reps}`}}),
+  W=IGW[w]||['Workout',0,0],D={d:W[0],name:W[0],type:'Strength',min:75,ex:L.map(x=>x.id),P:[],S:[]};
+  return{st:L.map(x=>({id:x.id,t:EX[x.id].n,rx:x.txt,x,demo:x.id})),D,dow:0,n:I.n,L}}
 function igSch(){const el=$('#sch'),st=schStart();SCH.wk=Math.min(12,Math.max(1,SCH.wk||1));const scY=(el.querySelector('.schm')||{}).scrollTop||0;let body='';
   if(SCH.tab==='w'){body=`<div class="wkch" id="schW">${Array.from({length:12},(_,q)=>`<button type="button" data-sw="${q+1}" aria-pressed="${SCH.wk===q+1}">Week ${q+1}</button>`).join('')}</div>`;
     for(let k=0;k<7;k++){const i=(SCH.wk-1)*7+k+1,d=parseD(st);d.setDate(d.getDate()+i-1);const ds=ymd(d),I=igDay(ds),dl=`DAY ${i}<i></i>${esc(d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+d.toLocaleDateString('en-US',{weekday:'long'}))}`,tag=ds===today()?'<em>Today</em>':'';
@@ -6133,7 +6146,7 @@ function igSch(){const el=$('#sch'),st=schStart();SCH.wk=Math.min(12,Math.max(1,
    <div class="schm"><div class="schh igh"><small>Full program schedule</small><h2>Ignite</h2></div><div class="seg2"><button type="button" data-st="w" aria-pressed="${SCH.tab==='w'}">Workouts</button><button type="button" data-st="o" aria-pressed="${SCH.tab==='o'}">Overview</button></div>${body}</div>`;
   const m=el.querySelector('.schm');if(m&&schRender.keep)m.scrollTop=scY;
   const w=el.querySelector('[data-sw][aria-pressed=true]');if(w&&!schRender.keep){const c=w.parentElement;c.scrollLeft=Math.max(0,w.offsetLeft-(c.clientWidth-w.offsetWidth)/2)}}
-document.addEventListener('click',e=>{const t=e.target.closest('#sch [data-ig],#hGo[data-ig]');if(!t)return;e.stopImmediatePropagation();openIgDay(t.dataset.ig)},true);
+document.addEventListener('click',e=>{const t=e.target.closest('#sch [data-ig],#hGo[data-ig]');if(!t)return;e.stopImmediatePropagation();const ds=t.dataset.ig;if(igHasEx(ds))openWO(ds===today()?null:ds);else openIgDay(ds)},true);
 
 /* ===== swap today's workout for another from the week ===== */
 function openDaySwap(ds){const cur=dayIdx(ds),nat=baseIdx(ds),done=(wfDoc().done||[]).length;
