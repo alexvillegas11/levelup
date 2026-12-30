@@ -6227,8 +6227,12 @@ const IGEX={0:[['incdb',3,12,'Chest',75],['renrow',3,10,'Lats',60],['cfront',3,1
  50:[['igrdl',3,15,'Hamstrings',90],['goodm',3,12,'Hamstrings',75],['lyhcurl',3,12,'Hamstrings',60],['hipabd',3,15,'Glutes',75],['cabkick',3,12,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']],
  51:[['bbbench',3,10,'Chest',90],['latpd1',3,10,'Lats',75],['slatr',3,15,'Shoulders',60],['ropepd',3,15,'Triceps',0,'','a'],['dbhammer',3,12,'Biceps',75,'','b'],['kneepush',3,15,'Chest',60],['tmwalk',1,1200,'Cardio',0,'t']],
  52:[['igbsq',3,10,'Quads',90],['bbthrust',3,15,'Glutes',90],['slegext',3,15,'Quads',75],['dbstep',3,10,'Quads',60],['bbridge',3,15,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']],
- 53:[['igplank',3,75,'Abs',45,'t'],['iglegr',3,15,'Abs',45],['rtwist',3,45,'Obliques',45,'t'],['flutter',3,30,'Abs',45,'t'],['tmwalk',1,1800,'Cardio',0,'t']]};
-const IGMIN={15:60,16:60,17:60,36:70,37:70,38:50,45:70,47:70,50:70,51:70,52:70};
+ 53:[['igplank',3,75,'Abs',45,'t'],['iglegr',3,15,'Abs',45],['rtwist',3,45,'Obliques',45,'t'],['flutter',3,30,'Abs',45,'t'],['tmwalk',1,1800,'Cardio',0,'t']],
+ 54:[['hegoblet',3,15,'Quads',90],['cabkick',3,15,'Glutes',75],['lyhcurl',3,12,'Hamstrings',60],['renrow',3,10,'Lats',0,'','a'],['cflym',3,15,'Chest',90,'','b'],['cfront',3,15,'Shoulders',60],['tmwalk',1,1200,'Cardio',0,'t']],
+ 55:[['bbrdl',3,12,'Hamstrings',0,'','a'],['bsumo',3,10,'Glutes',90,'','b'],['bbthrust',3,12,'Glutes',75],['lyhcurl',3,15,'Hamstrings',75],['dbsumodl',3,12,'Glutes',75],['bbridge',3,15,'Glutes',60],['stairm',1,1200,'Cardio',0,'t']],
+ 56:[['latpd1',3,10,'Lats',0,'','a'],['incpush',3,10,'Chest',90,'','b'],['slatr',3,15,'Shoulders',60],['kneepush',3,15,'Chest',75],['rsfly',3,15,'Shoulders',75],['xcabtri',3,15,'Triceps',0,'','a'],['ezcurl',3,12,'Biceps',90,'','b'],['stairm',1,1200,'Cardio',0,'t']],
+ 57:[['bsumo',3,12,'Glutes',0,'','a'],['revlunge',3,8,'Quads',90,'','b'],['lslp',3,12,'Quads',75],['goodm',3,12,'Hamstrings',75],['dbstep',3,12,'Quads',75],['hipabd',3,15,'Glutes',75],['stairm',1,1200,'Cardio',0,'t']]};
+const IGMIN={15:60,16:60,17:60,36:70,37:70,38:50,45:70,47:70,50:70,51:70,52:70,55:70,56:70,57:70};
 function igWIdx(ds){const st=schStart(),n=Math.round((parseD(ds)-parseD(st))/864e5)+1,R=igRest();if(n<1||n>84||R.includes(parseD(ds).getDay()))return -1;let w=0;for(let k=1;k<n;k++){const d=parseD(st);d.setDate(d.getDate()+k-1);if(!R.includes(d.getDay()))w++}return w}
 function igHasEx(ds){return !!IGEX[igWIdx(ds)]}
 function igSteps(ds){const w=igWIdx(ds),I=igDay(ds),L=(IGEX[w]||[]).map(([id,sets,reps,lab,rest,tm,ss])=>{const kind=tm==='t'?'time':EX[id].k==='bw'?'bw':'load';return{id,orig:id,kind,sets,lo:reps,hi:reps,target:reps,lab,rest,fx:1,ss,txt:`${sets} × ${reps}`}}),
