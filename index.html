@@ -2609,6 +2609,12 @@ Object.assign(EX,{
  iglegr:{n:'Leg Raises',k:'bw',eq:[],g:'core',m:['lower abs','hip flexors'],an:'deadbug'},
  mbplank:{n:'Medicine Ball Plank',k:'time',eq:['ball'],g:'core',m:['upper abs','lower abs','obliques'],an:'plank'},
  flutter:{n:'Flutter Kicks',k:'bw',eq:[],g:'core',m:['lower abs','hip flexors'],an:'deadbug'},
+ lslp:{n:'Low Stance Leg Press',k:'cable',comp:1,lower:1,eq:['cable'],g:'squat',m:['quads','glute max'],an:'bwsquat'},
+ kbswing:{n:'Kettlebell Swings',k:'db',comp:1,lower:1,eq:['db'],g:'hinge',m:['glute max','hamstrings','lower back'],an:'dbrdl'},
+ dbsumodl:{n:'Dumbbell Sumo Deadlift',k:'db',comp:1,lower:1,eq:['db'],g:'hinge',m:['glute max','adductors','hamstrings'],an:'dbrdl'},
+ hlcfly:{n:'High to Low Cable Fly',k:'cable',eq:['cable'],g:'hpush',m:['lower chest','middle chest'],an:'dbbench'},
+ scrow:{n:'Seated Cable Row',k:'cable',comp:1,eq:['cable'],g:'hpull',m:['upper lats','lower lats','rhomboids'],an:'row'},
+ slatr:{n:'Seated Lateral Raise',k:'db',eq:['db','bench'],g:'side',m:['side delts'],an:'latr'},
  tmwalk:{n:'Incline Treadmill Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  incwalk:{n:'Incline Walk',k:'time',eq:[],g:'core',m:['calves','glute max','quads'],an:'plank'},
  shcurl:{n:'Seated Dumbbell Hammer Curls',k:'db',eq:['db'],g:'bi',m:['biceps','outer forearm'],an:'curl'},
@@ -6145,7 +6151,8 @@ function openIgDay(ds){const I=igDay(ds);if(I.out||I.rest)return;
 const IGEX={0:[['incdb',3,12,'Chest',75],['renrow',3,10,'Lats',60],['cfront',3,15,'Shoulders',60],['incpush',3,10,'Chest',0,'','a'],['latpd1',3,10,'Lats',90,'','b'],['dbhammer',3,15,'Biceps',60],['xcabtri',3,15,'Triceps',60],['tmwalk',1,1200,'Cardio',0,'t']],
  1:[['hegoblet',3,15,'Quads',75],['bbthrust',3,10,'Glutes',75],['slegext',3,15,'Quads',60],['cabkick',3,12,'Glutes',60],['bsumo',3,15,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']],
  2:[['igrdl',3,12,'Hamstrings',75],['hipabd',3,15,'Glutes',60],['bbridge',3,15,'Glutes',60],['lyhcurl',3,15,'Hamstrings',75],['cabkick',3,12,'Glutes',60],['tmwalk',1,1200,'Cardio',0,'t']],
- 3:[['iglegr',3,15,'Abs',60],['bicycle',3,30,'Abs',45,'t'],['mbplank',3,60,'Abs',60,'t'],['flutter',3,30,'Abs',60,'t'],['tmwalk',1,1800,'Cardio',0,'t']]};
+ 3:[['iglegr',3,15,'Abs',60],['bicycle',3,30,'Abs',45,'t'],['mbplank',3,60,'Abs',60,'t'],['flutter',3,30,'Abs',60,'t'],['tmwalk',1,1800,'Cardio',0,'t']],
+ 4:[['lslp',3,12,'Quads',75],['kbswing',3,20,'Glutes',75],['dbsumodl',3,12,'Glutes',60],['hlcfly',3,15,'Chest',60],['scrow',3,12,'Lats',60],['slatr',3,15,'Shoulders',60],['tmwalk',1,1200,'Cardio',0,'t']]};
 function igWIdx(ds){const st=schStart(),n=Math.round((parseD(ds)-parseD(st))/864e5)+1,R=igRest();if(n<1||n>84||R.includes(parseD(ds).getDay()))return -1;let w=0;for(let k=1;k<n;k++){const d=parseD(st);d.setDate(d.getDate()+k-1);if(!R.includes(d.getDay()))w++}return w}
 function igHasEx(ds){return !!IGEX[igWIdx(ds)]}
 function igSteps(ds){const w=igWIdx(ds),I=igDay(ds),L=(IGEX[w]||[]).map(([id,sets,reps,lab,rest,tm,ss])=>{const kind=tm==='t'?'time':EX[id].k==='bw'?'bw':'load';return{id,orig:id,kind,sets,lo:reps,hi:reps,target:reps,lab,rest,fx:1,ss,txt:`${sets} × ${reps}`}}),
