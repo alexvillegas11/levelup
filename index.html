@@ -1897,6 +1897,8 @@ body:not(.on-friends) #friends .wph{position:relative!important}
 .frl{display:flex;flex-direction:column;gap:8px}
 .frr{display:flex;align-items:center;gap:10px;border:1px solid #eef0f3;border-radius:16px;padding:10px 12px;background:#fff}
 .frr.me{border-color:#c9d7fd;background:#f6f8ff}
+.frdemo{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;margin:0 0 12px;background:#fff7e0;border:1px solid #f3dc8f;font:400 12.5px/1.4 var(--f);color:#5a4a12}.frdemo b{font-weight:600}.frdemo span{flex:1}.frdemo button{flex:none;border:0;border-radius:999px;padding:7px 12px;background:#0e1525;color:#fff;font:600 12px var(--f)}
+.frr .nm em.smp{color:#9a6b00;background:#fff1c7}
 .frr .rk{flex:none;width:20px;text-align:center;font:600 14px var(--f);font-style:normal;color:#8a909b}.frr .rk.r1{color:#d9a400}.frr .rk.r2{color:#8c96a3}.frr .rk.r3{color:#b8733a}
 .frr .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 15px var(--f);font-style:normal}
 .frr .nm{flex:1;min-width:0}.frr .nm>b{display:block;font:600 14.5px var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frr .nm em{font:600 10.5px var(--f);font-style:normal;color:#2b64f1;background:#e6edff;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:2px}
@@ -3705,7 +3707,8 @@ const FRI={w:'<svg viewBox="0 0 24 24"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M2
 const isStandalone=()=>!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
 function cirInvite(){const c=cirGet();if(!c)return;const url=CIR_HOME+'?join='+c.code,text=`Join my Valor circle "${c.name}" and compete with me every day. Code: ${c.code}`;
   if(navigator.share)navigator.share({title:'Join my Valor circle',text,url}).catch(()=>{});else{try{navigator.clipboard.writeText(text+'\n'+url);toast('Invite link copied')}catch(_){toast(url)}}}
-function renderFriends(){const el=$('#frWrap');if(!el)return;const c=cirGet(),P=items.find(i=>i.id==='profile')||{},myName=esc(FR.me!=null?FR.me:(P.name||''));
+function renderFriends(){const el=$('#frWrap');if(!el)return;let c=cirGet();const P=items.find(i=>i.id==='profile')||{},myName=esc(FR.me!=null?FR.me:(P.name||'')),demo=FRDEMO();
+  if(!c&&demo&&!cirJoinCode())c={code:'SAMPLE',name:(P.name?P.name+'’s':'My')+' Circle',mid:'_me',demo:1};
   if(!c){const jc=cirJoinCode();
     if(jc){if(!FR.info||FR.info.code!==jc){FR.info={code:jc};cirCall('/circle/info?code='+jc).then(r=>{FR.info=r;renderFriends()}).catch(e=>{FR.info={code:jc,err:e.message};renderFriends()})}
       const I=FR.info;el.innerHTML=`<div class="frp"><div class="wph"><h2>Friends</h2></div>
@@ -3723,8 +3726,9 @@ function renderFriends(){const el=$('#frWrap');if(!el)return;const c=cirGet(),P=
     <button class="frbtn" id="frCreate" type="button"${FR.busy?' disabled':''}>Create circle</button>
     <div class="fror"><span>or join one</span></div>
     <div class="frjoin"><input id="frCode" value="${esc(FR.jc)}" maxlength="8" placeholder="Invite code" autocapitalize="characters" autocorrect="off"><button type="button" id="frJoin"${FR.busy?' disabled':''}>Join</button></div></div>
+    <button class="frlink" id="frDemoOn" type="button">Preview what a circle looks like</button>
     ${frRules()}</div>`;return}
-  const D=FR.data,td=today(),wk=Array.from({length:7},(_,k)=>daysAgo(k));
+  const D=frDemoData(c,FR.data,demo,P),td=today(),wk=Array.from({length:7},(_,k)=>daysAgo(k));
   const rows=(D?D.members:[]).map(m=>{const t=m.days[td]||null;let pts=0,sub='';
     if(FR.tab==='today'){pts=cirPts(t);const s=t||{};sub=`<span class="${s.w?'on':''}">${FRI.w}${s.w?'Done':'—'}</span><span class="${s.wa>=s.wg&&s.wg?'on':''}">${FRI.wa}${s.wa?Math.round(s.wa)+' oz':'0 oz'}</span><span class="${s.st>=(s.sg||10000)?'on':''}">${FRI.st}${fmtK(s.st||0)}</span><span class="${s.mi>=1?'on':''}">${FRI.mi}${(s.mi||0).toFixed(1)} mi</span>`}
     else{const ds=FR.tab==='week'?wk:Object.keys(m.days);let w=0,g=0;for(const d of ds){const x=m.days[d];if(!x)continue;pts+=cirPts(x);w+=x.w?1:0;g+=(x.wa>=x.wg?1:0)+(x.st>=(x.sg||10000)?1:0)+(x.mi>=1?1:0)}
@@ -3733,17 +3737,31 @@ function renderFriends(){const el=$('#frWrap');if(!el)return;const c=cirGet(),P=
   let rk=0,prev=null;rows.forEach((r,k)=>{if(r.pts!==prev){rk=k+1;prev=r.pts}r.rk=rk});
   const mine=rows.find(r=>r.m.mid===c.mid);
   el.innerHTML=`<div class="frp"><div class="wph"><h2>Friends</h2><span class="frhb"><button type="button" id="frShare" aria-label="Invite friends">${FRI.share}</button><button type="button" id="frMore" aria-label="Circle options">${FRI.more}</button></span></div>
+   ${demo?`<div class="frdemo"><span><b>Preview.</b> ${esc(FRSAMPLE)} is a sample friend so you can see how your circle will look.</span><button type="button" id="frDemoOff">${c.demo?'Exit preview':'Remove'}</button></div>`:''}
    <div class="frc"><div><small>Your circle</small><b>${esc(D?D.name:c.name)}</b><span>${D?D.members.length:'—'} ${D&&D.members.length===1?'member':'members'} · Code ${esc(c.code)}</span></div><button type="button" id="frInv">Invite</button></div>
    <div class="pseg frseg">${[['today','Today'],['week','This Week'],['all','All Time']].map(t=>`<button type="button" data-frt="${t[0]}" aria-pressed="${FR.tab===t[0]}">${t[1]}</button>`).join('')}</div>
    ${mine&&rows.length>1?`<p class="frme">You're <b>${mine.rk===1?'in 1st':'#'+mine.rk}</b> ${FR.tab==='today'?'today':FR.tab==='week'?'this week':'overall'} with <b>${fmt(mine.pts)} pts</b>${mine.rk>1?` · ${fmt(rows[0].pts-mine.pts)} behind ${esc(rows[0].m.name)}`:rows[1]?` · ${fmt(mine.pts-rows[1].pts)} ahead`:''}</p>`:''}
    ${FR.err&&!D?`<p class="frerr">${esc(FR.err)}</p>`:''}
-   <div class="frl">${D?rows.map(r=>`<div class="frr${r.m.mid===c.mid?' me':''}"><i class="rk r${r.rk}">${r.rk}</i><i class="av" style="background:${avc(r.m.mid)}">${esc((r.m.name||'?')[0].toUpperCase())}</i><div class="nm"><b>${esc(r.m.name)}${r.m.mid===c.mid?' <em>You</em>':''}</b><div class="st">${r.sub}</div></div><div class="pt"><b>${fmt(r.pts)}</b><small>pts</small></div></div>`).join(''):`<p class="muted" style="text-align:center;padding:24px 0">${FR.err?'':'Loading…'}</p>`}
+   <div class="frl">${D?rows.map(r=>`<div class="frr${r.m.mid===c.mid?' me':''}"><i class="rk r${r.rk}">${r.rk}</i><i class="av" style="background:${r.m.sample?'#14a37f':avc(r.m.mid)}">${esc((r.m.name||'?')[0].toUpperCase())}</i><div class="nm"><b>${esc(r.m.name)}${r.m.mid===c.mid?' <em>You</em>':''}${r.m.sample?' <em class="smp">Sample</em>':''}</b><div class="st">${r.sub}</div></div><div class="pt"><b>${fmt(r.pts)}</b><small>pts</small></div></div>`).join(''):`<p class="muted" style="text-align:center;padding:24px 0">${FR.err?'':'Loading…'}</p>`}
    ${D&&D.members.length===1?`<button class="frempty" type="button" id="frInv2">${FRI.ppl}<b>Invite your first friend</b><span>Send the link. Once they join, you'll see each other here.</span></button>`:''}</div>
    <p class="frup">${FR.at?`Updated ${new Date(FR.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · `:''}<button type="button" id="frRef">Refresh</button></p>
    ${frRules()}</div>`}
+/* sample friend for previewing the circle; lives only on this device, never sent to the server */
+const FRSAMPLE='Sam';
+const FRDEMO=()=>{try{return localStorage.getItem('lu_frdemo')!=='0'}catch(_){return true}};
+function frSampleDays(){const out={},h=t=>{let x=0;for(const ch of t)x=(x*31+ch.charCodeAt(0))>>>0;return x};
+  for(let k=0;k<30;k++){const d=daysAgo(k),r=h(d+'sam'),f=n=>(r>>>n)%100/100;
+    out[d]=k===0?{date:d,w:1,wa:96,wg:128,st:7420,sg:10000,mi:1.2}:{date:d,w:f(1)<.8?1:0,wa:Math.round(60+f(3)*80),wg:128,st:Math.round(4000+f(5)*9000),sg:10000,mi:f(7)<.55?+(1+f(9)*2.5).toFixed(1):+(f(9)*.8).toFixed(1)}}
+  return out}
+function frDemoData(c,base,demo,P){if(!demo)return base;const S={mid:'_sample',name:FRSAMPLE,sample:1,days:frSampleDays()};
+  if(c.demo){const md={};for(let k=0;k<30;k++){const d=daysAgo(k);try{md[d]=cirMe(d)}catch(_){}}return{name:c.name,members:[{mid:'_me',name:P.name||'You',days:md},S]}}
+  return base?{...base,members:[...base.members.filter(m=>m.mid!=='_sample'),S]}:base}
 const frRules=()=>`<div class="frru"><h4>How points work</h4><div><span>${FRI.w}Workout done</span><b>100</b></div><div><span>${FRI.wa}Water goal (partial counts)</span><b>50</b></div><div><span>${FRI.st}10,000 steps (partial counts)</span><b>50</b></div><div><span>${FRI.mi}Run 1 mile</span><b>50</b></div><p>Up to 250 points a day. Your numbers sync by themselves whenever you open the app.</p></div>`;
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#frWrap')&&!t.closest('[data-frx]'))return;
   const tb=t.closest('[data-frt]');if(tb){FR.tab=tb.dataset.frt;renderFriends();return}
+  if(t.closest('#frDemoOff')){try{localStorage.setItem('lu_frdemo','0')}catch(_){}renderFriends();return}
+  if(t.closest('#frDemoOn')){try{localStorage.setItem('lu_frdemo','1')}catch(_){}renderFriends();return}
+  if(!cirGet()&&(t.closest('#frShare')||t.closest('#frInv')||t.closest('#frMore')||t.closest('#frRef'))){toast('This is a preview. Exit it to set up your circle.');return}
   const nm=()=>($('#frMe')?.value||'').trim();
   if(t.closest('#frCreate')){if(!nm()){toast('Add your name first');$('#frMe').focus();return}FR.busy=true;FR.err='';renderFriends();
     try{const r=await cirCall('/circle/create',{name:($('#frName')?.value||'').trim()||nm()+'’s Circle',me:nm()});cirSet(r);CIR_SIG='';cirPush(true);FR.busy=false;await cirLoad();cirInvite()}catch(er){FR.busy=false;FR.err=er.message;renderFriends()}return}
